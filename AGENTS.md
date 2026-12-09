@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,9 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Project architecture
+
 - Keep institutional public pages in file-based routes and shared navigation in the root layout, so every section is independently shareable.
 - Store editable research and organisation information in Lovable Cloud; render only published content publicly, so drafts remain private.
 - Validate submissions and editorial changes with shared Zod schemas on both sides; server operations enforce administrator roles independently of page access.
@@ -38,3 +41,5 @@ use the editor.
 - Keep application and enquiry inboxes bounded to the latest 100 records per request to protect server memory.
 - has_role intentionally uses a fixed-search-path SECURITY DEFINER function callable by authenticated users, so role policies avoid recursion; anonymous callers have no execute access.
 - The opening network visual is illustrative, CDN-backed WebP with reserved dimensions and high fetch priority, to reduce first-screen transfer cost.
+
+- Use fluid container gutters, clamped heading sizes and auto-fitting research cards in shared styles, so pages adapt continuously without squeezing content at intermediate widths.
