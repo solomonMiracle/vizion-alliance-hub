@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep institutional public pages in file-based routes and shared navigation in the root layout, so every section is independently shareable.
+- Store editable research and organisation information in Lovable Cloud; render only published content publicly, so drafts remain private.
+- Validate submissions and editorial changes with shared Zod schemas on both sides; server operations enforce administrator roles independently of page access.
+- Keep administrator roles in user_roles, separate from profile data, to prevent self-assigned privileges.
+- Applications enter pending review through insert-only grants and never provision membership accounts; review is an administrative decision only.
+- Keep application and enquiry inboxes bounded to the latest 100 records per request to protect server memory.
