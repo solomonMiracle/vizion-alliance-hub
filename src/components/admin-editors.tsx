@@ -1,15 +1,359 @@
-import { useState, type FormEvent } from 'react';
-import { useMutation,useQueryClient } from '@tanstack/react-query';
-import { useServerFn } from '@tanstack/react-start';
-import { reviewApplication,reviewEnquiry,saveResearch,saveLeadership,saveSettings } from '@/lib/alliance.functions';
-import { researchSchema,leadershipSchema,settingsSchema } from '@/lib/validation';
-import type { Application,Enquiry,Research } from '@/lib/content';
-import type { Database } from '@/integrations/supabase/types';
-function useSaved(){const client=useQueryClient();return ()=>{void client.invalidateQueries({queryKey:['administration']});void client.invalidateQueries({queryKey:['research']});void client.invalidateQueries({queryKey:['organisation']});};}
-export function ApplicationReview({item}:{item:Application}){const save=useServerFn(reviewApplication);const onSuccess=useSaved();const mutation=useMutation({mutationFn:save,onSuccess});return <article className="admin-card"><h3>{item.full_name}<span className="status-badge">{item.status.replace('_',' ')}</span></h3><small>{new Date(item.created_at).toLocaleDateString('en-GB')} · {item.category}</small><p>{item.email} · {item.organisation}<br/>{item.professional_role} · {item.country}<br/>Expertise: {item.expertise}</p><p>{item.statement}</p>{item.profile_url&&<p>{item.profile_url}</p>}<form onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);const status=String(f.get('status')) as 'pending'|'under_review'|'approved'|'declined';mutation.mutate({data:{id:item.id,status,internal_notes:String(f.get('notes')??'')}});}}><label className="field">Review status<select name="status" defaultValue={item.status}><option value="pending">Pending</option><option value="under_review">Under review</option><option value="approved">Approved</option><option value="declined">Declined</option></select></label><label className="field">Internal notes<textarea name="notes" defaultValue={item.internal_notes} maxLength={5000}/></label><small>Approval records a decision only. It does not create an account or grant membership automatically.</small><p><button className="button" disabled={mutation.isPending}>Save review</button></p>{mutation.isSuccess&&<p role="status">Review saved.</p>}{mutation.isError&&<p className="form-error" role="alert">{mutation.error.message}</p>}</form></article>}
-export function EnquiryReview({item}:{item:Enquiry}){const save=useServerFn(reviewEnquiry);const mutation=useMutation({mutationFn:save,onSuccess:useSaved()});return <article className="admin-card"><h3>{item.full_name}<span className="status-badge">{item.status.replace('_',' ')}</span></h3><small>{item.kind} · {new Date(item.created_at).toLocaleDateString('en-GB')}</small><p>{item.email} · {item.organisation}</p><p>{item.message}</p><form onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);mutation.mutate({data:{id:item.id,status:String(f.get('status')) as 'new'|'in_progress'|'closed'}});}}><label className="field">Enquiry status<select name="status" defaultValue={item.status}><option value="new">New</option><option value="in_progress">In progress</option><option value="closed">Closed</option></select></label><button className="button" disabled={mutation.isPending}>Save enquiry status</button>{mutation.isSuccess&&<p role="status">Enquiry updated.</p>}{mutation.isError&&<p className="form-error" role="alert">{mutation.error.message}</p>}</form></article>}
-function TextInput({label,name,value='',large=false,max=5000}:{label:string,name:string,value?:string,large?:boolean,max?:number}){return <label className="field">{label}{large?<textarea name={name} defaultValue={value} maxLength={max}/>:<input name={name} defaultValue={value} maxLength={max}/>}</label>}
-export function ResearchEditor({item}:{item:Research}){const [error,setError]=useState('');const save=useServerFn(saveResearch);const mutation=useMutation({mutationFn:save,onSuccess:useSaved()});function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);const parsed=researchSchema.safeParse({...Object.fromEntries(f),slug:item.slug,sort_order:item.sort_order,themes:String(f.get('themes')??'').split('\n').map(t=>t.trim()).filter(Boolean),published:f.get('published')==='on'});if(!parsed.success){setError(parsed.error.issues[0]?.message??'Check content.');return;}setError('');mutation.mutate({data:parsed.data});}return <article className="admin-card"><h3>{item.title}<span className="status-badge">{item.published?'Published':'Draft'}</span></h3><form onSubmit={submit}><TextInput label="Title" name="title" value={item.title} max={200}/><TextInput label="Short title" name="short_title" value={item.short_title} max={100}/><TextInput label="Summary" name="summary" value={item.summary} large max={2000}/><TextInput label="Overview" name="overview" value={item.overview} large max={10000}/><TextInput label="Research themes (one per line)" name="themes" value={item.themes.join('\n')} large/><TextInput label="Key challenges" name="challenges" value={item.challenges} large/><TextInput label="Potential applications" name="applications" value={item.applications} large/><TextInput label="Collaboration opportunities" name="collaboration" value={item.collaboration} large/><label className="checkbox"><input name="published" type="checkbox" defaultChecked={item.published}/>Publish this research area</label><button className="button" disabled={mutation.isPending}>Save research</button>{mutation.isSuccess&&<p role="status">Research saved.</p>}{(error||mutation.isError)&&<p role="alert" className="form-error">{error||mutation.error?.message}</p>}</form></article>}
-type Leadership=Database['public']['Tables']['leadership_entries']['Row'];
-export function LeadershipEditor({item}:{item?:Leadership}){const [error,setError]=useState('');const save=useServerFn(saveLeadership);const mutation=useMutation({mutationFn:save,onSuccess:useSaved()});function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);const parsed=leadershipSchema.safeParse({...Object.fromEntries(f),...(item?{id:item.id}:{}),published:f.get('published')==='on'});if(!parsed.success){setError(parsed.error.issues[0]?.message??'Check details.');return;}setError('');mutation.mutate({data:parsed.data});}return <article className="admin-card"><h3>{item?'Edit leadership entry':'Add verified leadership information'}</h3><p>Publish verified details only. Distinguish confirmed appointments from proposed and vacant roles.</p><form onSubmit={submit}><TextInput label="Name (use Vacant for an unfilled role)" name="name" value={item?.name??''} max={100}/><TextInput label="Role title" name="role_title" value={item?.role_title??''} max={200}/><TextInput label="Affiliation" name="affiliation" value={item?.affiliation??''} max={300}/><TextInput label="Biography" name="biography" value={item?.biography??''} large/><TextInput label="Areas of expertise" name="expertise" value={item?.expertise??''} max={500}/><label className="field">Appointment status<select name="appointment_status" defaultValue={item?.appointment_status??'proposed'}><option value="confirmed">Confirmed</option><option value="proposed">Proposed</option><option value="vacant">Vacant</option></select></label><label className="checkbox"><input name="published" type="checkbox" defaultChecked={item?.published??false}/>Publish this entry</label><button className="button" disabled={mutation.isPending}>Save leadership entry</button>{mutation.isSuccess&&<p role="status">Leadership saved.</p>}{(error||mutation.isError)&&<p className="form-error" role="alert">{error||mutation.error?.message}</p>}</form></article>}
-export function SettingsEditor({item}:{item:Database['public']['Tables']['public_settings']['Row']}){const [error,setError]=useState('');const save=useServerFn(saveSettings);const mutation=useMutation({mutationFn:save,onSuccess:useSaved()});return <article className="admin-card"><h3>Verified public contact details</h3><p>Leave unknown details blank. Publishing contact details does not enable email notifications.</p><form onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);const parsed=settingsSchema.safeParse({...Object.fromEntries(f),published:f.get('published')==='on'});if(!parsed.success){setError(parsed.error.issues[0]?.message??'Check contact details.');return;}setError('');mutation.mutate({data:parsed.data});}}><TextInput label="Public email address" name="email" value={item.email} max={255}/><TextInput label="Telephone" name="telephone" value={item.telephone} max={100}/><TextInput label="Postal address" name="postal_address" value={item.postal_address} large max={1000}/><label className="checkbox"><input type="checkbox" name="published" defaultChecked={item.published}/>Publish contact details</label><button className="button" disabled={mutation.isPending}>Save contact details</button>{mutation.isSuccess&&<p role="status">Contact details saved.</p>}{(error||mutation.isError)&&<p className="form-error" role="alert">{error||mutation.error?.message}</p>}</form></article>}
+import { useState, type FormEvent } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import {
+  reviewApplication,
+  reviewEnquiry,
+  saveResearch,
+  saveLeadership,
+  saveSettings,
+} from "@/lib/alliance.functions";
+import { researchSchema, leadershipSchema, settingsSchema } from "@/lib/validation";
+import type { Application, Enquiry, Research } from "@/lib/content";
+import type { Database } from "@/integrations/supabase/types";
+function useSaved() {
+  const client = useQueryClient();
+  return () => {
+    void client.invalidateQueries({ queryKey: ["administration"] });
+    void client.invalidateQueries({ queryKey: ["research"] });
+    void client.invalidateQueries({ queryKey: ["organisation"] });
+  };
+}
+export function ApplicationReview({ item }: { item: Application }) {
+  const save = useServerFn(reviewApplication);
+  const onSuccess = useSaved();
+  const mutation = useMutation({ mutationFn: save, onSuccess });
+  return (
+    <article className="admin-card">
+      <h3>
+        {item.full_name}
+        <span className="status-badge">{item.status.replace("_", " ")}</span>
+      </h3>
+      <small>
+        {new Date(item.created_at).toLocaleDateString("en-GB")} · {item.category}
+      </small>
+      <p>
+        {item.email} · {item.organisation}
+        <br />
+        {item.professional_role} · {item.country}
+        <br />
+        Expertise: {item.expertise}
+      </p>
+      <p>{item.statement}</p>
+      {item.profile_url && <p>{item.profile_url}</p>}
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          const f = new FormData(e.currentTarget);
+          const status = String(f.get("status")) as
+            "pending" | "under_review" | "approved" | "declined";
+          mutation.mutate({
+            data: { id: item.id, status, internal_notes: String(f.get("notes") ?? "") },
+          });
+        }}
+      >
+        <label className="field">
+          Review status
+          <select name="status" defaultValue={item.status}>
+            <option value="pending">Pending</option>
+            <option value="under_review">Under review</option>
+            <option value="approved">Approved</option>
+            <option value="declined">Declined</option>
+          </select>
+        </label>
+        <label className="field">
+          Internal notes
+          <textarea name="notes" defaultValue={item.internal_notes} maxLength={5000} />
+        </label>
+        <small>
+          Approval records a decision only. It does not create an account or grant membership
+          automatically.
+        </small>
+        <p>
+          <button className="button" disabled={mutation.isPending}>
+            Save review
+          </button>
+        </p>
+        {mutation.isSuccess && <p role="status">Review saved.</p>}
+        {mutation.isError && (
+          <p className="form-error" role="alert">
+            {mutation.error.message}
+          </p>
+        )}
+      </form>
+    </article>
+  );
+}
+export function EnquiryReview({ item }: { item: Enquiry }) {
+  const save = useServerFn(reviewEnquiry);
+  const mutation = useMutation({ mutationFn: save, onSuccess: useSaved() });
+  return (
+    <article className="admin-card">
+      <h3>
+        {item.full_name}
+        <span className="status-badge">{item.status.replace("_", " ")}</span>
+      </h3>
+      <small>
+        {item.kind} · {new Date(item.created_at).toLocaleDateString("en-GB")}
+      </small>
+      <p>
+        {item.email} · {item.organisation}
+      </p>
+      <p>{item.message}</p>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          const f = new FormData(e.currentTarget);
+          mutation.mutate({
+            data: {
+              id: item.id,
+              status: String(f.get("status")) as "new" | "in_progress" | "closed",
+            },
+          });
+        }}
+      >
+        <label className="field">
+          Enquiry status
+          <select name="status" defaultValue={item.status}>
+            <option value="new">New</option>
+            <option value="in_progress">In progress</option>
+            <option value="closed">Closed</option>
+          </select>
+        </label>
+        <button className="button" disabled={mutation.isPending}>
+          Save enquiry status
+        </button>
+        {mutation.isSuccess && <p role="status">Enquiry updated.</p>}
+        {mutation.isError && (
+          <p className="form-error" role="alert">
+            {mutation.error.message}
+          </p>
+        )}
+      </form>
+    </article>
+  );
+}
+function TextInput({
+  label,
+  name,
+  value = "",
+  large = false,
+  max = 5000,
+}: {
+  label: string;
+  name: string;
+  value?: string;
+  large?: boolean;
+  max?: number;
+}) {
+  return (
+    <label className="field">
+      {label}
+      {large ? (
+        <textarea name={name} defaultValue={value} maxLength={max} />
+      ) : (
+        <input name={name} defaultValue={value} maxLength={max} />
+      )}
+    </label>
+  );
+}
+export function ResearchEditor({ item }: { item: Research }) {
+  const [error, setError] = useState("");
+  const save = useServerFn(saveResearch);
+  const mutation = useMutation({ mutationFn: save, onSuccess: useSaved() });
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const parsed = researchSchema.safeParse({
+      ...Object.fromEntries(f),
+      slug: item.slug,
+      sort_order: item.sort_order,
+      themes: String(f.get("themes") ?? "")
+        .split("\n")
+        .map((t) => t.trim())
+        .filter(Boolean),
+      published: f.get("published") === "on",
+    });
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message ?? "Check content.");
+      return;
+    }
+    setError("");
+    mutation.mutate({ data: parsed.data });
+  }
+  return (
+    <article className="admin-card">
+      <h3>
+        {item.title}
+        <span className="status-badge">{item.published ? "Published" : "Draft"}</span>
+      </h3>
+      <form onSubmit={submit}>
+        <TextInput label="Title" name="title" value={item.title} max={200} />
+        <TextInput label="Short title" name="short_title" value={item.short_title} max={100} />
+        <TextInput label="Summary" name="summary" value={item.summary} large max={2000} />
+        <TextInput label="Overview" name="overview" value={item.overview} large max={10000} />
+        <TextInput
+          label="Research themes (one per line)"
+          name="themes"
+          value={item.themes.join("\n")}
+          large
+        />
+        <TextInput label="Key challenges" name="challenges" value={item.challenges} large />
+        <TextInput
+          label="Potential applications"
+          name="applications"
+          value={item.applications}
+          large
+        />
+        <TextInput
+          label="Collaboration opportunities"
+          name="collaboration"
+          value={item.collaboration}
+          large
+        />
+        <label className="checkbox">
+          <input name="published" type="checkbox" defaultChecked={item.published} />
+          Publish this research area
+        </label>
+        <button className="button" disabled={mutation.isPending}>
+          Save research
+        </button>
+        {mutation.isSuccess && <p role="status">Research saved.</p>}
+        {(error || mutation.isError) && (
+          <p role="alert" className="form-error">
+            {error || mutation.error?.message}
+          </p>
+        )}
+      </form>
+    </article>
+  );
+}
+type Leadership = Database["public"]["Tables"]["leadership_entries"]["Row"];
+export function LeadershipEditor({ item }: { item?: Leadership }) {
+  const [error, setError] = useState("");
+  const save = useServerFn(saveLeadership);
+  const mutation = useMutation({ mutationFn: save, onSuccess: useSaved() });
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const parsed = leadershipSchema.safeParse({
+      ...Object.fromEntries(f),
+      ...(item ? { id: item.id } : {}),
+      published: f.get("published") === "on",
+    });
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message ?? "Check details.");
+      return;
+    }
+    setError("");
+    mutation.mutate({ data: parsed.data });
+  }
+  return (
+    <article className="admin-card">
+      <h3>{item ? "Edit leadership entry" : "Add verified leadership information"}</h3>
+      <p>
+        Publish verified details only. Distinguish confirmed appointments from proposed and vacant
+        roles.
+      </p>
+      <form onSubmit={submit}>
+        <TextInput
+          label="Name (use Vacant for an unfilled role)"
+          name="name"
+          value={item?.name ?? ""}
+          max={100}
+        />
+        <TextInput label="Role title" name="role_title" value={item?.role_title ?? ""} max={200} />
+        <TextInput
+          label="Affiliation"
+          name="affiliation"
+          value={item?.affiliation ?? ""}
+          max={300}
+        />
+        <TextInput label="Biography" name="biography" value={item?.biography ?? ""} large />
+        <TextInput
+          label="Areas of expertise"
+          name="expertise"
+          value={item?.expertise ?? ""}
+          max={500}
+        />
+        <label className="field">
+          Appointment status
+          <select name="appointment_status" defaultValue={item?.appointment_status ?? "proposed"}>
+            <option value="confirmed">Confirmed</option>
+            <option value="proposed">Proposed</option>
+            <option value="vacant">Vacant</option>
+          </select>
+        </label>
+        <label className="checkbox">
+          <input name="published" type="checkbox" defaultChecked={item?.published ?? false} />
+          Publish this entry
+        </label>
+        <button className="button" disabled={mutation.isPending}>
+          Save leadership entry
+        </button>
+        {mutation.isSuccess && <p role="status">Leadership saved.</p>}
+        {(error || mutation.isError) && (
+          <p className="form-error" role="alert">
+            {error || mutation.error?.message}
+          </p>
+        )}
+      </form>
+    </article>
+  );
+}
+export function SettingsEditor({
+  item,
+}: {
+  item: Database["public"]["Tables"]["public_settings"]["Row"];
+}) {
+  const [error, setError] = useState("");
+  const save = useServerFn(saveSettings);
+  const mutation = useMutation({ mutationFn: save, onSuccess: useSaved() });
+  return (
+    <article className="admin-card">
+      <h3>Verified public contact details</h3>
+      <p>
+        Leave unknown details blank. Publishing contact details does not enable email notifications.
+      </p>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          const f = new FormData(e.currentTarget);
+          const parsed = settingsSchema.safeParse({
+            ...Object.fromEntries(f),
+            published: f.get("published") === "on",
+          });
+          if (!parsed.success) {
+            setError(parsed.error.issues[0]?.message ?? "Check contact details.");
+            return;
+          }
+          setError("");
+          mutation.mutate({ data: parsed.data });
+        }}
+      >
+        <TextInput label="Public email address" name="email" value={item.email} max={255} />
+        <TextInput label="Telephone" name="telephone" value={item.telephone} max={100} />
+        <TextInput
+          label="Postal address"
+          name="postal_address"
+          value={item.postal_address}
+          large
+          max={1000}
+        />
+        <label className="checkbox">
+          <input type="checkbox" name="published" defaultChecked={item.published} />
+          Publish contact details
+        </label>
+        <button className="button" disabled={mutation.isPending}>
+          Save contact details
+        </button>
+        {mutation.isSuccess && <p role="status">Contact details saved.</p>}
+        {(error || mutation.isError) && (
+          <p className="form-error" role="alert">
+            {error || mutation.error?.message}
+          </p>
+        )}
+      </form>
+    </article>
+  );
+}

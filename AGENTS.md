@@ -36,3 +36,5 @@ use the editor.
 - Keep administrator roles in user_roles, separate from profile data, to prevent self-assigned privileges.
 - Applications enter pending review through insert-only grants and never provision membership accounts; review is an administrative decision only.
 - Keep application and enquiry inboxes bounded to the latest 100 records per request to protect server memory.
+- has_role intentionally uses a fixed-search-path SECURITY DEFINER function callable by authenticated users, so role policies avoid recursion; anonymous callers have no execute access.
+- The opening network visual is illustrative, CDN-backed WebP with reserved dimensions and high fetch priority, to reduce first-screen transfer cost.
