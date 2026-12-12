@@ -21,14 +21,18 @@ function Legal() {
         </div>
         <h2>About this website</h2>
         <p>
-          VIZION Alliance is a founding-stage research and innovation initiative coordinated by
-          VizionMinds Ltd. Research themes describe interests and potential collaboration, not
-          completed work or confirmed partnerships.
+          VIZION Alliance is a founding-stage international research and innovation network. It is
+          not a separately incorporated organisation: its founding host organisation, VizionMinds
+          Ltd (registered in England and Wales, Company No. 16939575), provides administrative and
+          operational support and operates this website on the Alliance's behalf. Thematic areas and
+          programmes describe plans and potential collaboration, not completed work or confirmed
+          partnerships.
         </p>
-        <h2>Membership expressions of interest</h2>
+        <h2>Membership applications and partnership enquiries</h2>
         <p>
-          Applications are subject to administrative review. Submission does not guarantee
-          acceptance, create a member account, or imply a fee or contractual membership entitlement.
+          Applications are subject to review. Submission does not guarantee acceptance, create a
+          member account, or imply a fee or contractual membership entitlement. A partnership
+          enquiry does not establish a formal partnership.
         </p>
         <h2>Responsible use</h2>
         <p>

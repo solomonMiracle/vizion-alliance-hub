@@ -7,9 +7,18 @@ import {
   saveResearch,
   saveLeadership,
   saveSettings,
+  reviewPartnership,
+  saveArticle,
 } from "@/lib/alliance.functions";
-import { researchSchema, leadershipSchema, settingsSchema } from "@/lib/validation";
-import type { Application, Enquiry, Research } from "@/lib/content";
+import { researchSchema, leadershipSchema, settingsSchema, articleSchema } from "@/lib/validation";
+import {
+  articleCategories,
+  type Application,
+  type Enquiry,
+  type Research,
+  type Partnership,
+  type Article,
+} from "@/lib/content";
 import type { Database } from "@/integrations/supabase/types";
 function useSaved() {
   const client = useQueryClient();
@@ -17,6 +26,7 @@ function useSaved() {
     void client.invalidateQueries({ queryKey: ["administration"] });
     void client.invalidateQueries({ queryKey: ["research"] });
     void client.invalidateQueries({ queryKey: ["organisation"] });
+    void client.invalidateQueries({ queryKey: ["articles"] });
   };
 }
 export function ApplicationReview({ item }: { item: Application }) {
@@ -350,6 +360,154 @@ export function SettingsEditor({
         {mutation.isSuccess && <p role="status">Contact details saved.</p>}
         {(error || mutation.isError) && (
           <p className="form-error" role="alert">
+            {error || mutation.error?.message}
+          </p>
+        )}
+      </form>
+    </article>
+  );
+}
+export function PartnershipReview({ item }: { item: Partnership }) {
+  const save = useServerFn(reviewPartnership);
+  const mutation = useMutation({ mutationFn: save, onSuccess: useSaved() });
+  return (
+    <article className="admin-card">
+      <h3>
+        {item.organisation_name}
+        <span className="status-badge">{item.status.replace("_", " ")}</span>
+      </h3>
+      <small>
+        {item.collaboration_area} · {new Date(item.created_at).toLocaleDateString("en-GB")}
+      </small>
+      <p>
+        {item.organisation_type} · {item.country}
+        {item.website ? ` · ${item.website}` : ""}
+        <br />
+        {item.contact_name} · {item.email}
+      </p>
+      <p>{item.description}</p>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          const f = new FormData(e.currentTarget);
+          mutation.mutate({
+            data: {
+              id: item.id,
+              status: String(f.get("status")) as "new" | "in_progress" | "closed",
+            },
+          });
+        }}
+      >
+        <label className="field">
+          Enquiry status
+          <select name="status" defaultValue={item.status}>
+            <option value="new">New</option>
+            <option value="in_progress">In progress</option>
+            <option value="closed">Closed</option>
+          </select>
+        </label>
+        <small>
+          Changing the status records progress only. It does not establish a formal partnership.
+        </small>
+        <p>
+          <button className="button" disabled={mutation.isPending}>
+            Save partnership status
+          </button>
+        </p>
+        {mutation.isSuccess && <p role="status">Partnership enquiry updated.</p>}
+        {mutation.isError && (
+          <p className="form-error" role="alert">
+            {mutation.error.message}
+          </p>
+        )}
+      </form>
+    </article>
+  );
+}
+export function ArticleEditor({ item }: { item?: Article }) {
+  const [error, setError] = useState("");
+  const save = useServerFn(saveArticle);
+  const mutation = useMutation({ mutationFn: save, onSuccess: useSaved() });
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    const parsed = articleSchema.safeParse({
+      ...Object.fromEntries(f),
+      ...(item ? { id: item.id } : {}),
+      published: f.get("published") === "on",
+    });
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message ?? "Check the article.");
+      return;
+    }
+    setError("");
+    mutation.mutate({ data: parsed.data }, { onSuccess: () => !item && form.reset() });
+  }
+  return (
+    <article className="admin-card">
+      <h3>
+        {item ? item.title : "Add an article"}
+        {item && <span className="status-badge">{item.published ? "Published" : "Draft"}</span>}
+      </h3>
+      <p>
+        Publish real, approved material only. Drafts stay private until the publish box is ticked.
+      </p>
+      <form onSubmit={submit}>
+        <TextInput label="Title" name="title" value={item?.title ?? ""} max={200} />
+        <TextInput
+          label="Link name (lowercase words joined by hyphens, e.g. alliance-launch)"
+          name="slug"
+          value={item?.slug ?? ""}
+          max={120}
+        />
+        <label className="field">
+          Category
+          <select name="category" defaultValue={item?.category ?? "Announcement"}>
+            {articleCategories.map((c) => (
+              <option key={c}>{c}</option>
+            ))}
+          </select>
+        </label>
+        <TextInput
+          label="Author name"
+          name="author_name"
+          value={item?.author_name ?? ""}
+          max={100}
+        />
+        <TextInput
+          label="Author role or affiliation"
+          name="author_role"
+          value={item?.author_role ?? ""}
+          max={200}
+        />
+        <label className="field">
+          Publication date
+          <input
+            type="date"
+            name="published_at"
+            required
+            defaultValue={(item?.published_at ?? new Date().toISOString()).slice(0, 10)}
+          />
+        </label>
+        <TextInput label="Summary" name="summary" value={item?.summary ?? ""} large max={500} />
+        <TextInput
+          label="Article text (leave a blank line between paragraphs)"
+          name="body"
+          value={item?.body ?? ""}
+          large
+          max={30000}
+        />
+        <label className="checkbox">
+          <input name="published" type="checkbox" defaultChecked={item?.published ?? false} />
+          Publish this article
+        </label>
+        <button className="button" disabled={mutation.isPending}>
+          Save article
+        </button>
+        {mutation.isSuccess && <p role="status">Article saved.</p>}
+        {(error || mutation.isError) && (
+          <p role="alert" className="form-error">
             {error || mutation.error?.message}
           </p>
         )}

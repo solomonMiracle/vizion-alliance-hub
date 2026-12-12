@@ -87,16 +87,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "VIZION Alliance aims to connect researchers, universities, companies and institutions for cross-country and cross-continent research, innovation and partnership.",
+          "VIZION Alliance is an international research, innovation and collaboration network connecting researchers, innovators, entrepreneurs, companies and institutions.",
       },
       { name: "author", content: "VIZION Alliance" },
       { property: "og:title", content: "VIZION Alliance" },
       {
         property: "og:description",
         content:
-          "VIZION Alliance aims to connect researchers, universities, companies and institutions for cross-country and cross-continent research, innovation and partnership.",
+          "VIZION Alliance is an international research, innovation and collaboration network connecting researchers, innovators, entrepreneurs, companies and institutions.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "VIZION Alliance" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [

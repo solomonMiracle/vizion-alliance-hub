@@ -1,40 +1,67 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { PageIntro, LoadError, MissingPage } from "@/components/site";
 import { EnquiryForm } from "@/components/forms";
 import { organisationQuery } from "@/lib/queries";
-import { organisation, pageHead } from "@/lib/content";
+import { z } from "zod";
+import { enquiryKinds, organisation, pageHead, type EnquiryKind } from "@/lib/content";
 export const Route = createFileRoute("/contact")({
+  validateSearch: z.object({ enquiry: z.string().optional() }),
   loader: ({ context }) => context.queryClient.ensureQueryData(organisationQuery()),
   head: () =>
     pageHead(
       "Contact",
-      "Contact VIZION Alliance for membership, research collaboration, institutional partnerships and general enquiries.",
+      "Contact VIZION Alliance about membership, institutional partnerships, research or technical collaboration, media and events, or general enquiries.",
+      false,
+      "/contact",
     ),
   component: Contact,
   errorComponent: LoadError,
   notFoundComponent: MissingPage,
 });
+const routes: readonly (readonly [EnquiryKind, string])[] = [
+  ["General Enquiries", "Questions about the Alliance and its work."],
+  ["Membership Enquiries", "Questions about categories and applying."],
+  ["Institutional Partnerships", "Collaboration between organisations."],
+  ["Research Collaboration", "Joint research ideas and proposals."],
+  ["Technical and Innovation Collaboration", "Technology development and applied innovation."],
+  ["Media and Events", "Press, speaking and event enquiries."],
+];
 function Contact() {
   const { data } = useSuspenseQuery(organisationQuery());
+  const { enquiry } = Route.useSearch();
+  const kind = enquiryKinds.find((k) => k === enquiry) ?? "General Enquiries";
   return (
     <>
       <PageIntro
-        label="Contact"
-        title="A conversation can open new possibilities."
-        description="Have a question, a research interest or an idea for collaboration? We would like to hear from you."
+        label="Contact and Collaboration"
+        title="Choose the right route for your enquiry."
+        description="Select the enquiry route that fits, and your message will reach the Alliance's private inbox for that subject."
       />
       <section className="container section form-layout">
         <div className="prose">
-          <h2>Connect with the alliance</h2>
+          <h2>Enquiry routes</h2>
+          <div className="route-list">
+            {routes.map(([name, text]) => (
+              <Link
+                key={name}
+                to="/contact"
+                search={{ enquiry: name }}
+                aria-current={kind === name}
+              >
+                <strong>{name}</strong>
+                <span>{text}</span>
+              </Link>
+            ))}
+          </div>
           <p>
-            Use the form for general questions, membership interest, research collaboration,
-            institutional partnerships or media enquiries.
+            Organisations proposing a formal collaboration can also use the{" "}
+            <Link to="/network">partnership enquiry form</Link>.
           </p>
           <div className="info-card">
-            <h3>Coordinating organisation</h3>
+            <h3>Official contact details</h3>
             <p>
-              {organisation.company}
+              VIZION Alliance, c/o {organisation.company} (founding host organisation)
               {organisation.addressLines.map((line) => (
                 <span key={line}>
                   <br />
@@ -42,15 +69,20 @@ function Contact() {
                 </span>
               ))}
             </p>
-            <p>Registered in England and Wales, Company No. {organisation.companyNumber}.</p>
+            <p>
+              {organisation.company} is registered in England and Wales, Company No.{" "}
+              {organisation.companyNumber}.
+            </p>
             <p>
               Email: <a href={`mailto:${organisation.email}`}>{organisation.email}</a>
             </p>
-            <p>
-              <a href={organisation.linkedInUrl} target="_blank" rel="noopener noreferrer">
-                LinkedIn
-              </a>
-            </p>
+            {organisation.linkedInUrl && (
+              <p>
+                <a href={organisation.linkedInUrl} target="_blank" rel="noopener noreferrer">
+                  LinkedIn
+                </a>
+              </p>
+            )}
           </div>
           {data.settings && (
             <div className="info-card">
@@ -70,7 +102,7 @@ function Contact() {
             property in this initial enquiry.
           </p>
         </div>
-        <EnquiryForm />
+        <EnquiryForm kind={kind} />
       </section>
     </>
   );

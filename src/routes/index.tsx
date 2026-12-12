@@ -3,52 +3,60 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import {
   ArrowRight,
   ArrowUpRight,
-  Globe2,
   GraduationCap,
   Building2,
   Lightbulb,
   Microscope,
   Users,
   Landmark,
-  Network,
-  ShieldCheck,
-  Radio,
-  Cpu,
+  Wrench,
+  Globe2,
 } from "lucide-react";
 import {
   Eyebrow,
   ResearchCards,
-  Ecosystem,
   MembershipCallout,
+  ArticleList,
+  StatusBadge,
   LoadError,
   MissingPage,
 } from "@/components/site";
-import { researchQuery } from "@/lib/queries";
-import { pageHead } from "@/lib/content";
+import { researchQuery, articlesQuery } from "@/lib/queries";
+import { pageHead, programmes, governanceBodies, categories, founder } from "@/lib/content";
 import networkImage from "@/assets/research-network-webp.asset.json";
+import labImage from "@/assets/vizion-lab.webp.asset.json";
+import campusImage from "@/assets/vizion-campus.webp.asset.json";
+import engineeringImage from "@/assets/vizion-engineering.webp.asset.json";
 export const Route = createFileRoute("/")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(researchQuery()),
-  head: () => {
-    const head = pageHead(
-      "Connecting Minds. Advancing Research.",
-      "VIZION Alliance aims to connect researchers, universities, companies, manufacturers and institutions for cross-country research, innovation and partnership.",
-    );
-    return /^https:\/\//.test(networkImage.url)
-      ? {
-          meta: [
-            ...head.meta,
-            { property: "og:image", content: networkImage.url },
-            { name: "twitter:image", content: networkImage.url },
-          ],
-        }
-      : head;
-  },
+  loader: ({ context }) =>
+    Promise.all([
+      context.queryClient.ensureQueryData(researchQuery()),
+      context.queryClient.ensureQueryData(articlesQuery()),
+    ]),
+  head: () =>
+    pageHead(
+      "Connecting Global Minds to Advance Research and Innovation",
+      "VIZION Alliance is an international research, innovation and collaboration network connecting researchers, innovators, entrepreneurs, companies and institutions.",
+      false,
+      "/",
+    ),
   component: Home,
   errorComponent: LoadError,
   notFoundComponent: MissingPage,
 });
+const networkTypes = [
+  [GraduationCap, "Universities and higher education"],
+  [Microscope, "Research institutes and laboratories"],
+  [Building2, "Technology companies"],
+  [Wrench, "Engineering organisations"],
+  [Lightbulb, "Startups and innovation businesses"],
+  [Users, "Independent researchers and innovators"],
+  [Landmark, "Professional associations"],
+  [Globe2, "International development organisations"],
+] as const;
 function Home() {
   const { data } = useSuspenseQuery(researchQuery());
+  const { data: articles } = useSuspenseQuery(articlesQuery());
   return (
     <>
       <section className="hero">
@@ -62,150 +70,242 @@ function Home() {
         />
         <div className="container">
           <div className="hero-content">
-            <Eyebrow>International research & innovation network</Eyebrow>
+            <Eyebrow>International research, innovation and collaboration network</Eyebrow>
             <h1>
-              Advancing Research.
-              <br />
-              Connecting Innovation.
-              <br />
-              <em>Shaping the Future.</em>
+              Connecting Global Minds to Advance <em>Research and Innovation.</em>
             </h1>
             <p>
-              We aim to connect researchers, universities, companies, manufacturers and institutions
-              across countries and continents to advance trustworthy AI, next-generation
-              connectivity and emerging technologies.
+              VIZION Alliance brings together researchers, academics, innovators, technology
+              professionals, entrepreneurs and institutions to build collaborations, advance
+              knowledge and develop solutions to global challenges.
             </p>
             <div className="hero-actions">
-              <Link to="/research" className="button orange">
-                Explore Research <ArrowUpRight size={17} />
+              <Link to="/about" className="button orange">
+                Explore Our Alliance <ArrowUpRight size={17} />
               </Link>
               <Link to="/membership" className="button outline">
-                Become a Member <ArrowRight size={17} />
+                Join the Network <ArrowRight size={17} />
+              </Link>
+              <Link to="/network" className="button outline">
+                Partner With Us <ArrowRight size={17} />
               </Link>
             </div>
             <div className="hero-note">
               <span />
-              Independent thinking. Collective possibility.
+              Connecting Minds. Advancing Innovation. Transforming the Future.
             </div>
           </div>
         </div>
       </section>
-      <div className="focus-strip">
-        <div className="container">
-          <strong>Research with purpose. Innovation with impact.</strong>
-          <span>
-            <ShieldCheck size={16} />
-            Trustworthy intelligence
-          </span>
-          <span>
-            <Radio size={16} />
-            Resilient connectivity
-          </span>
-          <span>
-            <Cpu size={16} />
-            Emerging technologies
-          </span>
+
+      <section className="container section split">
+        <div>
+          <Eyebrow>Introducing VIZION Alliance</Eyebrow>
+          <h2>A network for everyone who advances knowledge and technology.</h2>
+          <p>
+            VIZION Alliance is an international network connecting academics, researchers,
+            engineers, technology professionals, innovators, entrepreneurs, companies, universities
+            and research institutions. We seek to facilitate collaboration across disciplines,
+            industries and geographical boundaries.
+          </p>
+          <p>
+            Innovation is not limited to universities or technology companies. We value academic
+            research, engineering expertise, entrepreneurial achievement, professional experience
+            and practical innovation alike.
+          </p>
+          <Link to="/about" className="text-link">
+            About the Alliance <ArrowUpRight size={17} />
+          </Link>
         </div>
-      </div>
-      <div className="news-line">
-        <div className="container">
-          <strong>News</strong>
-          <span>
-            VIZION Alliance launched at the VX International Tech Conference, Manchester, December
-            2026.
-          </span>
+        <img
+          className="feature-image"
+          src={labImage.url}
+          alt="Illustrative research laboratory with a robotic arm and instruments"
+          width={1200}
+          height={800}
+          loading="lazy"
+        />
+      </section>
+
+      <section className="mission-section">
+        <div className="container section">
+          <Eyebrow>Our vision and mission</Eyebrow>
+          <div className="statement-grid">
+            <div className="statement">
+              <h2>Our vision</h2>
+              <p>
+                To build a globally connected ecosystem in which knowledge, research, technology and
+                innovation are brought together to create meaningful solutions and advance human
+                progress.
+              </p>
+            </div>
+            <div className="statement">
+              <h2>Our mission</h2>
+              <p>
+                To connect people and institutions across disciplines and geographical boundaries,
+                facilitate collaborative research and technological development, support innovation
+                and entrepreneurship, and promote the translation of knowledge into practical
+                outcomes.
+              </p>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
+
       <section className="container section">
         <div className="section-heading">
           <div>
-            <Eyebrow>Our research priorities</Eyebrow>
-            <h2>
-              Exploring the technologies
-              <br />
-              that will shape tomorrow.
-            </h2>
-            <p>Six interconnected areas. One shared commitment to responsible innovation.</p>
+            <Eyebrow>Our core areas of focus</Eyebrow>
+            <h2>Eight thematic areas, from intelligent systems to commercialisation.</h2>
+            <p>
+              These are the areas in which the Alliance plans to develop collaboration. They are not
+              claims of completed work.
+            </p>
           </div>
           <Link to="/research" className="text-link">
-            Discover our research <ArrowUpRight size={17} />
+            Research and Innovation <ArrowUpRight size={17} />
           </Link>
         </div>
         <ResearchCards items={data} />
       </section>
+
       <section className="mission-section">
-        <div className="container section mission-grid">
-          <div className="mission-art" aria-hidden="true">
-            <span className="art-label">
-              <Network size={16} />
-              Knowledge without boundaries
-            </span>
-            <Globe2 />
-            <small>One vision. A world of possibilities.</small>
-          </div>
-          <div>
-            <Eyebrow>Our purpose</Eyebrow>
-            <h2>
-              Progress happens when
-              <br />
-              minds come together.
-            </h2>
-            <p>
-              Great challenges do not belong to a single discipline. Neither do their solutions.
-            </p>
-            <p>
-              Our mission is to enable cross-country and cross-continent collaboration—connecting
-              knowledge, expertise and innovation across disciplines so research can grow into
-              responsible technologies and partnerships with real-world potential.
-            </p>
-            <p>
-              We welcome researchers and innovators worldwide, including Africa, South America and
-              other underrepresented research communities.
-            </p>
-            <Link to="/about" className="text-link">
-              Get to know the alliance <ArrowUpRight size={17} />
+        <div className="container section">
+          <div className="section-heading">
+            <div>
+              <Eyebrow>Our governance and leadership</Eyebrow>
+              <h2>Three complementary leadership bodies, one shared direction.</h2>
+              <p>
+                The proposed founding governance model gives academic, technical and international
+                leadership equal standing, coordinated by {founder.name}, {founder.role}.
+              </p>
+            </div>
+            <Link to="/governance" className="text-link">
+              Governance and Leadership <ArrowUpRight size={17} />
             </Link>
           </div>
+          <div className="body-grid">
+            {governanceBodies.map((b) => (
+              <div className="body-card" key={b.name}>
+                <h3>{b.name}</h3>
+                <p>{b.purpose}</p>
+                <span className="pending">Chair: appointment pending</span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
-      <section className="container section">
-        <Ecosystem />
-      </section>
-      <section className="container section collaboration-grid">
+
+      <section className="container section split reverse">
+        <img
+          className="feature-image"
+          src={engineeringImage.url}
+          alt="Illustrative engineering workbench with an electronics prototype"
+          width={1200}
+          height={800}
+          loading="lazy"
+        />
         <div>
-          <Eyebrow>Collaboration without boundaries</Eyebrow>
-          <h2>
-            A shared space for
-            <br />
-            different perspectives.
-          </h2>
+          <Eyebrow>Research and innovation programmes</Eyebrow>
+          <h2>Programmes planned for the founding phase.</h2>
           <p>
-            We are building a network where academic insight, engineering expertise and industry
-            ambition can meet across borders. Our aim is to create pathways to research projects,
-            innovation and partnerships with collaborators in Europe, the UK, the Americas, Africa
-            and beyond.
+            Each programme is shown with its actual status. All six are currently proposals and are
+            open to expressions of interest.
           </p>
-          <Link to="/collaboration" className="text-link" style={{ marginTop: 25 }}>
-            Explore collaboration <ArrowUpRight size={17} />
+          <ul className="programme-list">
+            {programmes.map((p) => (
+              <li key={p.name}>
+                <span>{p.name}</span>
+                <StatusBadge>{p.status}</StatusBadge>
+              </li>
+            ))}
+          </ul>
+          <Link to="/programmes" className="text-link">
+            Programmes and Initiatives <ArrowUpRight size={17} />
           </Link>
         </div>
-        <div className="collaborator-list">
-          {[
-            [GraduationCap, "Universities & academic institutions"],
-            [Microscope, "Research centres & laboratories"],
-            [Building2, "Companies & manufacturers"],
-            [Lightbulb, "Startups & innovators"],
-            [Users, "Researchers & academics"],
-            [Landmark, "Public-sector institutions"],
-          ].map(([Icon, label]) => {
-            const I = Icon as typeof GraduationCap;
-            return (
-              <div key={String(label)}>
-                <I size={20} strokeWidth={1.5} />
-                {String(label)}
-              </div>
-            );
-          })}
+      </section>
+
+      <section className="mission-section">
+        <div className="container section split">
+          <div>
+            <Eyebrow>Global collaboration and institutional partnerships</Eyebrow>
+            <h2>Building relationships across sectors and continents.</h2>
+            <p>
+              We seek to build relationships with organisations of every kind that advance research
+              and innovation, across Europe, the UK, the Americas, Africa, Asia and beyond,
+              including communities that are underrepresented in international research.
+            </p>
+            <div className="collaborator-list">
+              {networkTypes.map(([Icon, label]) => (
+                <div key={label}>
+                  <Icon size={20} strokeWidth={1.5} />
+                  {label}
+                </div>
+              ))}
+            </div>
+            <Link to="/network" className="text-link" style={{ marginTop: 28 }}>
+              Global Network and Partnerships <ArrowUpRight size={17} />
+            </Link>
+          </div>
+          <img
+            className="feature-image"
+            src={campusImage.url}
+            alt="Illustrative university and innovation campus at dusk"
+            width={1200}
+            height={800}
+            loading="lazy"
+          />
+        </div>
+      </section>
+
+      <section className="container section">
+        <div className="section-heading">
+          <div>
+            <Eyebrow>Membership and opportunities to participate</Eyebrow>
+            <h2>A place for individuals, institutions and industry.</h2>
+            <p>
+              Seven membership categories are proposed. Every application is reviewed; submitting
+              one does not confer membership.
+            </p>
+          </div>
+          <Link to="/membership" className="text-link">
+            Membership <ArrowUpRight size={17} />
+          </Link>
+        </div>
+        <div className="chip-grid">
+          {categories.map((c, i) => (
+            <div key={c}>
+              <span>0{i + 1}</span>
+              {c}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mission-section">
+        <div className="container section">
+          <div className="section-heading">
+            <div>
+              <Eyebrow>Latest news, insights and publications</Eyebrow>
+              <h2>From the Alliance.</h2>
+            </div>
+            <Link to="/news" className="text-link">
+              News, Insights and Publications <ArrowUpRight size={17} />
+            </Link>
+          </div>
+          {articles.length ? (
+            <ArticleList items={articles.slice(0, 3)} />
+          ) : (
+            <div className="empty-note">
+              <strong>Announcement</strong>
+              <p>
+                VIZION Alliance launched at the VX International Tech Conference, Manchester,
+                December 2026.
+              </p>
+              <p>Articles, insights and publications will appear here as they are published.</p>
+            </div>
+          )}
         </div>
       </section>
       <MembershipCallout />

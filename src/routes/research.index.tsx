@@ -1,20 +1,17 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import {
-  PageIntro,
-  ResearchCards,
-  MembershipCallout,
-  LoadError,
-  MissingPage,
-} from "@/components/site";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { PageIntro, ResearchCards, Eyebrow, LoadError, MissingPage } from "@/components/site";
 import { researchQuery } from "@/lib/queries";
 import { pageHead } from "@/lib/content";
 export const Route = createFileRoute("/research/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(researchQuery()),
   head: () =>
     pageHead(
-      "Research & Innovation",
-      "Explore six interconnected research areas, from trustworthy AI and 6G networks to digital twins, robotics, advanced computing and secure sensing.",
+      "Research and Innovation",
+      "Eight thematic areas, from artificial intelligence and robotics to health, sustainability and commercialisation, and how to propose a collaboration.",
+      false,
+      "/research",
     ),
   component: ResearchPage,
   errorComponent: LoadError,
@@ -25,31 +22,56 @@ function ResearchPage() {
   return (
     <>
       <PageIntro
-        label="Research & Innovation"
-        title="New questions. Shared possibilities."
-        description="Our research agenda connects six complementary areas to explore intelligent, connected and resilient technologies. These are research priorities—not claims of completed projects."
+        label="Research and Innovation"
+        title="Thematic areas for research, technical development and practical application."
+        description="The Alliance organises its activities into the thematic areas below. Each describes opportunities for research, collaboration, technical development and practical application."
       />
       <section className="container section">
+        <div className="legal-notice">
+          <strong>Status of these areas.</strong> The Alliance is in its founding phase. Every area
+          below is a planned focus area in which collaboration is being developed; none is yet an
+          established programme of completed work. Established activities will be labelled as such
+          when they exist.
+        </div>
         <ResearchCards items={data} />
-        <div className="content-grid prose" style={{ marginTop: 60 }}>
+      </section>
+      <section className="mission-section">
+        <div className="container section split">
           <div>
-            <h2>Interdisciplinary by design</h2>
+            <Eyebrow>Collaborate on Research and Innovation</Eyebrow>
+            <h2>Propose a collaborative opportunity</h2>
             <p>
-              We aim to bring together different perspectives through collaborative research,
-              knowledge exchange, publications and technology demonstrations.
+              Researchers, innovators, companies and institutions are invited to propose
+              collaborative opportunities in any of these areas, whether a joint study, a technical
+              development project, a pilot or a shared challenge.
             </p>
+            <div className="hero-actions">
+              <Link
+                to="/contact"
+                search={{ enquiry: "Research Collaboration" }}
+                className="button orange"
+              >
+                Propose a collaboration <ArrowUpRight size={17} />
+              </Link>
+              <Link to="/network" className="button light">
+                Institutional partnerships <ArrowRight size={17} />
+              </Link>
+            </div>
           </div>
-          <div>
-            <h2>Responsible by intention</h2>
+          <div className="prose">
+            <h3>Multidisciplinary by design</h3>
             <p>
-              Research excellence, integrity and real-world usefulness guide our approach. We
-              welcome conversations about research questions, potential applications and future
-              joint work.
+              Many of the most useful questions sit between disciplines. We encourage proposals that
+              combine academic research with engineering and practical experience.
+            </p>
+            <h3>Responsible by intention</h3>
+            <p>
+              Research quality, integrity and sustainable, responsible technological development
+              guide the Alliance's approach.
             </p>
           </div>
         </div>
       </section>
-      <MembershipCallout />
     </>
   );
 }

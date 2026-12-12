@@ -15,13 +15,19 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CollaborationRouteImport } from './routes/collaboration'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as GovernanceRouteImport } from './routes/governance'
 import { Route as MembershipRouteImport } from './routes/membership'
+import { Route as NetworkRouteImport } from './routes/network'
+import { Route as NewsRouteImport } from './routes/news'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ProgrammesRouteImport } from './routes/programmes'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as NewsIndexRouteImport } from './routes/news.index'
+import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 import { Route as ResearchIndexRouteImport } from './routes/research.index'
 import { Route as ResearchSlugRouteImport } from './routes/research.$slug'
 
@@ -54,14 +60,34 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GovernanceRoute = GovernanceRouteImport.update({
+  id: '/governance',
+  path: '/governance',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MembershipRoute = MembershipRouteImport.update({
   id: '/membership',
   path: '/membership',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NetworkRoute = NetworkRouteImport.update({
+  id: '/network',
+  path: '/network',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsRoute = NewsRouteImport.update({
+  id: '/news',
+  path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgrammesRoute = ProgrammesRouteImport.update({
+  id: '/programmes',
+  path: '/programmes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResearchRoute = ResearchRouteImport.update({
@@ -89,6 +115,16 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const NewsIndexRoute = NewsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => NewsRoute,
+} as any)
+const NewsSlugRoute = NewsSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => NewsRoute,
+} as any)
 const ResearchIndexRoute = ResearchIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -106,14 +142,20 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/collaboration': typeof CollaborationRoute
   '/contact': typeof ContactRoute
+  '/governance': typeof GovernanceRoute
   '/membership': typeof MembershipRoute
+  '/network': typeof NetworkRoute
+  '/news': typeof NewsRouteWithChildren
   '/privacy': typeof PrivacyRoute
+  '/programmes': typeof ProgrammesRoute
   '/research': typeof ResearchRouteWithChildren
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/news/$slug': typeof NewsSlugRoute
   '/research/$slug': typeof ResearchSlugRoute
+  '/news/': typeof NewsIndexRoute
   '/research/': typeof ResearchIndexRoute
 }
 export interface FileRoutesByTo {
@@ -122,13 +164,18 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/collaboration': typeof CollaborationRoute
   '/contact': typeof ContactRoute
+  '/governance': typeof GovernanceRoute
   '/membership': typeof MembershipRoute
+  '/network': typeof NetworkRoute
   '/privacy': typeof PrivacyRoute
+  '/programmes': typeof ProgrammesRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/news/$slug': typeof NewsSlugRoute
   '/research/$slug': typeof ResearchSlugRoute
+  '/news': typeof NewsIndexRoute
   '/research': typeof ResearchIndexRoute
 }
 export interface FileRoutesById {
@@ -139,14 +186,20 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/collaboration': typeof CollaborationRoute
   '/contact': typeof ContactRoute
+  '/governance': typeof GovernanceRoute
   '/membership': typeof MembershipRoute
+  '/network': typeof NetworkRoute
+  '/news': typeof NewsRouteWithChildren
   '/privacy': typeof PrivacyRoute
+  '/programmes': typeof ProgrammesRoute
   '/research': typeof ResearchRouteWithChildren
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/news/$slug': typeof NewsSlugRoute
   '/research/$slug': typeof ResearchSlugRoute
+  '/news/': typeof NewsIndexRoute
   '/research/': typeof ResearchIndexRoute
 }
 export interface FileRouteTypes {
@@ -157,14 +210,20 @@ export interface FileRouteTypes {
     | '/auth'
     | '/collaboration'
     | '/contact'
+    | '/governance'
     | '/membership'
+    | '/network'
+    | '/news'
     | '/privacy'
+    | '/programmes'
     | '/research'
     | '/reset-password'
     | '/sitemap.xml'
     | '/terms'
     | '/admin'
+    | '/news/$slug'
     | '/research/$slug'
+    | '/news/'
     | '/research/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -173,13 +232,18 @@ export interface FileRouteTypes {
     | '/auth'
     | '/collaboration'
     | '/contact'
+    | '/governance'
     | '/membership'
+    | '/network'
     | '/privacy'
+    | '/programmes'
     | '/reset-password'
     | '/sitemap.xml'
     | '/terms'
     | '/admin'
+    | '/news/$slug'
     | '/research/$slug'
+    | '/news'
     | '/research'
   id:
     | '__root__'
@@ -189,14 +253,20 @@ export interface FileRouteTypes {
     | '/auth'
     | '/collaboration'
     | '/contact'
+    | '/governance'
     | '/membership'
+    | '/network'
+    | '/news'
     | '/privacy'
+    | '/programmes'
     | '/research'
     | '/reset-password'
     | '/sitemap.xml'
     | '/terms'
     | '/_authenticated/admin'
+    | '/news/$slug'
     | '/research/$slug'
+    | '/news/'
     | '/research/'
   fileRoutesById: FileRoutesById
 }
@@ -207,8 +277,12 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   CollaborationRoute: typeof CollaborationRoute
   ContactRoute: typeof ContactRoute
+  GovernanceRoute: typeof GovernanceRoute
   MembershipRoute: typeof MembershipRoute
+  NetworkRoute: typeof NetworkRoute
+  NewsRoute: typeof NewsRouteWithChildren
   PrivacyRoute: typeof PrivacyRoute
+  ProgrammesRoute: typeof ProgrammesRoute
   ResearchRoute: typeof ResearchRouteWithChildren
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -259,6 +333,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/governance': {
+      id: '/governance'
+      path: '/governance'
+      fullPath: '/governance'
+      preLoaderRoute: typeof GovernanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/membership': {
       id: '/membership'
       path: '/membership'
@@ -266,11 +347,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MembershipRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/network': {
+      id: '/network'
+      path: '/network'
+      fullPath: '/network'
+      preLoaderRoute: typeof NetworkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news': {
+      id: '/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/programmes': {
+      id: '/programmes'
+      path: '/programmes'
+      fullPath: '/programmes'
+      preLoaderRoute: typeof ProgrammesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/research': {
@@ -308,6 +410,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/news/': {
+      id: '/news/'
+      path: '/'
+      fullPath: '/news/'
+      preLoaderRoute: typeof NewsIndexRouteImport
+      parentRoute: typeof NewsRoute
+    }
+    '/news/$slug': {
+      id: '/news/$slug'
+      path: '/$slug'
+      fullPath: '/news/$slug'
+      preLoaderRoute: typeof NewsSlugRouteImport
+      parentRoute: typeof NewsRoute
+    }
     '/research/': {
       id: '/research/'
       path: '/'
@@ -336,6 +452,18 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface NewsRouteChildren {
+  NewsSlugRoute: typeof NewsSlugRoute
+  NewsIndexRoute: typeof NewsIndexRoute
+}
+
+const NewsRouteChildren: NewsRouteChildren = {
+  NewsSlugRoute: NewsSlugRoute,
+  NewsIndexRoute: NewsIndexRoute,
+}
+
+const NewsRouteWithChildren = NewsRoute._addFileChildren(NewsRouteChildren)
+
 interface ResearchRouteChildren {
   ResearchSlugRoute: typeof ResearchSlugRoute
   ResearchIndexRoute: typeof ResearchIndexRoute
@@ -357,8 +485,12 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   CollaborationRoute: CollaborationRoute,
   ContactRoute: ContactRoute,
+  GovernanceRoute: GovernanceRoute,
   MembershipRoute: MembershipRoute,
+  NetworkRoute: NetworkRoute,
+  NewsRoute: NewsRouteWithChildren,
   PrivacyRoute: PrivacyRoute,
+  ProgrammesRoute: ProgrammesRoute,
   ResearchRoute: ResearchRouteWithChildren,
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

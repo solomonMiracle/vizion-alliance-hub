@@ -1,5 +1,11 @@
 import { queryOptions } from "@tanstack/react-query";
-import { getResearch, getPublicOrganisation, getAdminData } from "./alliance.functions";
+import {
+  getResearch,
+  getPublicOrganisation,
+  getAdminData,
+  getArticles,
+  getArticle,
+} from "./alliance.functions";
 export const researchQuery = () =>
   queryOptions({ queryKey: ["research"], queryFn: () => getResearch(), staleTime: 30000 });
 export const organisationQuery = () =>
@@ -14,4 +20,12 @@ export const adminQuery = () =>
     queryFn: () => getAdminData(),
     retry: false,
     staleTime: 0,
+  });
+export const articlesQuery = () =>
+  queryOptions({ queryKey: ["articles"], queryFn: () => getArticles(), staleTime: 30000 });
+export const articleQuery = (slug: string) =>
+  queryOptions({
+    queryKey: ["articles", slug],
+    queryFn: () => getArticle({ data: { slug } }),
+    staleTime: 30000,
   });

@@ -42,6 +42,12 @@ use the editor.
 - has_role intentionally uses a fixed-search-path SECURITY DEFINER function callable by authenticated users, so role policies avoid recursion; anonymous callers have no execute access.
 - The opening network visual is illustrative, CDN-backed WebP with reserved dimensions and high fetch priority, to reduce first-screen transfer cost.
 
-- Use fluid container gutters, clamped heading sizes and auto-fitting research cards (three-across on desktop so six areas form even rows) in shared styles, so pages adapt continuously without squeezing content at intermediate widths.
+- Use fluid container gutters, clamped heading sizes and auto-fitting research cards (four-across on desktop so eight areas form even rows) in shared styles, so pages adapt continuously without squeezing content at intermediate widths.
 - Keep the shared header navy with light navigation and locally isolated logo blending, so the original dark-backed logo integrates without altering the source artwork.
 - Keep owner-verified organisation details (company, address, contact email, founders, external links) as shared constants in src/lib/content.ts, so footer, contact and legal pages never drift apart.
+- The live site and the preview share one database: widen CHECK lists (membership categories, enquiry kinds) instead of replacing them, so the published build keeps accepting submissions until the next publish.
+- Keep the brand accent in the --accent, --accent-foreground, --accent-bright (text on navy) and --accent-soft tokens only, so the accent colour can be changed in one place.
+- Keep governance bodies, programmes (with status), membership categories and enquiry routes as typed constants in src/lib/content.ts; pages render names and statuses from there so no page states an unconfirmed appointment or status.
+- Hide external links (LinkedIn, Charter) while their constant is empty, so no dead or placeholder link is published.
+- Articles are plain text split into paragraphs, stored in the articles table and edited only through admin-checked server functions; never render stored HTML.
+- Moved pages keep their old address with a permanent redirect (/collaboration, earlier research slugs).

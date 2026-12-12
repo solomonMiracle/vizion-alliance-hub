@@ -4,6 +4,9 @@ import {
   applicationInsert,
   enquirySchema,
   reviewSchema,
+  partnershipSchema,
+  partnershipInsert,
+  articleSchema,
 } from "@/lib/validation";
 const application = {
   full_name: "Test Researcher",
@@ -12,7 +15,7 @@ const application = {
   professional_role: "Researcher",
   country: "United Kingdom",
   expertise: "Trustworthy AI",
-  category: "Academic and Research" as const,
+  category: "Research and Academic Members" as const,
   statement: "I would like to explore responsible AI research.",
   profile_url: "",
   consent: true as const,
@@ -54,7 +57,7 @@ describe("Founding-stage submission rules", () => {
         full_name: "Test",
         email: "test@example.org",
         organisation: "",
-        kind: "General",
+        kind: "General Enquiries",
         message: "short",
         consent: true,
         website: "",
@@ -70,5 +73,73 @@ describe("Founding-stage submission rules", () => {
     });
     expect(result.status).toBe("approved");
     expect(result).not.toHaveProperty("create_account");
+  });
+  it("accepts each of the seven proposed membership categories and no others", () => {
+    for (const category of [
+      "Individual Members",
+      "Research and Academic Members",
+      "Technical and Innovation Members",
+      "Institutional Members",
+      "Corporate and Industry Members",
+      "Strategic Partners",
+      "Honorary and Distinguished Members",
+    ])
+      expect(applicationSchema.safeParse({ ...application, category }).success).toBe(true);
+    expect(applicationSchema.safeParse({ ...application, category: "Fellow" }).success).toBe(false);
+  });
+});
+const partnership = {
+  organisation_name: "Test University",
+  organisation_type: "University or higher education institution" as const,
+  country: "Ghana",
+  website: "",
+  contact_name: "Test Contact",
+  email: "contact@example.org",
+  collaboration_area: "Joint research" as const,
+  description: "We would like to explore joint research in robotics.",
+  consent: true as const,
+  website_confirm: "",
+};
+describe("Partnership enquiry rules", () => {
+  it("never lets an enquirer set a status, so an enquiry cannot establish a partnership", () => {
+    const result = partnershipInsert(
+      partnershipSchema.parse({ ...partnership, status: "closed", partner: true }),
+    );
+    expect(result).not.toHaveProperty("status");
+    expect(result).not.toHaveProperty("partner");
+    expect(result).not.toHaveProperty("website_confirm");
+  });
+  it("requires a professional email, a description and privacy acknowledgement", () => {
+    expect(partnershipSchema.safeParse({ ...partnership, email: "nope" }).success).toBe(false);
+    expect(partnershipSchema.safeParse({ ...partnership, description: "short" }).success).toBe(
+      false,
+    );
+    expect(partnershipSchema.safeParse({ ...partnership, consent: false }).success).toBe(false);
+  });
+  it("rejects a filled spam trap and unsafe website links", () => {
+    expect(partnershipSchema.safeParse({ ...partnership, website_confirm: "x" }).success).toBe(
+      false,
+    );
+    expect(
+      partnershipSchema.safeParse({ ...partnership, website: "javascript:alert(1)" }).success,
+    ).toBe(false);
+  });
+});
+describe("Article rules", () => {
+  it("requires a named author and a clean link name", () => {
+    const article = {
+      slug: "alliance-launch",
+      title: "Title",
+      category: "Announcement",
+      author_name: "Author",
+      author_role: "",
+      summary: "Summary",
+      body: "Body",
+      published: false,
+      published_at: "2026-12-12",
+    };
+    expect(articleSchema.safeParse(article).success).toBe(true);
+    expect(articleSchema.safeParse({ ...article, author_name: "" }).success).toBe(false);
+    expect(articleSchema.safeParse({ ...article, slug: "Bad Slug" }).success).toBe(false);
   });
 });

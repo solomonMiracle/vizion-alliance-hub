@@ -3,9 +3,15 @@ import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
-import { categories, enquiryKinds } from "@/lib/content";
-import { applicationSchema, enquirySchema } from "@/lib/validation";
-import { submitApplication, submitEnquiry } from "@/lib/alliance.functions";
+import {
+  categories,
+  enquiryKinds,
+  organisationTypes,
+  collaborationAreas,
+  type EnquiryKind,
+} from "@/lib/content";
+import { applicationSchema, enquirySchema, partnershipSchema } from "@/lib/validation";
+import { submitApplication, submitEnquiry, submitPartnership } from "@/lib/alliance.functions";
 export function Field({
   label,
   name,
@@ -77,7 +83,7 @@ export function MembershipForm() {
         </div>
       ) : (
         <>
-          <h2>Apply to join the alliance</h2>
+          <h2>Join VIZION Alliance</h2>
           <p>
             Tell us about your expertise and what brings you here. All applications are reviewed.
             Fields marked * are required.
@@ -86,11 +92,11 @@ export function MembershipForm() {
             <div className="fields-grid">
               <Field label="Full name" name="full_name" maxLength={100} />
               <Field label="Professional email" name="email" type="email" maxLength={255} />
-              <Field label="Organisation" name="organisation" />
-              <Field label="Professional role" name="professional_role" />
               <Field label="Country" name="country" maxLength={100} />
+              <Field label="Organisation or institution" name="organisation" />
+              <Field label="Professional background" name="professional_role" />
               <label className="field">
-                Membership category *
+                Preferred membership category *
                 <select name="category" required defaultValue="">
                   <option value="" disabled>
                     Select a category
@@ -103,7 +109,7 @@ export function MembershipForm() {
               <div className="full-field">
                 <Field label="Area of expertise" name="expertise" maxLength={500} />
                 <label className="field">
-                  Statement of interest *
+                  Short statement explaining your interest in the Alliance *
                   <textarea
                     name="statement"
                     minLength={20}
@@ -113,7 +119,7 @@ export function MembershipForm() {
                   />
                 </label>
                 <Field
-                  label="LinkedIn or professional profile URL"
+                  label="LinkedIn or professional profile (optional)"
                   name="profile_url"
                   type="url"
                   required={false}
@@ -138,7 +144,7 @@ export function MembershipForm() {
     </div>
   );
 }
-export function EnquiryForm({ kind = "General" }: { kind?: (typeof enquiryKinds)[number] }) {
+export function EnquiryForm({ kind = "General Enquiries" }: { kind?: EnquiryKind }) {
   const [error, setError] = useState("");
   const save = useServerFn(submitEnquiry);
   const mutation = useMutation({ mutationFn: save });
@@ -180,7 +186,7 @@ export function EnquiryForm({ kind = "General" }: { kind?: (typeof enquiryKinds)
               <Field label="Organisation" name="organisation" required={false} />
               <label className="field">
                 Enquiry type *
-                <select name="kind" defaultValue={kind}>
+                <select name="kind" defaultValue={kind} key={kind}>
                   {enquiryKinds.map((k) => (
                     <option key={k}>{k}</option>
                   ))}
@@ -206,6 +212,110 @@ export function EnquiryForm({ kind = "General" }: { kind?: (typeof enquiryKinds)
             )}
             <button className="button orange" disabled={mutation.isPending}>
               {mutation.isPending ? "Sending enquiry…" : "Send enquiry"}
+              <ArrowUpRight size={17} />
+            </button>
+          </form>
+        </>
+      )}
+    </div>
+  );
+}
+export function PartnershipForm() {
+  const [error, setError] = useState("");
+  const save = useServerFn(submitPartnership);
+  const mutation = useMutation({ mutationFn: save });
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const parsed = partnershipSchema.safeParse({
+      ...Object.fromEntries(f),
+      consent: f.get("consent") === "on",
+    });
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message ?? "Please check your details.");
+      return;
+    }
+    setError("");
+    mutation.mutate({ data: parsed.data });
+  }
+  return (
+    <div className="form-card" id="become-a-partner">
+      {mutation.isSuccess ? (
+        <div className="form-success" role="status">
+          <CheckCircle2 size={30} />
+          <h3>Partnership enquiry received</h3>
+          <p>
+            Your enquiry has been saved for review. This does not establish a formal partnership.
+            Thank you for your interest in VIZION Alliance.
+          </p>
+        </div>
+      ) : (
+        <>
+          <h2>Partnership enquiry</h2>
+          <p>
+            Tell us about your organisation and the collaboration you have in mind. Submitting an
+            enquiry does not automatically establish a formal partnership. Fields marked * are
+            required.
+          </p>
+          <form onSubmit={submit}>
+            <div className="fields-grid">
+              <Field label="Organisation name" name="organisation_name" />
+              <label className="field">
+                Organisation type *
+                <select name="organisation_type" required defaultValue="">
+                  <option value="" disabled>
+                    Select a type
+                  </option>
+                  {organisationTypes.map((t) => (
+                    <option key={t}>{t}</option>
+                  ))}
+                </select>
+              </label>
+              <Field label="Country" name="country" maxLength={100} />
+              <label className="field">
+                Website
+                <input name="website" type="url" maxLength={500} placeholder="https://" />
+              </label>
+              <Field label="Contact person's name" name="contact_name" maxLength={100} />
+              <Field label="Professional email" name="email" type="email" maxLength={255} />
+              <div className="full-field">
+                <label className="field">
+                  Area of collaboration *
+                  <select name="collaboration_area" required defaultValue="">
+                    <option value="" disabled>
+                      Select an area
+                    </option>
+                    {collaborationAreas.map((a) => (
+                      <option key={a}>{a}</option>
+                    ))}
+                  </select>
+                </label>
+                <label className="field">
+                  Description of proposed collaboration *
+                  <textarea
+                    name="description"
+                    required
+                    minLength={20}
+                    maxLength={3000}
+                    placeholder="What would you like to explore with VIZION Alliance?"
+                  />
+                </label>
+              </div>
+            </div>
+            <div className="honey" aria-hidden="true">
+              <label>
+                Leave this field empty
+                <input name="website_confirm" tabIndex={-1} autoComplete="off" />
+              </label>
+            </div>
+            <PrivacyConsent />
+            {(error || mutation.isError) && (
+              <p role="alert" className="form-error">
+                {error || mutation.error?.message}
+              </p>
+            )}
+            <button className="button orange" disabled={mutation.isPending}>
+              {mutation.isPending ? "Sending enquiry…" : "Submit partnership enquiry"}
               <ArrowUpRight size={17} />
             </button>
           </form>

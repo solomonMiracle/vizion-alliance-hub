@@ -11,20 +11,33 @@ import {
   Boxes,
   Bot,
   Cpu,
-  ShieldCheck,
+  Blocks,
+  HeartPulse,
+  Rocket,
 } from "lucide-react";
-import { organisation, type Research } from "@/lib/content";
+import { organisation, tagline, type Research, type ArticleSummary } from "@/lib/content";
 import allianceLogo from "@/assets/vizion-alliance-logo.webp.asset.json";
-export const researchIcons = [BrainCircuit, RadioTower, Boxes, Bot, Cpu, ShieldCheck];
+export const researchIcons = [
+  BrainCircuit,
+  Bot,
+  Cpu,
+  RadioTower,
+  Boxes,
+  Blocks,
+  HeartPulse,
+  Rocket,
+];
 export function Wordmark() {
   return <img className="wordmark" src={allianceLogo.url} alt="" width={1200} height={732} />;
 }
 const nav = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About Us" },
-  { to: "/research", label: "Research & Innovation" },
-  { to: "/collaboration", label: "Collaboration" },
+  { to: "/about", label: "About" },
+  { to: "/research", label: "Research" },
+  { to: "/governance", label: "Governance" },
+  { to: "/programmes", label: "Programmes" },
+  { to: "/network", label: "Partnerships" },
   { to: "/membership", label: "Membership" },
+  { to: "/news", label: "News" },
   { to: "/contact", label: "Contact" },
 ] as const;
 export function SiteHeader() {
@@ -35,10 +48,8 @@ export function SiteHeader() {
     <>
       <div className="topline">
         <div className="container">
-          <span>Connecting minds. Advancing research. Transforming technology.</span>
-          <span>
-            Coordinated by VizionMinds Ltd <ArrowUpRight size={12} />
-          </span>
+          <span>{tagline}</span>
+          <span>International Research, Innovation and Collaboration Network</span>
         </div>
       </div>
       <header className="site-header">
@@ -48,18 +59,13 @@ export function SiteHeader() {
           </Link>
           <nav aria-label="Main navigation" className="desktop-nav">
             {nav.map((n) => (
-              <Link
-                key={n.to}
-                to={n.to}
-                activeProps={{ className: "active" }}
-                activeOptions={{ exact: n.to === "/" }}
-              >
+              <Link key={n.to} to={n.to} activeProps={{ className: "active" }}>
                 {n.label}
               </Link>
             ))}
           </nav>
           <Link to="/membership" className="button orange header-join">
-            Join the Alliance <ArrowUpRight size={15} />
+            Join the Network <ArrowUpRight size={15} />
           </Link>
           <button
             className="menu-button"
@@ -72,6 +78,7 @@ export function SiteHeader() {
         </div>
         {open && (
           <nav className="mobile-nav" aria-label="Mobile navigation">
+            <Link to="/">Home</Link>
             {nav.map((n) => (
               <Link key={n.to} to={n.to}>
                 {n.label}
@@ -92,41 +99,53 @@ export function SiteFooter({ signedIn = false }: { signedIn?: boolean }) {
             <Wordmark />
           </Link>
           <p>
-            Connecting knowledge and expertise across countries and continents to shape intelligent,
-            connected and resilient technologies.
+            An international research, innovation and collaboration network connecting people and
+            institutions across disciplines, industries and borders.
           </p>
           <span className="coordinator">
-            Coordinated by {organisation.company}, registered in England and Wales, Company No.{" "}
-            {organisation.companyNumber}
+            VIZION Alliance is not a separately incorporated organisation. During its founding phase
+            it is hosted by {organisation.company}, registered in England and Wales, Company No.{" "}
+            {organisation.companyNumber}, which provides administrative and operational support.
           </span>
         </div>
         <div>
-          <h3>Explore the alliance</h3>
-          <Link to="/about">About & Governance</Link>
-          <Link to="/research">Research & Innovation</Link>
-          <Link to="/collaboration">Collaboration</Link>
+          <h3>The Alliance</h3>
+          <Link to="/about">About</Link>
+          <Link to="/governance">Governance and Leadership</Link>
+          <Link to="/research">Research and Innovation</Link>
+          <Link to="/programmes">Programmes and Initiatives</Link>
+          <Link to="/news">News, Insights and Publications</Link>
         </div>
         <div>
-          <h3>Connect with us</h3>
-          <Link to="/membership">Become a member</Link>
-          <Link to="/contact">General enquiries</Link>
-          <a href={organisation.vizionMindsUrl} target="_blank" rel="noopener noreferrer">
-            VizionMinds
-          </a>
-          <a href={organisation.linkedInUrl} target="_blank" rel="noopener noreferrer">
-            LinkedIn
-          </a>
+          <h3>Take part</h3>
+          <Link to="/membership">Membership</Link>
+          <Link to="/network">Global Network and Partnerships</Link>
+          <Link to="/contact">Contact</Link>
           {signedIn ? (
             <Link to="/admin">Administration</Link>
           ) : (
             <Link to="/auth">Administrator sign-in</Link>
           )}
         </div>
+        <div>
+          <h3>Contact</h3>
+          <a href={`mailto:${organisation.email}`}>{organisation.email}</a>
+          <span className="footer-address">
+            c/o {organisation.company}
+            <br />
+            {organisation.addressLines.join(", ")}
+          </span>
+          {organisation.linkedInUrl && (
+            <a href={organisation.linkedInUrl} target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+          )}
+        </div>
       </div>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} VIZION Alliance. All rights reserved.</span>
         <div>
-          <Link to="/privacy">Privacy</Link>
+          <Link to="/privacy">Privacy and cookies</Link>
           <Link to="/terms">Terms of use</Link>
         </div>
       </div>
@@ -170,33 +189,27 @@ export function MembershipCallout() {
     <section className="membership-callout">
       <div className="container callout-inner">
         <div>
-          <Eyebrow>Become part of something bigger</Eyebrow>
-          <h2>
-            Great ideas begin with
-            <br />
-            meaningful connections.
-          </h2>
-          <p>Bring your expertise. Find common ground. Help shape what comes next.</p>
+          <Eyebrow>Call to collaborate</Eyebrow>
+          <h2>Bring your expertise. Help shape what comes next.</h2>
+          <p>
+            Whether you are a researcher, an engineer, an entrepreneur or an institution, there is a
+            way to take part.
+          </p>
         </div>
-        <Link to="/membership" className="button orange">
-          Join the Alliance <ArrowUpRight size={18} />
-        </Link>
+        <div className="callout-actions">
+          <Link to="/membership" className="button orange">
+            Join the Network <ArrowUpRight size={18} />
+          </Link>
+          <Link to="/network" className="button outline">
+            Partner With Us <ArrowRight size={18} />
+          </Link>
+        </div>
       </div>
     </section>
   );
 }
-export function Ecosystem() {
-  return (
-    <div className="ecosystem">
-      <h2>Our ecosystem</h2>
-      <p>
-        The VIZION Alliance works alongside the ASSET International Conference, where research is
-        presented and published, and the VX International Tech Summit, where innovation meets
-        industry, investors and founders. The Alliance turns those relationships into joint research
-        and innovation projects.
-      </p>
-    </div>
-  );
+export function StatusBadge({ children }: { children: ReactNode }) {
+  return <span className="stage-badge">{children}</span>;
 }
 export function ResearchCards({ items }: { items: Research[] }) {
   return (
@@ -212,16 +225,40 @@ export function ResearchCards({ items }: { items: Research[] }) {
           >
             <div className="card-top">
               <Icon size={28} strokeWidth={1.4} />
-              <span>0{r.sort_order}</span>
+              <StatusBadge>Planned focus area</StatusBadge>
             </div>
             <h3>{r.short_title}</h3>
             <p>{r.summary}</p>
             <span className="card-more">
-              Explore research <ArrowUpRight size={17} />
+              Explore this area <ArrowUpRight size={17} />
             </span>
           </Link>
         );
       })}
+    </div>
+  );
+}
+export function formatDate(value: string) {
+  return new Date(value).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+export function ArticleList({ items }: { items: ArticleSummary[] }) {
+  return (
+    <div className="article-list">
+      {items.map((a) => (
+        <Link className="article-card" key={a.slug} to="/news/$slug" params={{ slug: a.slug }}>
+          <span className="article-meta">
+            {a.category} · {formatDate(a.published_at)}
+          </span>
+          <h3>{a.title}</h3>
+          <p>{a.summary}</p>
+          <span className="article-author">By {a.author_name}</span>
+        </Link>
+      ))}
     </div>
   );
 }

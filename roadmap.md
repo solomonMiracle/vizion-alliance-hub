@@ -1,13 +1,13 @@
-# Founding-stage launch
-- [x] Institutional design, public pages, and six editable research areas
-- [x] Persistent, validated membership applications and enquiry inbox
-- [x] Private administrator reviews, research publishing, leadership and contact controls
-- [x] Sign-in and recovery screens; anonymous and non-admin access protection verified
-- [x] Live submission/review/publishing/sign-out checks and validation tests
-- [x] Supplied VIZION Alliance logo and inclusive global-collaboration positioning
+# Institutional vision update (12 December 2026)
+- [x] New structure: About, Research (eight areas), Governance, Programmes, Partnerships, Membership (seven categories), News, Contact (six routes)
+- [x] Partnership enquiry form and inbox; news and publications editor in administration
+- [x] Governance diagram with chairs shown as "Appointment pending"
+- [ ] Name spelling (VIZION vs Vision): waits for the owner's answer; VIZION in use
+- [ ] Accent colour (violet vs orange): waits for the owner's answer; violet in use
+- [ ] Named co-founders and Academic Chair on Governance: waits for the owner's answer; only the Founder is named
+- [ ] LinkedIn address and Charter PDF: links hidden until the owner supplies them
 - [ ] First real administrator: waits for owner's account identity and authorisation
-- [x] Founders, governance, ecosystem, company and contact details, Founding Member terms and final privacy information
-- [ ] Charter PDF and LinkedIn address: placeholders until the owner supplies them
 - [ ] Terms of use: still marked as a draft until the owner supplies final wording
-- [ ] Optional owner email alerts: waits for notification recipient and verified sending domain
-- [ ] Real email/password, social sign-in, and recovery-link delivery: waits for an owner account or a real sign-in flow; temporary test session checks do not verify these
+- [ ] Owner email alerts for submissions: waits for a notification recipient and a verified sending domain
+- [ ] Real sign-in and recovery-email delivery: untested until an owner account exists
+- [ ] Publish: the live site shows the new research areas already but needs a publish for the new pages

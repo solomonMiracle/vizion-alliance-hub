@@ -4,8 +4,10 @@ import { organisation, pageHead } from "@/lib/content";
 export const Route = createFileRoute("/privacy")({
   head: () =>
     pageHead(
-      "Privacy information",
-      "How VIZION Alliance collects, uses, shares and keeps personal information from membership applications and enquiries, and your rights under UK GDPR.",
+      "Privacy and cookies",
+      "How VIZION Alliance collects, uses, shares and keeps personal information from applications and enquiries, how cookies are used, and your rights under UK GDPR.",
+      false,
+      "/privacy",
     ),
   component: Legal,
 });
@@ -13,15 +15,16 @@ function Legal() {
   return (
     <>
       <PageIntro
-        label="Privacy information"
-        title="Privacy information"
+        label="Privacy and cookies"
+        title="Privacy and cookie information"
         description="How we handle personal information from visitors, applicants and members."
       />
       <section className="container section prose" style={{ maxWidth: 850 }}>
         <h2>Data controller</h2>
         <p>
           {organisation.company} (Company No. {organisation.companyNumber}),{" "}
-          {organisation.addressLines.join(", ")}, on behalf of the VIZION Alliance. Privacy contact:{" "}
+          {organisation.addressLines.join(", ")}, the founding host organisation, on behalf of the
+          VIZION Alliance. Privacy contact:{" "}
           <a href={`mailto:${organisation.email}`}>{organisation.email}</a>.
         </p>
         <h2>What we collect</h2>
@@ -29,11 +32,14 @@ function Legal() {
           Membership applications collect your name, professional email, organisation, role,
           country, expertise, category, statement of interest and optional professional profile
           link. Enquiries collect your name, email, organisation, enquiry type and message.
+          Partnership enquiries collect the organisation's name, type, country and website, the
+          contact person's name and professional email, the area of collaboration and a description.
         </p>
         <h2>Why we collect it</h2>
         <p>
           Details are used to review membership interest, respond to enquiries, and discuss
-          potential collaboration. Submitting an application does not confer membership.
+          potential collaboration. Submitting an application does not confer membership, and a
+          partnership enquiry does not establish a partnership.
         </p>
         <h2>Lawful basis</h2>
         <p>
@@ -43,7 +49,7 @@ function Legal() {
         <h2>Who can access it</h2>
         <p>
           Submissions are stored in Lovable Cloud and are accessible only to authorised
-          administrators. Application and enquiry details are not published publicly.
+          administrators. Application, enquiry and partnership details are not published publicly.
         </p>
         <h2>Sharing</h2>
         <p>
@@ -54,8 +60,9 @@ function Legal() {
         </p>
         <h2>Retention</h2>
         <p>
-          Enquiries are kept for up to 12 months; membership applications and member records for as
-          long as the membership lasts plus 2 years, then deleted.
+          Enquiries, including partnership enquiries, are kept for up to 12 months; membership
+          applications and member records for as long as the membership lasts plus 2 years, then
+          deleted.
         </p>
         <h2>Your rights under UK GDPR</h2>
         <p>
@@ -73,11 +80,13 @@ function Legal() {
           Where data is processed outside the UK, we rely on appropriate safeguards such as UK
           adequacy regulations or standard contractual clauses.
         </p>
-        <h2>Cookies and optional tracking</h2>
+        <h2 id="cookies">Cookies and similar technologies</h2>
         <p>
-          This launch does not introduce advertising or optional analytics tracking. Administrator
-          sign-in uses essential session storage. This notice must be updated if optional tracking
-          is introduced.
+          This website does not use advertising cookies and does not share browsing data with
+          advertisers. Administrator sign-in uses essential browser storage to keep an administrator
+          signed in. The website records basic usage statistics, such as pages viewed, to help us
+          understand how the site is used. This notice will be updated before any optional tracking
+          is introduced, and consent will be requested where the law requires it.
         </p>
       </section>
     </>

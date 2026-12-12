@@ -9,7 +9,11 @@ import {
   researchSchema,
   leadershipSchema,
   settingsSchema,
+  partnershipSchema,
+  partnershipInsert,
+  articleSchema,
 } from "./validation";
+import { z } from "zod";
 export const getResearch = createServerFn({ method: "GET" }).handler(async () => {
   const { publicClient } = await import("./cloud.server");
   const { data, error } = await publicClient()
@@ -54,6 +58,40 @@ export const submitEnquiry = createServerFn({ method: "POST" })
     if (error) throw new Error("Your enquiry could not be saved. Please try again.");
     return { saved: true };
   });
+export const submitPartnership = createServerFn({ method: "POST" })
+  .inputValidator(partnershipSchema)
+  .handler(async ({ data }) => {
+    const { publicClient } = await import("./cloud.server");
+    const { error } = await publicClient()
+      .from("partnership_enquiries")
+      .insert(partnershipInsert(data));
+    if (error) throw new Error("Your enquiry could not be saved. Please try again.");
+    return { saved: true };
+  });
+export const getArticles = createServerFn({ method: "GET" }).handler(async () => {
+  const { publicClient } = await import("./cloud.server");
+  const { data, error } = await publicClient()
+    .from("articles")
+    .select("slug,title,category,author_name,author_role,summary,published_at")
+    .eq("published", true)
+    .order("published_at", { ascending: false })
+    .limit(50);
+  if (error) throw new Error("News could not be loaded.");
+  return data;
+});
+export const getArticle = createServerFn({ method: "GET" })
+  .inputValidator(z.object({ slug: z.string().min(1).max(120) }))
+  .handler(async ({ data }) => {
+    const { publicClient } = await import("./cloud.server");
+    const { data: article, error } = await publicClient()
+      .from("articles")
+      .select("slug,title,category,author_name,author_role,summary,body,published_at")
+      .eq("published", true)
+      .eq("slug", data.slug)
+      .maybeSingle();
+    if (error) throw new Error("The article could not be loaded.");
+    return article;
+  });
 export const getAdminData = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
@@ -63,23 +101,32 @@ export const getAdminData = createServerFn({ method: "GET" })
     });
     if (error || !admin) throw new Error("Access denied. Administrator authorisation is required.");
     const db = context.supabase;
-    const [applications, enquiries, research, leadership, settings] = await Promise.all([
-      db
-        .from("membership_applications")
-        .select("*")
-        .order("created_at", { ascending: false })
-        .limit(100),
-      db.from("enquiries").select("*").order("created_at", { ascending: false }).limit(100),
-      db.from("research_content").select("*").order("sort_order"),
-      db.from("leadership_entries").select("*").limit(100),
-      db.from("public_settings").select("*").single(),
-    ]);
+    const [applications, enquiries, research, leadership, settings, partnerships, articles] =
+      await Promise.all([
+        db
+          .from("membership_applications")
+          .select("*")
+          .order("created_at", { ascending: false })
+          .limit(100),
+        db.from("enquiries").select("*").order("created_at", { ascending: false }).limit(100),
+        db.from("research_content").select("*").order("sort_order"),
+        db.from("leadership_entries").select("*").limit(100),
+        db.from("public_settings").select("*").single(),
+        db
+          .from("partnership_enquiries")
+          .select("*")
+          .order("created_at", { ascending: false })
+          .limit(100),
+        db.from("articles").select("*").order("published_at", { ascending: false }).limit(100),
+      ]);
     if (
       applications.error ||
       enquiries.error ||
       research.error ||
       leadership.error ||
-      settings.error
+      settings.error ||
+      partnerships.error ||
+      articles.error
     )
       throw new Error("Administration information could not be loaded.");
     return {
@@ -88,6 +135,8 @@ export const getAdminData = createServerFn({ method: "GET" })
       research: research.data,
       leadership: leadership.data,
       settings: settings.data,
+      partnerships: partnerships.data,
+      articles: articles.data,
     };
   });
 export const reviewApplication = createServerFn({ method: "POST" })
@@ -168,5 +217,43 @@ export const saveSettings = createServerFn({ method: "POST" })
       .update(data)
       .eq("id", "contact");
     if (error) throw new Error("Contact information could not be saved.");
+    return { saved: true };
+  });
+export const reviewPartnership = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(enquiryReviewSchema)
+  .handler(async ({ data, context }) => {
+    const { data: admin } = await context.supabase.rpc("has_role", {
+      _user_id: context.userId,
+      _role: "admin",
+    });
+    if (!admin) throw new Error("Access denied.");
+    const { error } = await context.supabase
+      .from("partnership_enquiries")
+      .update({ status: data.status })
+      .eq("id", data.id);
+    if (error) throw new Error("Partnership enquiry could not be updated.");
+    return { saved: true };
+  });
+export const saveArticle = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(articleSchema)
+  .handler(async ({ data, context }) => {
+    const { data: admin } = await context.supabase.rpc("has_role", {
+      _user_id: context.userId,
+      _role: "admin",
+    });
+    if (!admin) throw new Error("Access denied.");
+    const { id, published_at, ...rest } = data;
+    const values = { ...rest, published_at: `${published_at}T09:00:00Z` };
+    const { error } = id
+      ? await context.supabase.from("articles").update(values).eq("id", id)
+      : await context.supabase.from("articles").insert(values);
+    if (error)
+      throw new Error(
+        error.code === "23505"
+          ? "Another article already uses this link name."
+          : "The article could not be saved.",
+      );
     return { saved: true };
   });

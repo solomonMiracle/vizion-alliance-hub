@@ -9,6 +9,8 @@ import {
   ResearchEditor,
   LeadershipEditor,
   SettingsEditor,
+  PartnershipReview,
+  ArticleEditor,
 } from "@/components/admin-editors";
 import { adminQuery } from "@/lib/queries";
 import { pageHead } from "@/lib/content";
@@ -49,7 +51,15 @@ function Admin() {
   const { tab } = Route.useSearch();
   const navigate = Route.useNavigate();
   const client = useQueryClient();
-  const tabs = ["Applications", "Enquiries", "Research", "Leadership", "Contact settings"];
+  const tabs = [
+    "Applications",
+    "Enquiries",
+    "Partnerships",
+    "News",
+    "Research",
+    "Leadership",
+    "Contact settings",
+  ];
   const selected = tabs.includes(tab ?? "") ? tab : "Applications";
   return (
     <>
@@ -60,7 +70,7 @@ function Admin() {
       />
       <section className="container section">
         <div className="section-heading">
-          <p>Showing the latest 100 applications and enquiries.</p>
+          <p>Showing the latest 100 applications, enquiries and partnership enquiries.</p>
           <button
             className="button light"
             onClick={async () => {
@@ -85,7 +95,9 @@ function Admin() {
                 ? ` (${data.applications.length})`
                 : t === "Enquiries"
                   ? ` (${data.enquiries.length})`
-                  : ""}
+                  : t === "Partnerships"
+                    ? ` (${data.partnerships.length})`
+                    : ""}
             </button>
           ))}
         </div>
@@ -104,6 +116,22 @@ function Admin() {
             ) : (
               <p>No enquiries yet.</p>
             ))}
+          {selected === "Partnerships" &&
+            (data.partnerships.length ? (
+              data.partnerships.map((i) => (
+                <PartnershipReview key={`${i.id}-${i.status}`} item={i} />
+              ))
+            ) : (
+              <p>No partnership enquiries yet.</p>
+            ))}
+          {selected === "News" && (
+            <>
+              <ArticleEditor />
+              {data.articles.map((i) => (
+                <ArticleEditor key={`${i.id}-${i.published}`} item={i} />
+              ))}
+            </>
+          )}
           {selected === "Research" &&
             data.research.map((i) => <ResearchEditor key={i.slug} item={i} />)}
           {selected === "Leadership" && (

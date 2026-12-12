@@ -8,6 +8,13 @@
       "when": 1796836123331,
       "tag": "0000_founding_stage_platform",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797104283716,
+      "tag": "0001_institutional_vision_update",
+      "breakpoints": true
     }
   ]
 }

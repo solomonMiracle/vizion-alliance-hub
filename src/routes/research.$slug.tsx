@@ -1,20 +1,32 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowUpRight } from "lucide-react";
 import { PageIntro, LoadError, MissingPage } from "@/components/site";
 import { researchQuery } from "@/lib/queries";
 import { pageHead } from "@/lib/content";
+// Earlier research addresses forward to the thematic area that now covers them.
+const movedSlugs: Record<string, string> = {
+  "trustworthy-ai": "artificial-intelligence",
+  "next-generation-networks": "electronics-telecommunications",
+  "sensing-energy-security": "electronics-telecommunications",
+  "digital-twins": "digital-transformation",
+  "advanced-computing": "engineering-advanced-technology",
+};
 export const Route = createFileRoute("/research/$slug")({
   loader: async ({ context, params }) => {
+    const moved = movedSlugs[params.slug];
+    if (moved) throw redirect({ to: "/research/$slug", params: { slug: moved }, statusCode: 301 });
     const data = await context.queryClient.ensureQueryData(researchQuery());
     const item = data.find((r) => r.slug === params.slug);
     if (!item) throw notFound();
     return item;
   },
-  head: ({ loaderData }) =>
+  head: ({ loaderData, params }) =>
     pageHead(
-      loaderData?.title ?? "Research",
-      loaderData?.summary ?? "Explore the VIZION Alliance research agenda.",
+      loaderData?.title ?? "Research and Innovation",
+      loaderData?.summary ?? "Explore the VIZION Alliance thematic areas.",
+      !loaderData,
+      `/research/${params.slug}`,
     ),
   component: ResearchDetail,
   errorComponent: LoadError,
@@ -27,12 +39,12 @@ function ResearchDetail() {
   if (!r) return <MissingPage />;
   return (
     <>
-      <PageIntro label="Research area" title={r.title} description={r.summary} />
+      <PageIntro label="Planned focus area" title={r.title} description={r.summary} />
       <section className="container section research-detail">
         <div className="prose">
-          <h2>Research overview</h2>
+          <h2>Overview</h2>
           <p>{r.overview}</p>
-          <h2>Research themes</h2>
+          <h2>Themes</h2>
           <div className="theme-chips">
             {r.themes.map((t) => (
               <span key={t}>{t}</span>
@@ -45,21 +57,26 @@ function ResearchDetail() {
         </div>
         <aside>
           <div className="info-card">
-            <h3>Explore collaboration</h3>
+            <h3>Collaborate on this area</h3>
             <p>{r.collaboration}</p>
-            <Link to="/collaboration" className="button" style={{ marginTop: 22 }}>
-              Connect with us <ArrowUpRight size={16} />
+            <Link
+              to="/contact"
+              search={{ enquiry: "Research Collaboration" }}
+              className="button"
+              style={{ marginTop: 22 }}
+            >
+              Propose a collaboration <ArrowUpRight size={16} />
             </Link>
           </div>
           <div className="info-card">
-            <h3>A developing research agenda</h3>
+            <h3>A planned focus area</h3>
             <p>
-              These themes describe areas of interest and future collaboration. Publications and
-              initiatives will be shared when verified material is available.
+              This area is planned for development. It describes interests and opportunities, not
+              completed work. Publications and projects will be shared when they exist.
             </p>
           </div>
           <Link to="/research" className="text-link">
-            All research areas <ArrowUpRight size={16} />
+            All thematic areas <ArrowUpRight size={16} />
           </Link>
         </aside>
       </section>
