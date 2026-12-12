@@ -3,7 +3,11 @@ import { PageIntro } from "@/components/site";
 import { pageHead } from "@/lib/content";
 export const Route = createFileRoute("/terms")({
   head: () =>
-    pageHead("Terms of use", "Founding-stage terms for using the VIZION Alliance website.", true),
+    pageHead(
+      "Terms of use",
+      "Founding-stage terms for using the ASSET VIZION ALLIANCE website.",
+      true,
+    ),
   component: Legal,
 });
 function Legal() {
@@ -21,12 +25,12 @@ function Legal() {
         </div>
         <h2>About this website</h2>
         <p>
-          VIZION Alliance is a founding-stage international research and innovation network. It is
-          not a separately incorporated organisation: its founding host organisation, VizionMinds
-          Ltd (registered in England and Wales, Company No. 16939575), provides administrative and
-          operational support and operates this website on the Alliance's behalf. Thematic areas and
-          programmes describe plans and potential collaboration, not completed work or confirmed
-          partnerships.
+          ASSET VIZION ALLIANCE is a founding-stage international research and innovation network.
+          It is not a separately incorporated organisation: its founding host organisation,
+          VizionMinds Ltd (registered in England and Wales, Company No. 16939575), provides
+          administrative and operational support and operates this website on the Alliance's behalf.
+          Thematic areas and programmes describe plans and potential collaboration, not completed
+          work or confirmed partnerships.
         </p>
         <h2>Membership applications and partnership enquiries</h2>
         <p>

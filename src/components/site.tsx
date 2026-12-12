@@ -8,36 +8,36 @@ import {
   Network,
   BrainCircuit,
   RadioTower,
-  Boxes,
   Bot,
   Cpu,
   Blocks,
   HeartPulse,
   Rocket,
+  Cog,
 } from "lucide-react";
 import { organisation, tagline, type Research, type ArticleSummary } from "@/lib/content";
-import allianceLogo from "@/assets/vizion-alliance-logo.webp.asset.json";
-export const researchIcons = [
-  BrainCircuit,
-  Bot,
-  Cpu,
-  RadioTower,
-  Boxes,
-  Blocks,
-  HeartPulse,
-  Rocket,
-];
+import emblem from "@/assets/asset-vizion-emblem.webp.asset.json";
+export const researchIcons = [BrainCircuit, Bot, Cog, Cpu, RadioTower, Blocks, HeartPulse, Rocket];
 export function Wordmark() {
-  return <img className="wordmark" src={allianceLogo.url} alt="" width={1200} height={732} />;
+  return (
+    <span className="wordmark">
+      <img src={emblem.url} alt="" width={1160} height={320} />
+      <span className="wordmark-name">
+        <strong>ASSET VIZION</strong>
+        <small>ALLIANCE</small>
+      </span>
+    </span>
+  );
 }
 const nav = [
-  { to: "/about", label: "About" },
-  { to: "/research", label: "Research" },
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About Us" },
+  { to: "/research", label: "Research & Innovation" },
   { to: "/governance", label: "Governance" },
-  { to: "/programmes", label: "Programmes" },
-  { to: "/network", label: "Partnerships" },
+  { to: "/network", label: "Global Network" },
   { to: "/membership", label: "Membership" },
-  { to: "/news", label: "News" },
+  { to: "/programmes", label: "Programmes" },
+  { to: "/news", label: "Insights" },
   { to: "/contact", label: "Contact" },
 ] as const;
 export function SiteHeader() {
@@ -54,18 +54,23 @@ export function SiteHeader() {
       </div>
       <header className="site-header">
         <div className="container header-inner">
-          <Link to="/" aria-label="VIZION Alliance home">
+          <Link to="/" aria-label="ASSET VIZION ALLIANCE home">
             <Wordmark />
           </Link>
           <nav aria-label="Main navigation" className="desktop-nav">
             {nav.map((n) => (
-              <Link key={n.to} to={n.to} activeProps={{ className: "active" }}>
+              <Link
+                key={n.to}
+                to={n.to}
+                activeProps={{ className: "active" }}
+                activeOptions={{ exact: n.to === "/" }}
+              >
                 {n.label}
               </Link>
             ))}
           </nav>
           <Link to="/membership" className="button orange header-join">
-            Join the Network <ArrowUpRight size={15} />
+            Join the Alliance <ArrowUpRight size={15} />
           </Link>
           <button
             className="menu-button"
@@ -78,7 +83,6 @@ export function SiteHeader() {
         </div>
         {open && (
           <nav className="mobile-nav" aria-label="Mobile navigation">
-            <Link to="/">Home</Link>
             {nav.map((n) => (
               <Link key={n.to} to={n.to}>
                 {n.label}
@@ -95,7 +99,7 @@ export function SiteFooter({ signedIn = false }: { signedIn?: boolean }) {
     <footer className="site-footer">
       <div className="container footer-grid">
         <div>
-          <Link to="/" aria-label="VIZION Alliance home">
+          <Link to="/" aria-label="ASSET VIZION ALLIANCE home">
             <Wordmark />
           </Link>
           <p>
@@ -103,14 +107,14 @@ export function SiteFooter({ signedIn = false }: { signedIn?: boolean }) {
             institutions across disciplines, industries and borders.
           </p>
           <span className="coordinator">
-            VIZION Alliance is not a separately incorporated organisation. During its founding phase
-            it is hosted by {organisation.company}, registered in England and Wales, Company No.{" "}
-            {organisation.companyNumber}, which provides administrative and operational support.
+            ASSET VIZION ALLIANCE is not a separately incorporated organisation. During its founding
+            phase it is hosted by {organisation.company}, registered in England and Wales, Company
+            No. {organisation.companyNumber}, which provides administrative and operational support.
           </span>
         </div>
         <div>
           <h3>The Alliance</h3>
-          <Link to="/about">About</Link>
+          <Link to="/about">About Us</Link>
           <Link to="/governance">Governance and Leadership</Link>
           <Link to="/research">Research and Innovation</Link>
           <Link to="/programmes">Programmes and Initiatives</Link>
@@ -143,10 +147,16 @@ export function SiteFooter({ signedIn = false }: { signedIn?: boolean }) {
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© {new Date().getFullYear()} VIZION Alliance. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} ASSET VIZION ALLIANCE. All rights reserved.</span>
         <div>
-          <Link to="/privacy">Privacy and cookies</Link>
-          <Link to="/terms">Terms of use</Link>
+          <Link to="/privacy">Privacy Policy</Link>
+          <Link to="/terms">Terms of Use</Link>
+          <Link to="/privacy" hash="cookies">
+            Cookie Policy
+          </Link>
+          <Link to="/governance" hash="legal">
+            Governance and Legal Information
+          </Link>
         </div>
       </div>
     </footer>
@@ -198,7 +208,7 @@ export function MembershipCallout() {
         </div>
         <div className="callout-actions">
           <Link to="/membership" className="button orange">
-            Join the Network <ArrowUpRight size={18} />
+            Become a Member <ArrowUpRight size={18} />
           </Link>
           <Link to="/network" className="button outline">
             Partner With Us <ArrowRight size={18} />

@@ -5,7 +5,7 @@ export const Route = createFileRoute("/privacy")({
   head: () =>
     pageHead(
       "Privacy and cookies",
-      "How VIZION Alliance collects, uses, shares and keeps personal information from applications and enquiries, how cookies are used, and your rights under UK GDPR.",
+      "How ASSET VIZION ALLIANCE collects, uses, shares and keeps personal information from applications and enquiries, how cookies are used, and your rights under UK GDPR.",
       false,
       "/privacy",
     ),
@@ -24,7 +24,7 @@ function Legal() {
         <p>
           {organisation.company} (Company No. {organisation.companyNumber}),{" "}
           {organisation.addressLines.join(", ")}, the founding host organisation, on behalf of the
-          VIZION Alliance. Privacy contact:{" "}
+          ASSET VIZION ALLIANCE. Privacy contact:{" "}
           <a href={`mailto:${organisation.email}`}>{organisation.email}</a>.
         </p>
         <h2>What we collect</h2>

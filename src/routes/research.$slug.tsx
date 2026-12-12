@@ -7,9 +7,11 @@ import { pageHead } from "@/lib/content";
 // Earlier research addresses forward to the thematic area that now covers them.
 const movedSlugs: Record<string, string> = {
   "trustworthy-ai": "artificial-intelligence",
-  "next-generation-networks": "electronics-telecommunications",
-  "sensing-energy-security": "electronics-telecommunications",
-  "digital-twins": "digital-transformation",
+  "next-generation-networks": "telecommunications-digital-infrastructure",
+  "sensing-energy-security": "electronics-embedded-systems",
+  "digital-twins": "telecommunications-digital-infrastructure",
+  "electronics-telecommunications": "electronics-embedded-systems",
+  "digital-transformation": "telecommunications-digital-infrastructure",
   "advanced-computing": "engineering-advanced-technology",
 };
 export const Route = createFileRoute("/research/$slug")({
@@ -24,7 +26,7 @@ export const Route = createFileRoute("/research/$slug")({
   head: ({ loaderData, params }) =>
     pageHead(
       loaderData?.title ?? "Research and Innovation",
-      loaderData?.summary ?? "Explore the VIZION Alliance thematic areas.",
+      loaderData?.summary ?? "Explore the ASSET VIZION ALLIANCE thematic areas.",
       !loaderData,
       `/research/${params.slug}`,
     ),

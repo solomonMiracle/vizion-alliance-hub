@@ -22,7 +22,15 @@ import {
   MissingPage,
 } from "@/components/site";
 import { researchQuery, articlesQuery } from "@/lib/queries";
-import { pageHead, programmes, governanceBodies, categories, founder } from "@/lib/content";
+import {
+  pageHead,
+  programmes,
+  governanceBodies,
+  categories,
+  founder,
+  objectives,
+  chairName,
+} from "@/lib/content";
 import networkImage from "@/assets/research-network-webp.asset.json";
 import labImage from "@/assets/vizion-lab.webp.asset.json";
 import campusImage from "@/assets/vizion-campus.webp.asset.json";
@@ -36,7 +44,7 @@ export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
       "Connecting Global Minds to Advance Research and Innovation",
-      "VIZION Alliance is an international research, innovation and collaboration network connecting researchers, innovators, entrepreneurs, companies and institutions.",
+      "ASSET VIZION ALLIANCE is an international research, innovation and collaboration network connecting researchers, innovators, entrepreneurs, companies and institutions.",
       false,
       "/",
     ),
@@ -50,8 +58,8 @@ const networkTypes = [
   [Building2, "Technology companies"],
   [Wrench, "Engineering organisations"],
   [Lightbulb, "Startups and innovation businesses"],
-  [Users, "Independent researchers and innovators"],
-  [Landmark, "Professional associations"],
+  [Users, "Independent researchers"],
+  [Landmark, "Professional organisations"],
   [Globe2, "International development organisations"],
 ] as const;
 function Home() {
@@ -75,16 +83,17 @@ function Home() {
               Connecting Global Minds to Advance <em>Research and Innovation.</em>
             </h1>
             <p>
-              VIZION Alliance brings together researchers, academics, innovators, technology
-              professionals, entrepreneurs and institutions to build collaborations, advance
-              knowledge and develop solutions to global challenges.
+              ASSET VIZION ALLIANCE is an international research, innovation and collaboration
+              network bringing together academics, researchers, engineers, innovators,
+              entrepreneurs, businesses and institutions to advance knowledge, develop technologies
+              and create solutions to global challenges.
             </p>
             <div className="hero-actions">
               <Link to="/about" className="button orange">
-                Explore Our Alliance <ArrowUpRight size={17} />
+                Explore the Alliance <ArrowUpRight size={17} />
               </Link>
               <Link to="/membership" className="button outline">
-                Join the Network <ArrowRight size={17} />
+                Become a Member <ArrowRight size={17} />
               </Link>
               <Link to="/network" className="button outline">
                 Partner With Us <ArrowRight size={17} />
@@ -100,18 +109,18 @@ function Home() {
 
       <section className="container section split">
         <div>
-          <Eyebrow>Introducing VIZION Alliance</Eyebrow>
+          <Eyebrow>Introducing ASSET VIZION ALLIANCE</Eyebrow>
           <h2>A network for everyone who advances knowledge and technology.</h2>
           <p>
-            VIZION Alliance is an international network connecting academics, researchers,
-            engineers, technology professionals, innovators, entrepreneurs, companies, universities
-            and research institutions. We seek to facilitate collaboration across disciplines,
-            industries and geographical boundaries.
+            ASSET VIZION ALLIANCE brings together academics, researchers, scientists, engineers,
+            technology professionals, innovators, entrepreneurs, businesses, universities and
+            research institutions to facilitate international collaboration and advance research and
+            innovation.
           </p>
           <p>
-            Innovation is not limited to universities or technology companies. We value academic
-            research, engineering expertise, entrepreneurial achievement, professional experience
-            and practical innovation alike.
+            Innovation is not limited to academic institutions. We value academic knowledge,
+            technical expertise, entrepreneurial achievement, professional experience and practical
+            innovation equally.
           </p>
           <Link to="/about" className="text-link">
             About the Alliance <ArrowUpRight size={17} />
@@ -129,7 +138,7 @@ function Home() {
 
       <section className="mission-section">
         <div className="container section">
-          <Eyebrow>Our vision and mission</Eyebrow>
+          <Eyebrow>Vision, mission and objectives</Eyebrow>
           <div className="statement-grid">
             <div className="statement">
               <h2>Our vision</h2>
@@ -149,13 +158,22 @@ function Home() {
               </p>
             </div>
           </div>
+          <h2 className="objectives-heading">Our objectives</h2>
+          <ol className="objective-list">
+            {objectives.map((o, i) => (
+              <li key={o}>
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                {o}
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
       <section className="container section">
         <div className="section-heading">
           <div>
-            <Eyebrow>Our core areas of focus</Eyebrow>
+            <Eyebrow>Our research and innovation priorities</Eyebrow>
             <h2>Eight thematic areas, from intelligent systems to commercialisation.</h2>
             <p>
               These are the areas in which the Alliance plans to develop collaboration. They are not
@@ -173,8 +191,8 @@ function Home() {
         <div className="container section">
           <div className="section-heading">
             <div>
-              <Eyebrow>Our governance and leadership</Eyebrow>
-              <h2>Three complementary leadership bodies, one shared direction.</h2>
+              <Eyebrow>Governance and leadership</Eyebrow>
+              <h2>Three principal leadership bodies, one shared direction.</h2>
               <p>
                 The proposed founding governance model gives academic, technical and international
                 leadership equal standing, coordinated by {founder.name}, {founder.role}.
@@ -189,7 +207,64 @@ function Home() {
               <div className="body-card" key={b.name}>
                 <h3>{b.name}</h3>
                 <p>{b.purpose}</p>
-                <span className="pending">Chair: appointment pending</span>
+                <span className="pending">Chair: {chairName(b.chair)}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="container section split">
+        <div>
+          <Eyebrow>Global network and partnerships</Eyebrow>
+          <h2>Building relationships across sectors and continents.</h2>
+          <p>
+            We seek to build relationships with organisations of every kind that advance research
+            and innovation, across Europe, the UK, the Americas, Africa, Asia and beyond, including
+            communities that are underrepresented in international research.
+          </p>
+          <div className="collaborator-list">
+            {networkTypes.map(([Icon, label]) => (
+              <div key={label}>
+                <Icon size={20} strokeWidth={1.5} />
+                {label}
+              </div>
+            ))}
+          </div>
+          <Link to="/network" className="text-link" style={{ marginTop: 28 }}>
+            Global Network and Partnerships <ArrowUpRight size={17} />
+          </Link>
+        </div>
+        <img
+          className="feature-image"
+          src={campusImage.url}
+          alt="Illustrative university and innovation campus at dusk"
+          width={1200}
+          height={800}
+          loading="lazy"
+        />
+      </section>
+
+      <section className="mission-section">
+        <div className="container section">
+          <div className="section-heading">
+            <div>
+              <Eyebrow>Membership opportunities</Eyebrow>
+              <h2>A place for individuals, institutions and industry.</h2>
+              <p>
+                Seven membership categories are proposed. Every application is reviewed; submitting
+                one does not confer membership.
+              </p>
+            </div>
+            <Link to="/membership" className="text-link">
+              Membership <ArrowUpRight size={17} />
+            </Link>
+          </div>
+          <div className="chip-grid">
+            {categories.map((c, i) => (
+              <div key={c}>
+                <span>0{i + 1}</span>
+                {c}
               </div>
             ))}
           </div>
@@ -206,7 +281,7 @@ function Home() {
           loading="lazy"
         />
         <div>
-          <Eyebrow>Research and innovation programmes</Eyebrow>
+          <Eyebrow>Programmes and initiatives</Eyebrow>
           <h2>Programmes planned for the founding phase.</h2>
           <p>
             Each programme is shown with its actual status. All six are currently proposals and are
@@ -227,67 +302,10 @@ function Home() {
       </section>
 
       <section className="mission-section">
-        <div className="container section split">
-          <div>
-            <Eyebrow>Global collaboration and institutional partnerships</Eyebrow>
-            <h2>Building relationships across sectors and continents.</h2>
-            <p>
-              We seek to build relationships with organisations of every kind that advance research
-              and innovation, across Europe, the UK, the Americas, Africa, Asia and beyond,
-              including communities that are underrepresented in international research.
-            </p>
-            <div className="collaborator-list">
-              {networkTypes.map(([Icon, label]) => (
-                <div key={label}>
-                  <Icon size={20} strokeWidth={1.5} />
-                  {label}
-                </div>
-              ))}
-            </div>
-            <Link to="/network" className="text-link" style={{ marginTop: 28 }}>
-              Global Network and Partnerships <ArrowUpRight size={17} />
-            </Link>
-          </div>
-          <img
-            className="feature-image"
-            src={campusImage.url}
-            alt="Illustrative university and innovation campus at dusk"
-            width={1200}
-            height={800}
-            loading="lazy"
-          />
-        </div>
-      </section>
-
-      <section className="container section">
-        <div className="section-heading">
-          <div>
-            <Eyebrow>Membership and opportunities to participate</Eyebrow>
-            <h2>A place for individuals, institutions and industry.</h2>
-            <p>
-              Seven membership categories are proposed. Every application is reviewed; submitting
-              one does not confer membership.
-            </p>
-          </div>
-          <Link to="/membership" className="text-link">
-            Membership <ArrowUpRight size={17} />
-          </Link>
-        </div>
-        <div className="chip-grid">
-          {categories.map((c, i) => (
-            <div key={c}>
-              <span>0{i + 1}</span>
-              {c}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mission-section">
         <div className="container section">
           <div className="section-heading">
             <div>
-              <Eyebrow>Latest news, insights and publications</Eyebrow>
+              <Eyebrow>News, insights and publications</Eyebrow>
               <h2>From the Alliance.</h2>
             </div>
             <Link to="/news" className="text-link">
@@ -300,8 +318,8 @@ function Home() {
             <div className="empty-note">
               <strong>Announcement</strong>
               <p>
-                VIZION Alliance launched at the VX International Tech Conference, Manchester,
-                December 2026.
+                The Alliance launched at the VX International Tech Conference, Manchester, December
+                2026.
               </p>
               <p>Articles, insights and publications will appear here as they are published.</p>
             </div>

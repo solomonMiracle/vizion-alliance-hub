@@ -9,7 +9,7 @@ export const Route = createFileRoute("/research/")({
   head: () =>
     pageHead(
       "Research and Innovation",
-      "Eight thematic areas, from artificial intelligence and robotics to health, sustainability and commercialisation, and how to propose a collaboration.",
+      "Eight thematic areas, from artificial intelligence, robotics and telecommunications to health, sustainability and commercialisation, and how to propose a collaboration.",
       false,
       "/research",
     ),
@@ -24,7 +24,7 @@ function ResearchPage() {
       <PageIntro
         label="Research and Innovation"
         title="Thematic areas for research, technical development and practical application."
-        description="The Alliance organises its activities into the thematic areas below. Each describes opportunities for research, collaboration, technical development and practical application."
+        description="The Alliance organises its activities into the thematic areas below. Each describes research opportunities, potential technical applications and collaboration possibilities."
       />
       <section className="container section">
         <div className="legal-notice">
@@ -39,7 +39,10 @@ function ResearchPage() {
         <div className="container section split">
           <div>
             <Eyebrow>Collaborate on Research and Innovation</Eyebrow>
-            <h2>Propose a collaborative opportunity</h2>
+            <h2>
+              Collaborate with us to advance research, develop innovative technologies and address
+              global challenges.
+            </h2>
             <p>
               Researchers, innovators, companies and institutions are invited to propose
               collaborative opportunities in any of these areas, whether a joint study, a technical

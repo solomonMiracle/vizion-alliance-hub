@@ -4,6 +4,7 @@ import { PageIntro, Eyebrow, MembershipCallout, LoadError, MissingPage } from "@
 import { organisationQuery } from "@/lib/queries";
 import {
   founder,
+  chairName,
   governanceBodies,
   organisation,
   pageHead,
@@ -14,7 +15,7 @@ export const Route = createFileRoute("/governance")({
   head: () =>
     pageHead(
       "Governance and Leadership",
-      "The proposed founding governance model of VIZION Alliance: the Founder and Global Coordinator, three leadership bodies, the Global Steering Committee and the Secretariat.",
+      "The proposed founding governance model of ASSET VIZION ALLIANCE: the Founder and Global Coordinator, three leadership bodies, the Global Steering Committee and the Secretariat.",
       false,
       "/governance",
     ),
@@ -23,19 +24,21 @@ export const Route = createFileRoute("/governance")({
   notFoundComponent: MissingPage,
 });
 const founderDuties = [
-  "Protecting the Alliance's mission and identity.",
+  "Protecting the founding mission and identity.",
+  "Providing strategic direction.",
   "Coordinating the principal leadership bodies.",
-  "Supporting international development.",
   "Convening the Global Steering Committee.",
-  "Promoting partnerships and collaborative programmes.",
+  "Supporting institutional partnerships.",
+  "Coordinating international development.",
+  "Encouraging research and innovation programmes.",
 ];
 const secretariatDuties = [
-  "Membership administration.",
+  "Administration.",
+  "Membership coordination.",
+  "Institutional partnerships.",
   "Communications.",
-  "Partnership coordination.",
-  "Events and programmes.",
+  "Programmes and events.",
   "Documentation and reporting.",
-  "General organisational operations.",
 ];
 const committee = [
   "Founder and Global Coordinator",
@@ -49,8 +52,8 @@ function Governance() {
     <>
       <PageIntro
         label="Governance and Leadership"
-        title="A founding governance model built on three equal leadership bodies."
-        description="This page introduces the Alliance's proposed founding governance model. Appointments are published only once they are confirmed and authorised."
+        title="Three principal leadership bodies, equal in standing."
+        description="The governance structure consists of three principal leadership bodies, supported by a Global Steering Committee and a Global Executive Secretariat. Appointments are in progress."
       />
       <section className="container section">
         <Eyebrow>Organisational structure</Eyebrow>
@@ -62,31 +65,32 @@ function Governance() {
             <span>{founder.name}</span>
           </div>
           <div className="org-link" aria-hidden="true" />
-          <div className="org-node wide">
-            <small>Strategic coordination</small>
-            <strong>Global Steering Committee</strong>
-            <span>The Founder and Global Coordinator with the three Chairs</span>
-          </div>
-          <div className="org-link" aria-hidden="true" />
           <div className="org-bodies">
             {governanceBodies.map((b) => (
               <div className="org-node body" key={b.name}>
                 <small>Principal leadership body</small>
                 <strong>{b.name}</strong>
-                <span>Chair: appointment pending</span>
+                <span>Chair: {chairName(b.chair)}</span>
               </div>
             ))}
           </div>
           <div className="org-link" aria-hidden="true" />
-          <div className="org-node wide">
-            <small>Administration and operations</small>
-            <strong>Global Executive Secretariat</strong>
-            <span>Supports every body and the membership</span>
+          <div className="org-pair">
+            <div className="org-node">
+              <small>Strategic coordination</small>
+              <strong>Global Steering Committee</strong>
+              <span>The Founder and Global Coordinator with the three Chairs</span>
+            </div>
+            <div className="org-node">
+              <small>Administration and operations</small>
+              <strong>Global Executive Secretariat</strong>
+              <span>Supports every body and the membership</span>
+            </div>
           </div>
           <div className="org-link" aria-hidden="true" />
           <div className="org-node wide network">
             <small>The wider network</small>
-            <strong>Members and partners</strong>
+            <strong>International Membership and Institutional Network</strong>
             <span>Individuals, institutions, companies and partner organisations</span>
           </div>
         </div>
@@ -138,7 +142,9 @@ function Governance() {
           {governanceBodies.map((b) => (
             <article className="body-card" key={b.name}>
               <h3>{b.name}</h3>
-              <span className="pending">{b.chairTitle}: appointment pending</span>
+              <span className="pending">
+                {b.chairTitle}: {chairName(b.chair)}
+              </span>
               <h4>Purpose</h4>
               <p>{b.purpose}</p>
               <h4>Responsibilities</h4>
@@ -161,8 +167,8 @@ function Governance() {
               <Eyebrow>E. Global Steering Committee</Eyebrow>
               <h2>Coordinating strategic priorities</h2>
               <p>
-                The Committee coordinates strategic priorities and ensures collaboration between the
-                three principal leadership bodies.
+                The Committee coordinates the strategic direction and activities of the three
+                principal leadership bodies.
               </p>
               <h3>Composition</h3>
               <ul>
@@ -174,7 +180,7 @@ function Governance() {
             <div>
               <Eyebrow>F. Global Executive Secretariat</Eyebrow>
               <h2>Administrative and operational support</h2>
-              <p>The Secretariat provides administrative and operational support, including:</p>
+              <p>The Secretariat is responsible for:</p>
               <ul>
                 {secretariatDuties.map((d) => (
                   <li key={d}>{d}</li>
@@ -211,21 +217,27 @@ function Governance() {
             <Eyebrow>Appointments</Eyebrow>
             <h2>How appointments are published</h2>
             <p>
-              The Chairs, board members and advisers have not yet been announced. Names, biographies
-              and photographs are published only after an appointment is confirmed and the person
-              has authorised publication.
+              Appointments are in progress. Positions that have not been formally appointed are
+              shown as "To be announced". Names, biographies and photographs are published only
+              after an appointment is confirmed and the person has authorised publication.
             </p>
           </div>
           <div>
-            <Eyebrow>Hosting arrangement</Eyebrow>
-            <h2>Legal status during the founding phase</h2>
+            <Eyebrow>Governance and legal information</Eyebrow>
+            <h2 id="legal">Legal status during the founding phase</h2>
             <p>
-              VIZION Alliance is not a separately incorporated organisation. Its founding host
+              ASSET VIZION ALLIANCE is not a separately incorporated organisation. Its founding host
               organisation, {organisation.company} (registered in England and Wales, Company No.{" "}
               {organisation.companyNumber}), provides administrative and operational support and is
               the data controller for information submitted through this website. The Alliance keeps
               an identity distinct from the host company's products, services and commercial
               activities.
+            </p>
+            <p>
+              ASSET VIZION ALLIANCE is the proposed public name of the Alliance. The name does not
+              by itself indicate ownership, funding, endorsement or legal control by any other
+              organisation. Institutional relationships will be described here once they have been
+              formally agreed.
             </p>
           </div>
         </div>

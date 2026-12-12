@@ -6,7 +6,7 @@ export const Route = createFileRoute("/programmes")({
   head: () =>
     pageHead(
       "Programmes and Initiatives",
-      "The planned and developing programmes of VIZION Alliance, each labelled with its actual status, with a route to express interest.",
+      "The planned and developing programmes of ASSET VIZION ALLIANCE, each labelled with its actual status, with a route to express interest.",
       false,
       "/programmes",
     ),
@@ -28,10 +28,10 @@ function Programmes() {
               <h2>{p.name}</h2>
               <p>{p.description}</p>
               <dl>
-                <dt>Intended participants</dt>
-                <dd>{p.participants}</dd>
                 <dt>Objectives</dt>
                 <dd>{p.objectives}</dd>
+                <dt>Intended participants</dt>
+                <dd>{p.participants}</dd>
                 <dt>Potential collaboration opportunities</dt>
                 <dd>{p.opportunities}</dd>
               </dl>

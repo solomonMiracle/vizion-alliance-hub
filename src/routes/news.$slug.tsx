@@ -14,7 +14,7 @@ export const Route = createFileRoute("/news/$slug")({
   head: ({ loaderData, params }) => {
     const head = pageHead(
       loaderData?.title ?? "News",
-      loaderData?.summary ?? "News, insights and publications from VIZION Alliance.",
+      loaderData?.summary ?? "News, insights and publications from ASSET VIZION ALLIANCE.",
       !loaderData,
       `/news/${params.slug}`,
     );

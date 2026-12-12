@@ -5,8 +5,8 @@ import { objectives, organisation, pageHead } from "@/lib/content";
 export const Route = createFileRoute("/about")({
   head: () =>
     pageHead(
-      "About",
-      "Who we are, our vision, mission and objectives: VIZION Alliance connects people and organisations across research, science, engineering, technology and entrepreneurship.",
+      "About Us",
+      "Who we are, our vision, mission and objectives: ASSET VIZION ALLIANCE connects people and organisations across research, science, engineering, technology and entrepreneurship.",
       false,
       "/about",
     ),
@@ -30,9 +30,9 @@ function About() {
   return (
     <>
       <PageIntro
-        label="About"
+        label="About Us"
         title="Bridging knowledge, technology and practical implementation."
-        description="VIZION Alliance is a founding-stage international research and innovation network. This page sets out who we are and what we intend to achieve."
+        description="ASSET VIZION ALLIANCE is a founding-stage international research and innovation network. This page sets out who we are and what we intend to achieve."
       />
       <section className="container section prose">
         <div className="content-grid">
@@ -40,18 +40,19 @@ function About() {
             <Eyebrow>Who we are</Eyebrow>
             <h2>An international research, innovation and collaboration network</h2>
             <p>
-              VIZION Alliance is an international research, innovation and collaboration network
-              established to connect people and organisations working across research, science,
-              engineering, technology and entrepreneurship.
+              ASSET VIZION ALLIANCE is an international network dedicated to connecting people and
+              organisations across academia, research, science, engineering, technology and
+              entrepreneurship.
             </p>
             <p>
-              The Alliance aims to bridge the gap between academic knowledge, technological
-              innovation and practical implementation.
+              The Alliance aims to bridge the gap between academic research, technical innovation
+              and practical implementation by encouraging multidisciplinary collaboration and
+              international engagement.
             </p>
             <p>
-              We recognise that innovation is not limited to universities or technology companies.
-              The Alliance values academic research, engineering expertise, entrepreneurial
-              achievement, professional experience and practical innovation.
+              We recognise that innovation is not limited to academic institutions. The Alliance
+              values academic knowledge, technical expertise, entrepreneurial achievement,
+              professional experience and practical innovation equally.
             </p>
           </div>
           <div>
@@ -76,7 +77,7 @@ function About() {
         </div>
         <div style={{ marginTop: 55 }}>
           <Eyebrow>Our objectives</Eyebrow>
-          <h2>What the Alliance sets out to promote</h2>
+          <h2>What the Alliance sets out to do</h2>
           <ol className="objective-list">
             {objectives.map((o, i) => (
               <li key={o}>
@@ -116,9 +117,9 @@ function About() {
             <Eyebrow>Hosting arrangement</Eyebrow>
             <h2>Our founding host</h2>
             <p>
-              VIZION Alliance has its own identity as a research and innovation network. It is not a
-              university, awarding institution, registered charity or government agency, and it is
-              not a separately incorporated organisation. During the founding phase,{" "}
+              ASSET VIZION ALLIANCE has its own identity as a research and innovation network. It is
+              not a university, awarding institution, registered charity or government agency, and
+              it is not a separately incorporated organisation. During the founding phase,{" "}
               {organisation.company} (registered in England and Wales, Company No.{" "}
               {organisation.companyNumber}) acts as host organisation and provides administrative
               and operational support. The Alliance is distinct from the host company's own

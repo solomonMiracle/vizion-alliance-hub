@@ -7,7 +7,7 @@ export const Route = createFileRoute("/network")({
   head: () =>
     pageHead(
       "Global Network and Partnerships",
-      "VIZION Alliance seeks relationships with universities, research institutes, companies, startups and innovators worldwide. Send a partnership enquiry.",
+      "ASSET VIZION ALLIANCE seeks relationships with universities, research institutes, companies, startups and innovators worldwide. Send a partnership enquiry.",
       false,
       "/network",
     ),
@@ -28,16 +28,13 @@ const groups = [
     "Startups and innovation businesses",
     "For early-stage innovation and routes from idea to product.",
   ],
+  ["Independent researchers", "For individuals whose work sits outside large institutions."],
   [
-    "Independent researchers and innovators",
-    "For individuals whose work sits outside large institutions.",
-  ],
-  [
-    "Professional associations",
+    "Professional organisations",
     "For professional development and links to practitioner communities.",
   ],
   [
-    "International development and innovation organisations",
+    "International development organisations",
     "For projects that address development and global challenges.",
   ],
 ] as const;
@@ -47,13 +44,13 @@ function NetworkPage() {
       <PageIntro
         label="Global Network and Partnerships"
         title="Relationships across institutions, industries and borders."
-        description="VIZION Alliance seeks to build a global network. The organisation types below are those we hope to work with; they are not a list of existing partners."
+        description="ASSET VIZION ALLIANCE seeks to connect organisations worldwide. The organisation types below are those we hope to work with; they are not a list of existing partners."
       />
       <section className="container section">
         <div className="split">
           <div>
             <Eyebrow>Our intended network</Eyebrow>
-            <h2>Who we seek to build relationships with</h2>
+            <h2>Who the Alliance seeks to connect</h2>
             <p>
               We welcome interest from organisations in Europe, the UK, the Americas, Africa, Asia
               and beyond, and we especially encourage participation from research communities that
@@ -84,9 +81,9 @@ function NetworkPage() {
       <section className="mission-section">
         <div className="container section form-layout">
           <div className="prose">
-            <Eyebrow>Become a Partner</Eyebrow>
+            <Eyebrow>Become an Institutional Partner</Eyebrow>
             <h2>Express your organisation's interest</h2>
-            <p>Eligible organisations are invited to express interest in:</p>
+            <p>Organisations are invited to express interest in:</p>
             <ul>
               {collaborationAreas.map((a) => (
                 <li key={a}>{a}.</li>

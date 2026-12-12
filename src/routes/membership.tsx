@@ -7,7 +7,7 @@ export const Route = createFileRoute("/membership")({
   head: () =>
     pageHead(
       "Membership",
-      "Seven proposed membership categories for individuals, researchers, innovators, institutions and industry. Apply to join VIZION Alliance; applications are reviewed.",
+      "Seven proposed membership categories for individuals, researchers, innovators, institutions and industry. Apply to join ASSET VIZION ALLIANCE; applications are reviewed.",
       false,
       "/membership",
     ),
@@ -30,7 +30,7 @@ function Membership() {
               <span>0{i + 1}</span>
               <h3>{c.name}</h3>
               <p>
-                <strong>For:</strong> {c.audience}
+                <strong>Intended participants:</strong> {c.audience}
               </p>
               <p>
                 <strong>Purpose:</strong> {c.purpose}
@@ -50,8 +50,8 @@ function Membership() {
             </p>
             <p>
               Organisations that join before 30 June 2027 will be recognised as Founding Members.
-              Membership is currently free. Membership terms are set out in the VIZION Alliance
-              Charter.
+              Membership is currently free. Membership terms are set out in the ASSET VIZION
+              ALLIANCE Charter.
             </p>
             {organisation.charterUrl && (
               <p>

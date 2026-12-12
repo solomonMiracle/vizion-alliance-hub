@@ -9,7 +9,7 @@ export const Route = createFileRoute("/news/")({
   head: () =>
     pageHead(
       "News, Insights and Publications",
-      "Announcements, research updates, expert insights, interviews, case studies, conference reports and publications from VIZION Alliance.",
+      "Announcements, research updates, expert insights, interviews, case studies, conference reports and publications from ASSET VIZION ALLIANCE.",
       false,
       "/news",
     ),
@@ -33,7 +33,7 @@ function NewsPage() {
           <div className="empty-note">
             <strong>Announcement</strong>
             <p>
-              VIZION Alliance launched at the VX International Tech Conference, Manchester, December
+              The Alliance launched at the VX International Tech Conference, Manchester, December
               2026.
             </p>
             <p>

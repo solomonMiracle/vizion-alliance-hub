@@ -9,7 +9,7 @@ export const Route = createFileRoute("/auth")({
   head: () =>
     pageHead(
       "Administrator sign-in",
-      "Secure access for authorised VIZION Alliance administrators.",
+      "Secure access for authorised ASSET VIZION ALLIANCE administrators.",
       true,
     ),
   component: Auth,

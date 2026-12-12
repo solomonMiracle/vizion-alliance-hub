@@ -11,7 +11,7 @@ export type ArticleSummary = Pick<
 >;
 
 export const siteUrl = "https://vizionalliance.org";
-export const allianceName = "VIZION Alliance";
+export const allianceName = "ASSET VIZION ALLIANCE";
 export const tagline = "Connecting Minds. Advancing Innovation. Transforming the Future.";
 
 // Proposed membership categories. Descriptions state intended audience only: no fees,
@@ -91,12 +91,12 @@ export const organisationTypes = [
   "Other",
 ] as const;
 export const collaborationAreas = [
-  "Institutional collaboration",
   "Joint research",
+  "Academic collaboration",
   "Technology development",
   "Innovation programmes",
-  "Knowledge exchange",
   "International projects",
+  "Knowledge exchange",
 ] as const;
 export const articleCategories = [
   "Research update",
@@ -110,15 +110,16 @@ export const articleCategories = [
 ] as const;
 
 export const objectives = [
-  "International research collaboration.",
-  "Academic and industry partnerships.",
-  "Technology development and applied innovation.",
-  "Multidisciplinary research initiatives.",
-  "Knowledge exchange and professional development.",
-  "Innovation commercialisation.",
-  "International funding and collaborative research opportunities.",
-  "Support for emerging researchers and innovators.",
-  "Sustainable and responsible technological development.",
+  "Promote international research collaboration.",
+  "Connect universities, research institutions and industry.",
+  "Support multidisciplinary research and innovation.",
+  "Encourage practical technological development.",
+  "Facilitate academic-industry partnerships.",
+  "Promote innovation commercialisation.",
+  "Support emerging researchers and innovators.",
+  "Encourage international funding and collaborative projects.",
+  "Promote responsible and sustainable innovation.",
+  "Build a global network of knowledge and expertise.",
 ] as const;
 
 export type ProgrammeStatus = "Proposed" | "In Development" | "Active" | "Completed";
@@ -189,58 +190,66 @@ export const programmes: readonly {
   },
 ];
 
-export const governanceBodies = [
+// chair holds a name only once the appointment is confirmed and authorised for publication;
+// an empty chair is shown as "To be announced".
+export const governanceBodies: readonly {
+  name: string;
+  chairTitle: string;
+  chair: string;
+  purpose: string;
+  responsibilities: readonly string[];
+  membership: string;
+}[] = [
   {
     name: "Academic Council",
     chairTitle: "Chair, Academic Council",
-    purpose:
-      "To provide academic leadership and direction for research, scholarly activities and academic collaboration.",
+    chair: "Dr Sunday Cookey Ekpo",
+    purpose: "Academic leadership, research direction and scholarly collaboration.",
     responsibilities: [
       "Research priorities.",
-      "Academic collaboration.",
-      "Research quality and integrity.",
-      "Publications and scholarly activities.",
-      "University and research institution engagement.",
-      "Research mentorship and development.",
+      "Academic quality and integrity.",
+      "University and research institution collaboration.",
+      "Research publications.",
+      "Academic events and knowledge exchange.",
+      "Researcher development.",
     ],
     membership:
-      "Membership may include professors, associate professors, lecturers, research fellows, research scientists, postdoctoral researchers and experienced independent researchers.",
+      "Membership may include professors, lecturers, research fellows, research scientists, postdoctoral researchers and experienced independent researchers.",
   },
   {
     name: "Technical and Innovation Board",
     chairTitle: "Chair, Technical and Innovation Board",
-    purpose:
-      "To provide leadership in technology development, engineering, applied innovation and commercialisation.",
+    chair: "",
+    purpose: "Technology development, applied innovation and commercialisation.",
     responsibilities: [
       "Emerging technologies.",
-      "Engineering and technical development.",
-      "AI, robotics and digital systems.",
-      "Product development and prototyping.",
-      "Technology transfer.",
+      "Artificial intelligence and robotics.",
+      "Engineering and product development.",
+      "Prototyping and technical innovation.",
       "Industry collaboration.",
-      "Innovation commercialisation.",
+      "Technology transfer and commercialisation.",
     ],
     membership:
-      "Membership may include engineers, software developers, AI professionals, inventors, technology entrepreneurs, founders, product designers and experienced industry professionals. Academic qualifications shall not be a universal requirement for membership.",
+      "Membership may include software engineers, AI professionals, inventors, entrepreneurs, technology founders, engineers, product designers and industry professionals. Academic qualifications are not a universal requirement.",
   },
   {
     name: "International Advisory Board",
     chairTitle: "Chair, International Advisory Board",
-    purpose:
-      "To provide international strategic advice and support the Alliance's global development.",
+    chair: "",
+    purpose: "International strategy, institutional relationships and global development.",
     responsibilities: [
-      "International strategy.",
-      "Institutional relationships.",
-      "Global partnerships.",
+      "International partnerships.",
+      "Global expansion.",
+      "Strategic advice.",
+      "Institutional relations.",
       "International representation.",
-      "Strategic development.",
       "Funding and sponsorship opportunities.",
-      "Global expansion and reputation.",
     ],
     membership:
-      "Membership may include academics, university leaders, research directors, entrepreneurs, industry executives, policy professionals and recognised international innovation leaders.",
+      "Membership may include university leaders, academics, research directors, entrepreneurs, business executives, policy advisers and recognised innovation leaders.",
   },
-] as const;
+];
+export const chairName = (chair: string) => chair || "To be announced";
 
 export function pageHead(title: string, description: string, privatePage = false, path?: string) {
   const fullTitle = `${title} | ${allianceName}`;
@@ -272,6 +281,10 @@ export const organisation = {
   charterUrl,
 };
 export const founder = { name: "Miracle Agholor", role: "Founder and Global Coordinator" } as const;
-// Who is shown by name on Governance is the owner's decision; chairs stay
-// "Appointment pending" until confirmed and authorised for publication.
-export const publishedCoFounders: readonly { name: string; role: string }[] = [];
+// Named on Governance at the owner's instruction (12 December 2026). Other chairs stay
+// "To be announced" until confirmed and authorised for publication.
+export const publishedCoFounders: readonly { name: string; role: string }[] = [
+  { name: "Dr Sunday Cookey Ekpo", role: "Co-founder and Chair, Academic Council" },
+  { name: "Michael Ejim", role: "Co-founder" },
+  { name: "Engr Stanislus Tochukwu Ukwuani", role: "Co-founder" },
+];

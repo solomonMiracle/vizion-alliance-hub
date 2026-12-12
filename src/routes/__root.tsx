@@ -83,21 +83,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "VIZION Alliance" },
+      { title: "ASSET VIZION ALLIANCE" },
       {
         name: "description",
         content:
-          "VIZION Alliance is an international research, innovation and collaboration network connecting researchers, innovators, entrepreneurs, companies and institutions.",
+          "ASSET VIZION ALLIANCE is an international research, innovation and collaboration network connecting researchers, innovators, entrepreneurs, companies and institutions.",
       },
-      { name: "author", content: "VIZION Alliance" },
-      { property: "og:title", content: "VIZION Alliance" },
+      { name: "author", content: "ASSET VIZION ALLIANCE" },
+      { property: "og:title", content: "ASSET VIZION ALLIANCE" },
       {
         property: "og:description",
         content:
-          "VIZION Alliance is an international research, innovation and collaboration network connecting researchers, innovators, entrepreneurs, companies and institutions.",
+          "ASSET VIZION ALLIANCE is an international research, innovation and collaboration network connecting researchers, innovators, entrepreneurs, companies and institutions.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "VIZION Alliance" },
+      { property: "og:site_name", content: "ASSET VIZION ALLIANCE" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [

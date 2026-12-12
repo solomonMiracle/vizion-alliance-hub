@@ -11,7 +11,7 @@ export const Route = createFileRoute("/contact")({
   head: () =>
     pageHead(
       "Contact",
-      "Contact VIZION Alliance about membership, institutional partnerships, research or technical collaboration, media and events, or general enquiries.",
+      "Contact ASSET VIZION ALLIANCE about membership, institutional partnerships, research or technical collaboration, media and events, or general enquiries.",
       false,
       "/contact",
     ),
@@ -61,7 +61,7 @@ function Contact() {
           <div className="info-card">
             <h3>Official contact details</h3>
             <p>
-              VIZION Alliance, c/o {organisation.company} (founding host organisation)
+              ASSET VIZION ALLIANCE, c/o {organisation.company} (founding host organisation)
               {organisation.addressLines.map((line) => (
                 <span key={line}>
                   <br />

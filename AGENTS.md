@@ -51,3 +51,5 @@ use the editor.
 - Hide external links (LinkedIn, Charter) while their constant is empty, so no dead or placeholder link is published.
 - Articles are plain text split into paragraphs, stored in the articles table and edited only through admin-checked server functions; never render stored HTML.
 - Moved pages keep their old address with a permanent redirect (/collaboration, earlier research slugs).
+- The brand lockup is the cropped emblem image plus the name as live text from the Wordmark component, so a name change never needs new artwork and the supplied emblem is never redrawn.
+- Governance chairs come from the chair field in governanceBodies; an empty chair renders "To be announced", so no page can show an unconfirmed appointment.

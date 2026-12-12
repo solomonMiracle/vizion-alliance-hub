@@ -78,12 +78,12 @@ export function MembershipForm() {
           <h3>Application received</h3>
           <p>
             Your application has been saved for administrative review. This is not a confirmation of
-            membership. Thank you for your interest in VIZION Alliance.
+            membership. Thank you for your interest in ASSET VIZION ALLIANCE.
           </p>
         </div>
       ) : (
         <>
-          <h2>Join VIZION Alliance</h2>
+          <h2>Join ASSET VIZION ALLIANCE</h2>
           <p>
             Tell us about your expertise and what brings you here. All applications are reviewed.
             Fields marked * are required.
@@ -91,7 +91,7 @@ export function MembershipForm() {
           <form onSubmit={submit}>
             <div className="fields-grid">
               <Field label="Full name" name="full_name" maxLength={100} />
-              <Field label="Professional email" name="email" type="email" maxLength={255} />
+              <Field label="Email address" name="email" type="email" maxLength={255} />
               <Field label="Country" name="country" maxLength={100} />
               <Field label="Organisation or institution" name="organisation" />
               <Field label="Professional background" name="professional_role" />
@@ -199,7 +199,7 @@ export function EnquiryForm({ kind = "General Enquiries" }: { kind?: EnquiryKind
                   required
                   minLength={20}
                   maxLength={3000}
-                  placeholder="How would you like to connect with VIZION Alliance?"
+                  placeholder="How would you like to connect with ASSET VIZION ALLIANCE?"
                 />
               </label>
             </div>
@@ -246,7 +246,7 @@ export function PartnershipForm() {
           <h3>Partnership enquiry received</h3>
           <p>
             Your enquiry has been saved for review. This does not establish a formal partnership.
-            Thank you for your interest in VIZION Alliance.
+            Thank you for your interest in ASSET VIZION ALLIANCE.
           </p>
         </div>
       ) : (
@@ -297,7 +297,7 @@ export function PartnershipForm() {
                     required
                     minLength={20}
                     maxLength={3000}
-                    placeholder="What would you like to explore with VIZION Alliance?"
+                    placeholder="What would you like to explore with ASSET VIZION ALLIANCE?"
                   />
                 </label>
               </div>
