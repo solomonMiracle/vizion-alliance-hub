@@ -173,26 +173,13 @@ img {
   gap: 22px;
 }
 .wordmark {
-  display: flex;
-  flex-direction: column;
-  line-height: 1;
-  min-width: 150px;
-  color: var(--primary);
+  display: block;
+  width: 148px;
+  height: auto;
+  flex-shrink: 0;
 }
-.wordmark > span {
-  font-family: var(--font-heading);
-  font-size: 29px;
-  letter-spacing: 0.07em;
-  font-weight: 850;
-}
-.wordmark-dot {
-  color: var(--accent);
-}
-.wordmark small {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.47em;
-  margin-top: 6px;
+.footer-grid .wordmark {
+  width: 184px;
 }
 .desktop-nav {
   display: flex;
@@ -965,10 +952,10 @@ img {
     font-size: 10px;
   }
   .wordmark {
-    min-width: 125px;
+    width: 126px;
   }
-  .wordmark > span {
-    font-size: 25px;
+  .footer-grid .wordmark {
+    width: 160px;
   }
   .header-inner {
     gap: 14px;

@@ -6,7 +6,7 @@ export const Route = createFileRoute("/collaboration")({
   head: () =>
     pageHead(
       "Collaboration",
-      "Explore research and institutional collaboration with VIZION Alliance across academia, industry and the public sector.",
+      "Explore potential cross-country research, innovation and institutional partnerships with VIZION Alliance across academia, industry and the public sector.",
     ),
   component: Collaboration,
 });
@@ -16,31 +16,36 @@ function Collaboration() {
       <PageIntro
         label="Collaboration"
         title="Shared challenges. Stronger connections."
-        description="Explore how your organisation or research group could help shape an interdisciplinary network for responsible technological progress."
+        description="We aim to bring researchers, universities, companies, manufacturers, research centres and institutions together across countries and continents."
       />
       <section className="container section form-layout">
         <div className="prose">
           <h2>From conversation to collaboration</h2>
           <p>
             We welcome discussions with universities, research groups, laboratories, technology
-            companies, innovation hubs, industry organisations and public-sector institutions.
+            companies, manufacturers, innovation hubs, industry organisations and public-sector
+            institutions interested in international research, innovation and partnership.
           </p>
           {[
             [
               "Research collaboration",
-              "Identify shared questions and explore opportunities for interdisciplinary enquiry.",
+              "Identify shared questions and explore opportunities for interdisciplinary and cross-country projects.",
             ],
             [
               "Knowledge exchange",
-              "Discuss technical workshops, seminars and exchanges of expertise.",
+              "Discuss technical workshops, seminars and exchanges of expertise across institutions and regions.",
             ],
             [
               "Industry–academia dialogue",
-              "Bring practical challenges and scientific perspectives into the same conversation.",
+              "Bring practical manufacturing and industry challenges into conversation with scientific perspectives.",
+            ],
+            [
+              "International partnerships",
+              "Explore potential collaborations across Europe, the UK, North and South America, Africa and beyond.",
             ],
             [
               "Emerging researcher development",
-              "Explore ways to support early-career researchers and innovators.",
+              "Explore ways to support early-career researchers and innovators worldwide.",
             ],
           ].map(([title, text]) => (
             <div className="info-card" key={title}>
@@ -48,6 +53,10 @@ function Collaboration() {
               <p>{text}</p>
             </div>
           ))}
+          <p>
+            We encourage participation from researchers and innovators worldwide, including Africa,
+            South America and other underrepresented research communities.
+          </p>
           <p>
             These are potential collaboration opportunities, not currently operating programmes or
             confirmed partnerships. Tell us about your interests to begin a discussion.

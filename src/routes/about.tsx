@@ -8,7 +8,7 @@ export const Route = createFileRoute("/about")({
   head: () =>
     pageHead(
       "About & Governance",
-      "Discover the mission, vision, values and founding-stage governance of VIZION Alliance, coordinated by VizionMinds Ltd.",
+      "Discover how VIZION Alliance aims to enable inclusive cross-country research, innovation and partnerships, coordinated by VizionMinds Ltd.",
     ),
   component: About,
   errorComponent: LoadError,
@@ -21,7 +21,7 @@ function About() {
       <PageIntro
         label="About Us"
         title="Connecting exceptional minds. Creating shared progress."
-        description="VIZION Alliance is a founding-stage international research and innovation initiative, coordinated by VizionMinds Ltd, a UK-based deep technology and research company."
+        description="VIZION Alliance is a founding-stage international research organisation and innovation network, coordinated by VizionMinds Ltd, a UK-based deep technology and research company."
       />
       <section className="container section prose">
         <div className="content-grid">
@@ -29,9 +29,10 @@ function About() {
             <Eyebrow>Who we are</Eyebrow>
             <h2>A network built around possibility</h2>
             <p>
-              We bring a collaborative vision to the intersection of academic research, engineering
-              and emerging technology. Our ambition is to connect researchers, institutions and
-              innovators around meaningful technological challenges.
+              We aim to connect researchers, universities, companies, manufacturers, research
+              centres and institutions across countries and continents. By bringing academic,
+              technical and industrial perspectives together, we seek to enable collaborative
+              projects, innovation and partnerships.
             </p>
             <p>
               The alliance has its own research and community identity, distinct from its
@@ -43,17 +44,17 @@ function About() {
             <div className="info-card">
               <h3>Our mission</h3>
               <p>
-                To enable meaningful collaboration across research, engineering and innovation
-                communities, accelerating the development and responsible adoption of transformative
-                technologies.
+                To enable meaningful cross-border collaboration across research, engineering and
+                innovation communities, helping participants explore international projects,
+                knowledge exchange, innovation and partnerships.
               </p>
             </div>
             <div className="info-card">
               <h3>Our vision</h3>
               <p>
-                To become a globally recognised research and innovation alliance connecting
-                exceptional minds, institutions and industries to shape the next generation of
-                intelligent, connected and resilient technologies.
+                To become an inclusive global research and innovation alliance connecting
+                exceptional minds, institutions and industries across Europe, the UK, North and
+                South America, Africa and beyond.
               </p>
             </div>
           </div>
@@ -78,7 +79,7 @@ function About() {
               ],
               [
                 "Inclusivity & exchange",
-                "Welcoming diverse expertise and global knowledge exchange.",
+                "Welcoming researchers and innovators worldwide, including Africa, South America and other underrepresented research communities.",
               ],
               ["Real-world impact", "Connecting research questions with practical challenges."],
             ].map(([title, text]) => (
@@ -93,9 +94,9 @@ function About() {
           <div>
             <h2>Our approach</h2>
             <p>
-              We aim to support interdisciplinary research, knowledge exchange and industry–academia
-              dialogue. Opportunities will develop with the interests and expertise of the founding
-              community.
+              We aim to create pathways for participants to meet potential collaborators, share
+              expertise and explore projects across institutional and geographical boundaries.
+              Opportunities will develop with the interests and expertise of the founding community.
             </p>
           </div>
           <div>

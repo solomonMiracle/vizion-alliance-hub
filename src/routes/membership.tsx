@@ -6,7 +6,7 @@ export const Route = createFileRoute("/membership")({
   head: () =>
     pageHead(
       "Membership",
-      "Apply to join the VIZION Alliance founding community. Membership applications are reviewed individually and do not grant automatic membership.",
+      "Apply to join the VIZION Alliance founding community and explore international research collaboration. Applications are reviewed individually.",
     ),
   component: Membership,
 });
@@ -16,14 +16,19 @@ function Membership() {
       <PageIntro
         label="Membership"
         title="Your expertise. Our shared future."
-        description="Express your interest in a research community that connects disciplines, institutions and ideas. Membership applications are reviewed individually."
+        description="Express your interest in an inclusive research community connecting disciplines, institutions, countries and continents. Applications are reviewed individually."
       />
       <section className="container section form-layout">
         <div className="prose">
           <h2>Find your place in the alliance</h2>
           <p>
-            We welcome interest from researchers, engineers, institutions, industry partners and
-            emerging innovators whose work aligns with our research priorities and values.
+            We welcome interest from researchers, engineers, universities, companies, manufacturers,
+            research centres, institutions and emerging innovators worldwide whose work aligns with
+            our research priorities and values.
+          </p>
+          <p>
+            We especially encourage participation from Africa, South America and other
+            underrepresented research communities.
           </p>
           <h3>Proposed membership categories</h3>
           <div className="category-list">
@@ -36,9 +41,13 @@ function Membership() {
           </div>
           <h3>Opportunities to contribute</h3>
           <ul>
-            <li>Connect with complementary expertise across disciplines.</li>
-            <li>Share knowledge and help shape future research conversations.</li>
-            <li>Explore participation in collaborative initiatives as they develop.</li>
+            <li>
+              Explore connections with complementary expertise across disciplines and regions.
+            </li>
+            <li>Share knowledge and help shape future international research conversations.</li>
+            <li>
+              Explore participation in collaborative projects and partnerships as they develop.
+            </li>
             <li>Support responsible innovation and research excellence.</li>
           </ul>
           <div className="info-card">

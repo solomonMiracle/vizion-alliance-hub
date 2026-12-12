@@ -87,14 +87,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "An international research and innovation network connecting minds and advancing trustworthy technology.",
+          "VIZION Alliance aims to connect researchers, universities, companies and institutions for cross-country and cross-continent research, innovation and partnership.",
       },
       { name: "author", content: "VIZION Alliance" },
       { property: "og:title", content: "VIZION Alliance" },
       {
         property: "og:description",
         content:
-          "An international research and innovation network connecting minds and advancing trustworthy technology.",
+          "VIZION Alliance aims to connect researchers, universities, companies and institutions for cross-country and cross-continent research, innovation and partnership.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -104,7 +104,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

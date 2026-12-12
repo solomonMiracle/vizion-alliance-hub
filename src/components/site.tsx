@@ -13,16 +13,10 @@ import {
   Cpu,
 } from "lucide-react";
 import type { Research } from "@/lib/content";
+import allianceLogo from "@/assets/vizion-alliance-logo.webp.asset.json";
 export const researchIcons = [BrainCircuit, RadioTower, Boxes, Bot, Cpu];
 export function Wordmark() {
-  return (
-    <span className="wordmark">
-      <span>
-        VIZION<span className="wordmark-dot">.</span>
-      </span>
-      <small>ALLIANCE</small>
-    </span>
-  );
+  return <img className="wordmark" src={allianceLogo.url} alt="" width={1200} height={732} />;
 }
 const nav = [
   { to: "/", label: "Home" },
@@ -97,8 +91,8 @@ export function SiteFooter({ signedIn = false }: { signedIn?: boolean }) {
             <Wordmark />
           </Link>
           <p>
-            Connecting knowledge and expertise to shape intelligent, connected and resilient
-            technologies.
+            Connecting knowledge and expertise across countries and continents to shape intelligent,
+            connected and resilient technologies.
           </p>
           <span className="coordinator">Coordinated by VizionMinds Ltd · United Kingdom</span>
         </div>
@@ -112,7 +106,11 @@ export function SiteFooter({ signedIn = false }: { signedIn?: boolean }) {
           <h3>Connect with us</h3>
           <Link to="/membership">Become a member</Link>
           <Link to="/contact">General enquiries</Link>
-          {signedIn ? <Link to="/admin">Administration</Link> : <Link to="/auth">Administrator sign-in</Link>}
+          {signedIn ? (
+            <Link to="/admin">Administration</Link>
+          ) : (
+            <Link to="/auth">Administrator sign-in</Link>
+          )}
         </div>
       </div>
       <div className="container footer-bottom">

@@ -30,7 +30,7 @@ export const Route = createFileRoute("/")({
   head: () => {
     const head = pageHead(
       "Connecting Minds. Advancing Research.",
-      "VIZION Alliance connects researchers, institutions and technology innovators to advance trustworthy AI, next-generation connectivity and emerging technologies.",
+      "VIZION Alliance aims to connect researchers, universities, companies, manufacturers and institutions for cross-country research, innovation and partnership.",
     );
     return /^https:\/\//.test(networkImage.url)
       ? {
@@ -70,8 +70,9 @@ function Home() {
               <em>Shaping the Future.</em>
             </h1>
             <p>
-              Connecting researchers, engineers, institutions and technology innovators to advance
-              trustworthy AI, next-generation connectivity and emerging technologies.
+              We aim to connect researchers, universities, companies, manufacturers and institutions
+              across countries and continents to advance trustworthy AI, next-generation
+              connectivity and emerging technologies.
             </p>
             <div className="hero-actions">
               <Link to="/research" className="button orange">
@@ -143,9 +144,13 @@ function Home() {
               Great challenges do not belong to a single discipline. Neither do their solutions.
             </p>
             <p>
-              Our mission is to connect knowledge, expertise and innovation across disciplines and
-              geographical boundaries—enabling collaborative research and technologies that address
-              real-world challenges.
+              Our mission is to enable cross-country and cross-continent collaboration—connecting
+              knowledge, expertise and innovation across disciplines so research can grow into
+              responsible technologies and partnerships with real-world potential.
+            </p>
+            <p>
+              We welcome researchers and innovators worldwide, including Africa, South America and
+              other underrepresented research communities.
             </p>
             <Link to="/about" className="text-link">
               Get to know the alliance <ArrowUpRight size={17} />
@@ -163,8 +168,9 @@ function Home() {
           </h2>
           <p>
             We are building a network where academic insight, engineering expertise and industry
-            ambition can meet. Join the conversation and help turn shared questions into new
-            possibilities.
+            ambition can meet across borders. Our aim is to create pathways to research projects,
+            innovation and partnerships with collaborators in Europe, the UK, the Americas, Africa
+            and beyond.
           </p>
           <Link to="/collaboration" className="text-link" style={{ marginTop: 25 }}>
             Explore collaboration <ArrowUpRight size={17} />
@@ -172,12 +178,12 @@ function Home() {
         </div>
         <div className="collaborator-list">
           {[
-            [GraduationCap, "Universities & institutions"],
-            [Microscope, "Researchers & academics"],
-            [Building2, "Technology companies"],
+            [GraduationCap, "Universities & academic institutions"],
+            [Microscope, "Research centres & laboratories"],
+            [Building2, "Companies & manufacturers"],
             [Lightbulb, "Startups & innovators"],
-            [Users, "Engineers & professionals"],
-            [Landmark, "Public-sector stakeholders"],
+            [Users, "Researchers & academics"],
+            [Landmark, "Public-sector institutions"],
           ].map(([Icon, label]) => {
             const I = Icon as typeof GraduationCap;
             return (
