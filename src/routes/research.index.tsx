@@ -14,7 +14,7 @@ export const Route = createFileRoute("/research/")({
   head: () =>
     pageHead(
       "Research & Innovation",
-      "Explore five interconnected research areas, from trustworthy AI and 6G networks to digital twins, robotics and advanced computing.",
+      "Explore six interconnected research areas, from trustworthy AI and 6G networks to digital twins, robotics, advanced computing and secure sensing.",
     ),
   component: ResearchPage,
   errorComponent: LoadError,
@@ -27,7 +27,7 @@ function ResearchPage() {
       <PageIntro
         label="Research & Innovation"
         title="New questions. Shared possibilities."
-        description="Our research agenda connects five complementary areas to explore intelligent, connected and resilient technologies. These are research priorities—not claims of completed projects."
+        description="Our research agenda connects six complementary areas to explore intelligent, connected and resilient technologies. These are research priorities—not claims of completed projects."
       />
       <section className="container section">
         <ResearchCards items={data} />

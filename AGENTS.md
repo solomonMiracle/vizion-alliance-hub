@@ -42,5 +42,6 @@ use the editor.
 - has_role intentionally uses a fixed-search-path SECURITY DEFINER function callable by authenticated users, so role policies avoid recursion; anonymous callers have no execute access.
 - The opening network visual is illustrative, CDN-backed WebP with reserved dimensions and high fetch priority, to reduce first-screen transfer cost.
 
-- Use fluid container gutters, clamped heading sizes and auto-fitting research cards in shared styles, so pages adapt continuously without squeezing content at intermediate widths.
+- Use fluid container gutters, clamped heading sizes and auto-fitting research cards (three-across on desktop so six areas form even rows) in shared styles, so pages adapt continuously without squeezing content at intermediate widths.
 - Keep the shared header navy with light navigation and locally isolated logo blending, so the original dark-backed logo integrates without altering the source artwork.
+- Keep owner-verified organisation details (company, address, contact email, founders, external links) as shared constants in src/lib/content.ts, so footer, contact and legal pages never drift apart.

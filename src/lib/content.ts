@@ -31,3 +31,19 @@ export function pageHead(title: string, description: string, privatePage = false
     ],
   };
 }
+// Owner-verified organisation details. linkedInUrl and charterUrl are placeholders until supplied.
+export const organisation = {
+  company: "VizionMinds Ltd",
+  companyNumber: "16939575",
+  addressLines: ["170 West Road", "Westcliff-on-Sea", "SS0 9DD", "United Kingdom"],
+  email: "info@vizionalliance.org",
+  vizionMindsUrl: "https://www.viziontechnology.com",
+  linkedInUrl: "https://www.linkedin.com/",
+  charterUrl: "#",
+} as const;
+export const founders = [
+  { name: "Miracle Agholor", role: "Founder and Coordinator" },
+  { name: "Dr Sunday Cookey Ekpo", role: "Co-founder and Academic Chair" },
+  { name: "Michael Ejim", role: "Co-founder" },
+  { name: "Engr Stanislus Tochukwu Ukwuani", role: "Co-founder" },
+] as const;

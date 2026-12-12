@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro } from "@/components/site";
 import { MembershipForm } from "@/components/forms";
-import { categories, pageHead } from "@/lib/content";
+import { Download } from "lucide-react";
+import { categories, organisation, pageHead } from "@/lib/content";
 export const Route = createFileRoute("/membership")({
   head: () =>
     pageHead(
@@ -39,6 +40,16 @@ function Membership() {
               </div>
             ))}
           </div>
+          <p>
+            Organisations that join before 30 June 2027 will be recognised as Founding Members.
+            Membership is currently free. Membership terms are set out in the VIZION Alliance
+            Charter.
+          </p>
+          <p>
+            <a className="button" href={organisation.charterUrl}>
+              Download the Charter (PDF) <Download size={16} />
+            </a>
+          </p>
           <h3>Opportunities to contribute</h3>
           <ul>
             <li>
@@ -62,8 +73,7 @@ function Membership() {
           </div>
           <p>
             Members are expected to act with integrity, respect diverse perspectives and contribute
-            constructively. Categories and final terms are being developed; no membership fee is
-            asserted here.
+            constructively.
           </p>
         </div>
         <MembershipForm />

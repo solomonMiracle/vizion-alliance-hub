@@ -422,7 +422,7 @@ img {
 }
 .research-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(320px, 30%)), 1fr));
   gap: 15px;
 }
 .research-card {
@@ -707,6 +707,64 @@ img {
 .info-card p {
   font-size: 13px;
   color: var(--muted-foreground);
+}
+.ecosystem {
+  border-left: 3px solid var(--accent);
+  background: var(--secondary);
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: 4px;
+}
+.ecosystem p {
+  max-width: 780px;
+  margin-top: 14px;
+  color: var(--muted-foreground);
+}
+.news-line {
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+  font-size: 13px;
+}
+.news-line .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+}
+.news-line strong {
+  color: var(--accent);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.founder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 20px;
+  margin: 30px 0;
+}
+.founder-card {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--background);
+}
+.founder-photo {
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  background: var(--secondary);
+  color: var(--muted-foreground);
+}
+.founder-card h3 {
+  font-size: 16px;
+  margin: 0;
+  padding: 18px 20px 0;
+}
+.founder-card p {
+  font-size: 13px;
+  color: var(--muted-foreground);
+  margin: 0;
+  padding: 6px 20px 20px;
 }
 .value-grid {
   display: grid;

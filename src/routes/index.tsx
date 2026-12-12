@@ -18,6 +18,7 @@ import {
 import {
   Eyebrow,
   ResearchCards,
+  Ecosystem,
   MembershipCallout,
   LoadError,
   MissingPage,
@@ -106,6 +107,15 @@ function Home() {
           </span>
         </div>
       </div>
+      <div className="news-line">
+        <div className="container">
+          <strong>News</strong>
+          <span>
+            VIZION Alliance launched at the VX International Tech Conference, Manchester, December
+            2026.
+          </span>
+        </div>
+      </div>
       <section className="container section">
         <div className="section-heading">
           <div>
@@ -115,7 +125,7 @@ function Home() {
               <br />
               that will shape tomorrow.
             </h2>
-            <p>Five interconnected areas. One shared commitment to responsible innovation.</p>
+            <p>Six interconnected areas. One shared commitment to responsible innovation.</p>
           </div>
           <Link to="/research" className="text-link">
             Discover our research <ArrowUpRight size={17} />
@@ -157,6 +167,9 @@ function Home() {
             </Link>
           </div>
         </div>
+      </section>
+      <section className="container section">
+        <Ecosystem />
       </section>
       <section className="container section collaboration-grid">
         <div>

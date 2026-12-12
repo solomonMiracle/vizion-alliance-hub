@@ -11,10 +11,11 @@ import {
   Boxes,
   Bot,
   Cpu,
+  ShieldCheck,
 } from "lucide-react";
-import type { Research } from "@/lib/content";
+import { organisation, type Research } from "@/lib/content";
 import allianceLogo from "@/assets/vizion-alliance-logo.webp.asset.json";
-export const researchIcons = [BrainCircuit, RadioTower, Boxes, Bot, Cpu];
+export const researchIcons = [BrainCircuit, RadioTower, Boxes, Bot, Cpu, ShieldCheck];
 export function Wordmark() {
   return <img className="wordmark" src={allianceLogo.url} alt="" width={1200} height={732} />;
 }
@@ -94,7 +95,10 @@ export function SiteFooter({ signedIn = false }: { signedIn?: boolean }) {
             Connecting knowledge and expertise across countries and continents to shape intelligent,
             connected and resilient technologies.
           </p>
-          <span className="coordinator">Coordinated by VizionMinds Ltd · United Kingdom</span>
+          <span className="coordinator">
+            Coordinated by {organisation.company}, registered in England and Wales, Company No.{" "}
+            {organisation.companyNumber}
+          </span>
         </div>
         <div>
           <h3>Explore the alliance</h3>
@@ -106,6 +110,12 @@ export function SiteFooter({ signedIn = false }: { signedIn?: boolean }) {
           <h3>Connect with us</h3>
           <Link to="/membership">Become a member</Link>
           <Link to="/contact">General enquiries</Link>
+          <a href={organisation.vizionMindsUrl} target="_blank" rel="noopener noreferrer">
+            VizionMinds
+          </a>
+          <a href={organisation.linkedInUrl} target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
           {signedIn ? (
             <Link to="/admin">Administration</Link>
           ) : (
@@ -173,6 +183,19 @@ export function MembershipCallout() {
         </Link>
       </div>
     </section>
+  );
+}
+export function Ecosystem() {
+  return (
+    <div className="ecosystem">
+      <h2>Our ecosystem</h2>
+      <p>
+        The VIZION Alliance works alongside the ASSET International Conference, where research is
+        presented and published, and the VX International Tech Summit, where innovation meets
+        industry, investors and founders. The Alliance turns those relationships into joint research
+        and innovation projects.
+      </p>
+    </div>
   );
 }
 export function ResearchCards({ items }: { items: Research[] }) {

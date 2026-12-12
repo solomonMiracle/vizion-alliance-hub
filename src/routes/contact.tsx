@@ -3,7 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { PageIntro, LoadError, MissingPage } from "@/components/site";
 import { EnquiryForm } from "@/components/forms";
 import { organisationQuery } from "@/lib/queries";
-import { pageHead } from "@/lib/content";
+import { organisation, pageHead } from "@/lib/content";
 export const Route = createFileRoute("/contact")({
   loader: ({ context }) => context.queryClient.ensureQueryData(organisationQuery()),
   head: () =>
@@ -34,9 +34,22 @@ function Contact() {
           <div className="info-card">
             <h3>Coordinating organisation</h3>
             <p>
-              VizionMinds Ltd
-              <br />
-              United Kingdom
+              {organisation.company}
+              {organisation.addressLines.map((line) => (
+                <span key={line}>
+                  <br />
+                  {line}
+                </span>
+              ))}
+            </p>
+            <p>Registered in England and Wales, Company No. {organisation.companyNumber}.</p>
+            <p>
+              Email: <a href={`mailto:${organisation.email}`}>{organisation.email}</a>
+            </p>
+            <p>
+              <a href={organisation.linkedInUrl} target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
             </p>
           </div>
           {data.settings && (
