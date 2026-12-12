@@ -1,6 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { PageIntro, Eyebrow, MembershipCallout, LoadError, MissingPage } from "@/components/site";
+import {
+  AssetLogo,
+  PageIntro,
+  Eyebrow,
+  MembershipCallout,
+  LoadError,
+  MissingPage,
+} from "@/components/site";
 import { organisationQuery } from "@/lib/queries";
 import {
   founder,
@@ -238,6 +245,11 @@ function Governance() {
               by itself indicate ownership, funding, endorsement or legal control by any other
               organisation. Institutional relationships will be described here once they have been
               formally agreed.
+            </p>
+            <AssetLogo />
+            <p className="org-caption">
+              The logo of ASSET (Adaptive and Sustainable Science, Engineering and Technology) is
+              shown with permission.
             </p>
           </div>
         </div>

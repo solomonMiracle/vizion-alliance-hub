@@ -1734,3 +1734,17 @@ img {
     transform: none;
   }
 }
+
+.asset-logo {
+  display: block;
+  width: min(100%, 230px);
+  height: auto;
+  margin-top: 22px;
+  padding: 10px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.asset-logo + .org-caption {
+  margin-top: 10px;
+}

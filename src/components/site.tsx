@@ -16,8 +16,22 @@ import {
   Cog,
 } from "lucide-react";
 import { organisation, tagline, type Research, type ArticleSummary } from "@/lib/content";
+import assetLogo from "@/assets/asset-council-logo.png.asset.json";
 import emblem from "@/assets/asset-vizion-emblem.webp.asset.json";
 export const researchIcons = [BrainCircuit, Bot, Cog, Cpu, RadioTower, Blocks, HeartPulse, Rocket];
+// Shown with ASSET's permission (owner confirmed 12 December 2026); it states no ownership or funding.
+export function AssetLogo() {
+  return (
+    <img
+      className="asset-logo"
+      src={assetLogo.url}
+      alt="ASSET: Adaptive and Sustainable Science, Engineering and Technology"
+      width={525}
+      height={150}
+      loading="lazy"
+    />
+  );
+}
 export function Wordmark() {
   return (
     <span className="wordmark">
@@ -111,6 +125,7 @@ export function SiteFooter({ signedIn = false }: { signedIn?: boolean }) {
             phase it is hosted by {organisation.company}, registered in England and Wales, Company
             No. {organisation.companyNumber}, which provides administrative and operational support.
           </span>
+          <AssetLogo />
         </div>
         <div>
           <h3>The Alliance</h3>
