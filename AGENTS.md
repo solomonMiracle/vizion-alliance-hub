@@ -43,3 +43,4 @@ use the editor.
 - The opening network visual is illustrative, CDN-backed WebP with reserved dimensions and high fetch priority, to reduce first-screen transfer cost.
 
 - Use fluid container gutters, clamped heading sizes and auto-fitting research cards in shared styles, so pages adapt continuously without squeezing content at intermediate widths.
+- Keep the shared header navy with light navigation and locally isolated logo blending, so the original dark-backed logo integrates without altering the source artwork.
