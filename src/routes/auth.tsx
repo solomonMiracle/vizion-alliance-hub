@@ -2,7 +2,6 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
-import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 import { pageHead } from "@/lib/content";
 import { Field } from "@/components/forms";
 export const Route = createFileRoute("/auth")({
@@ -61,11 +60,11 @@ function Auth() {
       setBusy(false);
     }
   }
-  async function social(provider: "google" | "lovable") {
+  async function signInWithGoogle() {
     setBusy(true);
     setError("");
     try {
-      const result = await lovable.auth.signInWithOAuth(provider, {
+      const result = await lovable.auth.signInWithOAuth("google", {
         redirect_uri: `${window.location.origin}/auth`,
       });
       if (result.error) throw result.error;
@@ -140,7 +139,7 @@ function Auth() {
         {mode !== "forgot" && (
           <>
             <div className="auth-divider">or continue with</div>
-            <button className="social-button" disabled={busy} onClick={() => social("google")}>
+            <button className="social-button" disabled={busy} onClick={signInWithGoogle}>
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24">
                 <path
                   fill="#4285F4"
@@ -160,10 +159,6 @@ function Auth() {
                 />
               </svg>
               Continue with Google
-            </button>
-            <button className="social-button" disabled={busy} onClick={() => social("lovable")}>
-              <LovableMark className="size-[18px]" />
-              Continue with Lovable
             </button>
           </>
         )}
