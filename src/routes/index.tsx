@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -31,16 +31,12 @@ import {
   objectives,
   chairName,
 } from "@/lib/content";
-import networkImage from "@/assets/research-network-webp.asset.json";
+import { ImmersiveHero } from "@/components/immersive-hero";
+import { PublicationCatalogue } from "@/components/publications";
 import labImage from "@/assets/vizion-lab.webp.asset.json";
 import campusImage from "@/assets/vizion-campus.webp.asset.json";
 import engineeringImage from "@/assets/vizion-engineering.webp.asset.json";
 export const Route = createFileRoute("/")({
-  loader: ({ context }) =>
-    Promise.all([
-      context.queryClient.ensureQueryData(researchQuery()),
-      context.queryClient.ensureQueryData(articlesQuery()),
-    ]),
   head: () =>
     pageHead(
       "Connecting Global Minds to Advance Research and Innovation",
@@ -63,51 +59,15 @@ const networkTypes = [
   [Globe2, "International development organisations"],
 ] as const;
 function Home() {
-  const { data } = useSuspenseQuery(researchQuery());
-  const { data: articles } = useSuspenseQuery(articlesQuery());
+  const research = useQuery({ ...researchQuery(), retry: false });
+  const news = useQuery({ ...articlesQuery(), retry: false });
+  const data = research.data ?? [];
+  const articles = news.data ?? [];
   return (
     <>
-      <section className="hero">
-        <img
-          className="hero-visual"
-          src={networkImage.url}
-          alt="Illustrative interconnected global research network"
-          width={1792}
-          height={1008}
-          fetchPriority="high"
-        />
-        <div className="container">
-          <div className="hero-content">
-            <Eyebrow>International research, innovation and collaboration network</Eyebrow>
-            <h1>
-              Connecting Global Minds to Advance <em>Research and Innovation.</em>
-            </h1>
-            <p>
-              ASSET VIZION ALLIANCE is an international research, innovation and collaboration
-              network bringing together academics, researchers, engineers, innovators,
-              entrepreneurs, businesses and institutions to advance knowledge, develop technologies
-              and create solutions to global challenges.
-            </p>
-            <div className="hero-actions">
-              <Link to="/about" className="button orange">
-                Explore the Alliance <ArrowUpRight size={17} />
-              </Link>
-              <Link to="/membership" className="button outline">
-                Become a Member <ArrowRight size={17} />
-              </Link>
-              <Link to="/network" className="button outline">
-                Partner With Us <ArrowRight size={17} />
-              </Link>
-            </div>
-            <div className="hero-note">
-              <span />
-              Connecting Minds. Advancing Innovation. Transforming the Future.
-            </div>
-          </div>
-        </div>
-      </section>
+      <ImmersiveHero />
 
-      <section className="container section split">
+      <section className="container section split" id="discover">
         <div>
           <Eyebrow>Introducing ASSET VIZION ALLIANCE</Eyebrow>
           <h2>A network for everyone who advances knowledge and technology.</h2>
@@ -184,7 +144,70 @@ function Home() {
             Research and Innovation <ArrowUpRight size={17} />
           </Link>
         </div>
-        <ResearchCards items={data} />
+        {research.isPending ? (
+          <p role="status">Loading research areas…</p>
+        ) : research.isError ? (
+          <p role="status">
+            Research areas could not be refreshed.{" "}
+            <button className="text-link" onClick={() => void research.refetch()}>
+              Try again
+            </button>
+          </p>
+        ) : data.length ? (
+          <ResearchCards items={data} />
+        ) : (
+          <p>Research areas will appear as they are published.</p>
+        )}
+      </section>
+
+      <PublicationCatalogue preview />
+
+      <section className="collaboration-spotlight">
+        <div className="container section">
+          <div className="section-heading">
+            <div>
+              <Eyebrow>Shared purpose</Eyebrow>
+              <h2>Working together across research and innovation.</h2>
+            </div>
+            <Link to="/network" className="text-link">
+              Global collaboration <ArrowUpRight size={17} />
+            </Link>
+          </div>
+          <div className="collaboration-spotlight-grid">
+            <article>
+              <span className="article-meta">Scientific and engineering organisation</span>
+              <h3>ASSET</h3>
+              <p>
+                Adaptive and Sustainable Science, Engineering and Technology brings together
+                scientific and engineering communities. The Alliance draws on the connection to
+                ASSET to foster interdisciplinary dialogue and knowledge exchange.
+              </p>
+              <Link to="/affiliated-members" className="text-link">
+                Conference affiliations <ArrowUpRight size={16} />
+              </Link>
+              <a
+                href="https://assetgrp.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link"
+              >
+                Visit ASSET <ArrowUpRight size={16} />
+              </a>
+            </article>
+            <article>
+              <span className="article-meta">Independent conference platform</span>
+              <h3>VX International Tech Conference &amp; Business Summit</h3>
+              <p>
+                The Alliance launched at the VX International Tech Conference in Manchester in
+                December 2026. VX retains its independent identity and provides an opportunity for
+                researchers, entrepreneurs and industry to exchange ideas.
+              </p>
+              <Link to="/programmes" className="text-link">
+                Knowledge exchange <ArrowUpRight size={16} />
+              </Link>
+            </article>
+          </div>
+        </div>
       </section>
 
       <section className="mission-section">
@@ -312,7 +335,16 @@ function Home() {
               News, Insights and Publications <ArrowUpRight size={17} />
             </Link>
           </div>
-          {articles.length ? (
+          {news.isPending ? (
+            <p role="status">Loading updates…</p>
+          ) : news.isError ? (
+            <p role="status">
+              News could not be refreshed.{" "}
+              <button className="text-link" onClick={() => void news.refetch()}>
+                Try again
+              </button>
+            </p>
+          ) : articles.length ? (
             <ArticleList items={articles.slice(0, 3)} />
           ) : (
             <div className="empty-note">

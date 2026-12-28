@@ -27,6 +27,12 @@ function NewsPage() {
         description="Announcements, research updates, expert insights and publications are shared here as they are approved for publication."
       />
       <section className="container section">
+        <div className="section-heading">
+          <h2>Member and collaborator research</h2>
+          <Link to="/research" hash="publications" className="text-link">
+            Browse research publications <ArrowUpRight size={17} />
+          </Link>
+        </div>
         {data.length ? (
           <ArticleList items={data} />
         ) : (

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowLeft, Linkedin, Mail, Link2, Twitter } from "lucide-react";
 import { Eyebrow, LoadError, MissingPage, formatDate } from "@/components/site";
 import { articleQuery } from "@/lib/queries";
+import { publicationSource } from "@/lib/publications";
 import { pageHead, siteUrl } from "@/lib/content";
 export const Route = createFileRoute("/news/$slug")({
   loader: async ({ context, params }) => {
@@ -35,6 +36,7 @@ function ArticlePage() {
   const [copied, setCopied] = useState(false);
   if (!a) return <MissingPage />;
   const url = `${siteUrl}/news/${a.slug}`;
+  const source = a.category === "Publication" ? publicationSource(a.body) : undefined;
   const u = encodeURIComponent(url);
   const t = encodeURIComponent(a.title);
   return (
@@ -52,10 +54,17 @@ function ArticlePage() {
           <time dateTime={a.published_at}>{formatDate(a.published_at)}</time>
         </p>
       </header>
+      {source && (
+        <p>
+          <a className="button light" href={source} target="_blank" rel="noopener noreferrer">
+            Read the original publication
+          </a>
+        </p>
+      )}
       <div className="prose article-body">
         {a.body
           .split(/\n\s*\n/)
-          .filter((p) => p.trim())
+          .filter((p) => p.trim() && !(source && /^Source:\s*https:\/\/[^\s]+\s*$/i.test(p.trim())))
           .map((p, i) => (
             <p key={i}>{p.trim()}</p>
           ))}

@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { PageIntro, ResearchCards, Eyebrow, LoadError, MissingPage } from "@/components/site";
 import { researchQuery } from "@/lib/queries";
+import { PublicationCatalogue } from "@/components/publications";
 import { pageHead } from "@/lib/content";
 export const Route = createFileRoute("/research/")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(researchQuery()),
   head: () =>
     pageHead(
       "Research and Innovation",
@@ -18,7 +18,8 @@ export const Route = createFileRoute("/research/")({
   notFoundComponent: MissingPage,
 });
 function ResearchPage() {
-  const { data } = useSuspenseQuery(researchQuery());
+  const research = useQuery({ ...researchQuery(), retry: false });
+  const data = research.data ?? [];
   return (
     <>
       <PageIntro
@@ -33,8 +34,22 @@ function ResearchPage() {
           established programme of completed work. Established activities will be labelled as such
           when they exist.
         </div>
-        <ResearchCards items={data} />
+        {research.isPending ? (
+          <p role="status">Loading research areas…</p>
+        ) : research.isError ? (
+          <p role="status">
+            Research areas could not be refreshed.{" "}
+            <button className="text-link" onClick={() => void research.refetch()}>
+              Try again
+            </button>
+          </p>
+        ) : data.length ? (
+          <ResearchCards items={data} />
+        ) : (
+          <p>Research areas will appear as they are published.</p>
+        )}
       </section>
+      <PublicationCatalogue />
       <section className="mission-section">
         <div className="container section split">
           <div>

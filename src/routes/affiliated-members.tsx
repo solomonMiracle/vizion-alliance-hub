@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowUpRight } from "lucide-react";
 import { Eyebrow, LoadError, MissingPage, PageIntro } from "@/components/site";
@@ -100,6 +100,11 @@ function AffiliatedMembersPage() {
             official conference website
           </a>
           . Initials are shown where a verified portrait is not available.
+        </p>
+        <p className="affiliation-note">
+          <Link to="/research" hash="publications" className="text-link">
+            Explore publications from the research community <ArrowUpRight size={16} />
+          </Link>
         </p>
         {assetMembers.length ? (
           <div className="affiliated-grid">

@@ -35,6 +35,7 @@ function useSaved() {
     void client.invalidateQueries({ queryKey: ["research"] });
     void client.invalidateQueries({ queryKey: ["organisation"] });
     void client.invalidateQueries({ queryKey: ["articles"] });
+    void client.invalidateQueries({ queryKey: ["publications"] });
     void client.invalidateQueries({ queryKey: ["affiliated-members"] });
   };
 }
@@ -461,6 +462,9 @@ export function ArticleEditor({ item }: { item?: Article }) {
       </h3>
       <p>
         Publish real, approved material only. Drafts stay private until the publish box is ticked.
+        For a research paper, select Publication, verify authors and publication status, and put
+        Source: https://doi.org/… on a separate line in the article text. Do not upload or reproduce
+        copyrighted full text.
       </p>
       <form onSubmit={submit}>
         <TextInput label="Title" name="title" value={item?.title ?? ""} max={200} />

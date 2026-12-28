@@ -18,6 +18,9 @@ import {
 import { organisation, tagline, type Research, type ArticleSummary } from "@/lib/content";
 import assetLogo from "@/assets/asset-council-logo.png.asset.json";
 import emblem from "@/assets/asset-vizion-emblem.webp.asset.json";
+import campusImage from "@/assets/vizion-campus.webp.asset.json";
+import engineeringImage from "@/assets/vizion-engineering.webp.asset.json";
+import labImage from "@/assets/vizion-lab.webp.asset.json";
 export const researchIcons = [BrainCircuit, Bot, Cog, Cpu, RadioTower, Blocks, HeartPulse, Rocket];
 // Shown with ASSET's permission (owner confirmed 12 December 2026); it states no ownership or funding.
 export function AssetLogo() {
@@ -44,13 +47,12 @@ export function Wordmark() {
   );
 }
 const nav = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About Us" },
-  { to: "/research", label: "Research & Innovation" },
+  { to: "/about", label: "About" },
+  { to: "/research", label: "Research" },
   { to: "/governance", label: "Governance" },
-  { to: "/network", label: "Global Network" },
-  { to: "/membership", label: "Membership" },
   { to: "/programmes", label: "Programmes" },
+  { to: "/network", label: "Partnerships" },
+  { to: "/affiliated-members", label: "People" },
   { to: "/news", label: "Insights" },
   { to: "/contact", label: "Contact" },
 ] as const;
@@ -60,13 +62,15 @@ export function SiteHeader() {
   useEffect(() => setOpen(false), [pathname]);
   return (
     <>
-      <div className="topline">
-        <div className="container">
-          <span>{tagline}</span>
-          <span>International Research, Innovation and Collaboration Network</span>
+      {pathname !== "/" && (
+        <div className="topline">
+          <div className="container">
+            <span>{tagline}</span>
+            <span>International Research, Innovation and Collaboration Network</span>
+          </div>
         </div>
-      </div>
-      <header className="site-header">
+      )}
+      <header className={`site-header${pathname === "/" ? " home-header" : ""}`}>
         <div className="container header-inner">
           <Link to="/" aria-label="ASSET VIZION ALLIANCE home">
             <Wordmark />
@@ -77,7 +81,7 @@ export function SiteHeader() {
                 key={n.to}
                 to={n.to}
                 activeProps={{ className: "active" }}
-                activeOptions={{ exact: n.to === "/" }}
+                activeOptions={{ exact: false }}
               >
                 {n.label}
               </Link>
@@ -97,11 +101,15 @@ export function SiteHeader() {
         </div>
         {open && (
           <nav className="mobile-nav" aria-label="Mobile navigation">
+            <Link to="/">Home</Link>
             {nav.map((n) => (
               <Link key={n.to} to={n.to}>
                 {n.label}
               </Link>
             ))}
+            <Link to="/membership" className="button orange">
+              Join the Alliance <ArrowUpRight size={16} />
+            </Link>
           </nav>
         )}
       </header>
@@ -133,6 +141,9 @@ export function SiteFooter({ signedIn = false }: { signedIn?: boolean }) {
           <Link to="/governance">Governance and Leadership</Link>
           <Link to="/affiliated-members">Affiliated Members</Link>
           <Link to="/research">Research and Innovation</Link>
+          <Link to="/research" hash="publications">
+            Research Publications
+          </Link>
           <Link to="/programmes">Programmes and Initiatives</Link>
           <Link to="/news">News, Insights and Publications</Link>
         </div>
@@ -195,8 +206,31 @@ export function PageIntro({
   title: string;
   description: string;
 }) {
+  const artwork: Record<string, string> = {
+    "About Us": campusImage.url,
+    "Research and Innovation": "/visuals/alliance-lab.webp",
+    "Planned focus area": labImage.url,
+    "Governance and Leadership": "/visuals/alliance-network.webp",
+    "Global Network and Partnerships": "/visuals/alliance-network.webp",
+    "Programmes and Initiatives": engineeringImage.url,
+    "Affiliated Members": campusImage.url,
+    Membership: campusImage.url,
+    "News, Insights and Publications": engineeringImage.url,
+    "Contact and Collaboration": campusImage.url,
+  };
+  const image = artwork[label];
   return (
-    <section className="page-intro">
+    <section className={`page-intro${image ? " page-intro-cinematic" : ""}`}>
+      {image && (
+        <img
+          className="page-intro-art"
+          src={image}
+          alt=""
+          width={1672}
+          height={941}
+          decoding="async"
+        />
+      )}
       <div className="container">
         <div className="breadcrumb">
           <Link to="/">Home</Link>

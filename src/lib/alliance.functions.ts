@@ -80,6 +80,18 @@ export const getArticles = createServerFn({ method: "GET" }).handler(async () =>
   if (error) throw new Error("News could not be loaded.");
   return data;
 });
+export const getPublications = createServerFn({ method: "GET" }).handler(async () => {
+  const { publicClient } = await import("./cloud.server");
+  const { data, error } = await publicClient()
+    .from("articles")
+    .select("slug,title,category,author_name,author_role,summary,published_at")
+    .eq("published", true)
+    .eq("category", "Publication")
+    .order("published_at", { ascending: false })
+    .limit(200);
+  if (error) throw new Error("Publications could not be loaded.");
+  return data;
+});
 export const getAffiliatedMembers = createServerFn({ method: "GET" }).handler(async () => {
   const { publicClient } = await import("./cloud.server");
   const { data, error } = await publicClient()

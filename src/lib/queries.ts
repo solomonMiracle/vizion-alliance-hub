@@ -4,6 +4,7 @@ import {
   getPublicOrganisation,
   getAdminData,
   getArticles,
+  getPublications,
   getArticle,
   getAffiliatedMembers,
 } from "./alliance.functions";
@@ -35,4 +36,12 @@ export const articleQuery = (slug: string) =>
     queryKey: ["articles", slug],
     queryFn: () => getArticle({ data: { slug } }),
     staleTime: 30000,
+  });
+
+export const publicationsQuery = () =>
+  queryOptions({
+    queryKey: ["publications"],
+    queryFn: () => getPublications(),
+    staleTime: 30000,
+    retry: false,
   });
