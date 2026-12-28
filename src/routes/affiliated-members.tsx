@@ -94,6 +94,13 @@ function AffiliatedMembersPage() {
           conference role does not, by itself, make someone a member, partner or representative of
           ASSET VIZION ALLIANCE.
         </p>
+        <p className="affiliation-note">
+          Available portraits are reproduced with ASSET's permission from its{" "}
+          <a href="https://assetgrp.org/" target="_blank" rel="noopener noreferrer">
+            official conference website
+          </a>
+          . Initials are shown where a verified portrait is not available.
+        </p>
         {assetMembers.length ? (
           <div className="affiliated-grid">
             {assetMembers.map((item) => (

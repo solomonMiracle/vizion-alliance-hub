@@ -7,7 +7,8 @@
 - [x] Violet accent confirmed by the owner
 - [x] Co-founders listed and Dr Sunday Cookey Ekpo shown as Chair, Academic Council
 - [x] Affiliated Members page: 14 published ASSET Conference roles, official source link and administrator editor
-- [ ] Affiliated member photographs: wait for ASSET reuse approval and approved image files
+- [x] ASSET portrait reuse approved by the owner; five verified portraits added from the official conference website
+- [ ] Remaining nine conference portraits: wait for verified photographs or named official sources
 - [ ] Future Alliance member profiles: wait for the owner's confirmed names, roles, biographies and photographs
 - [ ] Final drawn logo containing the ASSET VIZION ALLIANCE name: waits for the owner's artwork; emblem with text name in use
 - [ ] ASSET relationship wording: stays neutral until the owner supplies the documented arrangement
