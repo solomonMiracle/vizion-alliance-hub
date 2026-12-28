@@ -131,6 +131,7 @@ export function SiteFooter({ signedIn = false }: { signedIn?: boolean }) {
           <h3>The Alliance</h3>
           <Link to="/about">About Us</Link>
           <Link to="/governance">Governance and Leadership</Link>
+          <Link to="/affiliated-members">Affiliated Members</Link>
           <Link to="/research">Research and Innovation</Link>
           <Link to="/programmes">Programmes and Initiatives</Link>
           <Link to="/news">News, Insights and Publications</Link>

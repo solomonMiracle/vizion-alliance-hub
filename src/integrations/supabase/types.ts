@@ -14,6 +14,61 @@ export type Database = {
   }
   public: {
     Tables: {
+      affiliated_members: {
+        Row: {
+          affiliation: string
+          biography: string
+          country: string
+          created_at: string
+          full_name: string
+          id: string
+          organisation: string
+          photo_url: string
+          profile_url: string
+          published: boolean
+          role_title: string
+          section: string
+          sort_order: number
+          source_url: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          affiliation?: string
+          biography?: string
+          country?: string
+          created_at?: string
+          full_name: string
+          id?: string
+          organisation?: string
+          photo_url?: string
+          profile_url?: string
+          published?: boolean
+          role_title: string
+          section?: string
+          sort_order?: number
+          source_url?: string
+          updated_at?: string
+        }
+        Update: {
+          affiliation?: string
+          biography?: string
+          country?: string
+          created_at?: string
+          full_name?: string
+          id?: string
+          organisation?: string
+          photo_url?: string
+          profile_url?: string
+          published?: boolean
+          role_title?: string
+          section?: string
+          sort_order?: number
+          source_url?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       articles: {
         Row: {
           author_name: string

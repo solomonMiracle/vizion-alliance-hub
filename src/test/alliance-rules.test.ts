@@ -7,6 +7,7 @@ import {
   partnershipSchema,
   partnershipInsert,
   articleSchema,
+  affiliatedMemberSchema,
 } from "@/lib/validation";
 const application = {
   full_name: "Test Researcher",
@@ -141,5 +142,59 @@ describe("Article rules", () => {
     expect(articleSchema.safeParse(article).success).toBe(true);
     expect(articleSchema.safeParse({ ...article, author_name: "" }).success).toBe(false);
     expect(articleSchema.safeParse({ ...article, slug: "Bad Slug" }).success).toBe(false);
+  });
+});
+
+const affiliatedMember = {
+  full_name: "Test Researcher",
+  role_title: "Steering Committee member",
+  organisation: "Test University",
+  country: "UK",
+  affiliation: "ASSET International Conference 2026",
+  section: "asset_conference" as const,
+  biography: "",
+  photo_url: "",
+  profile_url: "",
+  source_url: "https://assetgrp.org/programme.pdf",
+  published: true,
+  sort_order: 1,
+};
+describe("Affiliated member rules", () => {
+  it("accepts only the ASSET Conference or Alliance page sections", () => {
+    expect(affiliatedMemberSchema.safeParse(affiliatedMember).success).toBe(true);
+    expect(
+      affiliatedMemberSchema.safeParse({ ...affiliatedMember, section: "alliance" }).success,
+    ).toBe(true);
+    expect(
+      affiliatedMemberSchema.safeParse({ ...affiliatedMember, section: "other" }).success,
+    ).toBe(false);
+  });
+  it("requires a name and a published role", () => {
+    expect(affiliatedMemberSchema.safeParse({ ...affiliatedMember, full_name: "" }).success).toBe(
+      false,
+    );
+    expect(affiliatedMemberSchema.safeParse({ ...affiliatedMember, role_title: "" }).success).toBe(
+      false,
+    );
+  });
+  it("rejects unsafe profile links and unapproved photograph locations", () => {
+    expect(
+      affiliatedMemberSchema.safeParse({
+        ...affiliatedMember,
+        profile_url: "javascript:alert(1)",
+      }).success,
+    ).toBe(false);
+    expect(
+      affiliatedMemberSchema.safeParse({
+        ...affiliatedMember,
+        photo_url: "file:///private/photo.jpg",
+      }).success,
+    ).toBe(false);
+    expect(
+      affiliatedMemberSchema.safeParse({
+        ...affiliatedMember,
+        photo_url: "/__l5e/assets-v1/example/photo.webp",
+      }).success,
+    ).toBe(true);
   });
 });

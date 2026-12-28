@@ -9,8 +9,15 @@ import {
   saveSettings,
   reviewPartnership,
   saveArticle,
+  saveAffiliatedMember,
 } from "@/lib/alliance.functions";
-import { researchSchema, leadershipSchema, settingsSchema, articleSchema } from "@/lib/validation";
+import {
+  researchSchema,
+  leadershipSchema,
+  settingsSchema,
+  articleSchema,
+  affiliatedMemberSchema,
+} from "@/lib/validation";
 import {
   articleCategories,
   type Application,
@@ -18,6 +25,7 @@ import {
   type Research,
   type Partnership,
   type Article,
+  type AffiliatedMember,
 } from "@/lib/content";
 import type { Database } from "@/integrations/supabase/types";
 function useSaved() {
@@ -27,6 +35,7 @@ function useSaved() {
     void client.invalidateQueries({ queryKey: ["research"] });
     void client.invalidateQueries({ queryKey: ["organisation"] });
     void client.invalidateQueries({ queryKey: ["articles"] });
+    void client.invalidateQueries({ queryKey: ["affiliated-members"] });
   };
 }
 export function ApplicationReview({ item }: { item: Application }) {
@@ -506,6 +515,107 @@ export function ArticleEditor({ item }: { item?: Article }) {
           Save article
         </button>
         {mutation.isSuccess && <p role="status">Article saved.</p>}
+        {(error || mutation.isError) && (
+          <p role="alert" className="form-error">
+            {error || mutation.error?.message}
+          </p>
+        )}
+      </form>
+    </article>
+  );
+}
+
+export function AffiliatedMemberEditor({ item }: { item?: AffiliatedMember }) {
+  const [error, setError] = useState("");
+  const save = useServerFn(saveAffiliatedMember);
+  const mutation = useMutation({ mutationFn: save, onSuccess: useSaved() });
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    const parsed = affiliatedMemberSchema.safeParse({
+      ...Object.fromEntries(f),
+      ...(item ? { id: item.id } : {}),
+      published: f.get("published") === "on",
+      sort_order: Number(f.get("sort_order") ?? 100),
+    });
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message ?? "Check the affiliated member details.");
+      return;
+    }
+    setError("");
+    mutation.mutate({ data: parsed.data }, { onSuccess: () => !item && form.reset() });
+  }
+  return (
+    <article className="admin-card">
+      <h3>
+        {item ? item.full_name : "Add an affiliated member"}
+        {item && <span className="status-badge">{item.published ? "Published" : "Draft"}</span>}
+      </h3>
+      <p>
+        Publish confirmed roles only. A conference role does not establish Alliance membership. Add
+        a photograph only when its reuse has been approved.
+      </p>
+      <form onSubmit={submit}>
+        <TextInput label="Full name" name="full_name" value={item?.full_name ?? ""} max={100} />
+        <TextInput label="Role title" name="role_title" value={item?.role_title ?? ""} max={200} />
+        <TextInput
+          label="Organisation"
+          name="organisation"
+          value={item?.organisation ?? ""}
+          max={300}
+        />
+        <TextInput label="Country" name="country" value={item?.country ?? ""} max={100} />
+        <TextInput
+          label="Affiliation"
+          name="affiliation"
+          value={item?.affiliation ?? "ASSET International Conference 2026"}
+          max={300}
+        />
+        <label className="field">
+          Page section
+          <select name="section" defaultValue={item?.section ?? "asset_conference"}>
+            <option value="asset_conference">ASSET International Conference</option>
+            <option value="alliance">ASSET VIZION ALLIANCE</option>
+          </select>
+        </label>
+        <TextInput label="Biography" name="biography" value={item?.biography ?? ""} large />
+        <TextInput
+          label="Approved photograph URL (optional)"
+          name="photo_url"
+          value={item?.photo_url ?? ""}
+          max={500}
+        />
+        <TextInput
+          label="Professional profile URL (optional)"
+          name="profile_url"
+          value={item?.profile_url ?? ""}
+          max={500}
+        />
+        <TextInput
+          label="Source URL (optional)"
+          name="source_url"
+          value={item?.source_url ?? ""}
+          max={500}
+        />
+        <label className="field">
+          Display order
+          <input
+            type="number"
+            name="sort_order"
+            min={1}
+            max={1000}
+            defaultValue={item?.sort_order ?? 100}
+          />
+        </label>
+        <label className="checkbox">
+          <input name="published" type="checkbox" defaultChecked={item?.published ?? false} />
+          Publish this profile
+        </label>
+        <button className="button" disabled={mutation.isPending}>
+          Save affiliated member
+        </button>
+        {mutation.isSuccess && <p role="status">Affiliated member saved.</p>}
         {(error || mutation.isError) && (
           <p role="alert" className="form-error">
             {error || mutation.error?.message}

@@ -11,6 +11,7 @@ import {
   SettingsEditor,
   PartnershipReview,
   ArticleEditor,
+  AffiliatedMemberEditor,
 } from "@/components/admin-editors";
 import { adminQuery } from "@/lib/queries";
 import { pageHead } from "@/lib/content";
@@ -58,6 +59,7 @@ function Admin() {
     "News",
     "Research",
     "Leadership",
+    "Affiliations",
     "Contact settings",
   ];
   const selected = tabs.includes(tab ?? "") ? tab : "Applications";
@@ -140,6 +142,14 @@ function Admin() {
                 <LeadershipEditor key={i.id} item={i} />
               ))}
               <LeadershipEditor />
+            </>
+          )}
+          {selected === "Affiliations" && (
+            <>
+              <AffiliatedMemberEditor />
+              {data.affiliations.map((i) => (
+                <AffiliatedMemberEditor key={`${i.id}-${i.published}`} item={i} />
+              ))}
             </>
           )}
           {selected === "Contact settings" && <SettingsEditor item={data.settings} />}

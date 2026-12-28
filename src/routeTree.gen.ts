@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AffiliatedMembersRouteImport } from './routes/affiliated-members'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CollaborationRouteImport } from './routes/collaboration'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -43,6 +44,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AffiliatedMembersRoute = AffiliatedMembersRouteImport.update({
+  id: '/affiliated-members',
+  path: '/affiliated-members',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -139,6 +145,7 @@ const ResearchSlugRoute = ResearchSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/affiliated-members': typeof AffiliatedMembersRoute
   '/auth': typeof AuthRoute
   '/collaboration': typeof CollaborationRoute
   '/contact': typeof ContactRoute
@@ -161,6 +168,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/affiliated-members': typeof AffiliatedMembersRoute
   '/auth': typeof AuthRoute
   '/collaboration': typeof CollaborationRoute
   '/contact': typeof ContactRoute
@@ -183,6 +191,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/affiliated-members': typeof AffiliatedMembersRoute
   '/auth': typeof AuthRoute
   '/collaboration': typeof CollaborationRoute
   '/contact': typeof ContactRoute
@@ -207,6 +216,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/affiliated-members'
     | '/auth'
     | '/collaboration'
     | '/contact'
@@ -229,6 +239,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/affiliated-members'
     | '/auth'
     | '/collaboration'
     | '/contact'
@@ -250,6 +261,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/about'
+    | '/affiliated-members'
     | '/auth'
     | '/collaboration'
     | '/contact'
@@ -274,6 +286,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
+  AffiliatedMembersRoute: typeof AffiliatedMembersRoute
   AuthRoute: typeof AuthRoute
   CollaborationRoute: typeof CollaborationRoute
   ContactRoute: typeof ContactRoute
@@ -310,6 +323,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/affiliated-members': {
+      id: '/affiliated-members'
+      path: '/affiliated-members'
+      fullPath: '/affiliated-members'
+      preLoaderRoute: typeof AffiliatedMembersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -482,6 +502,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
+  AffiliatedMembersRoute: AffiliatedMembersRoute,
   AuthRoute: AuthRoute,
   CollaborationRoute: CollaborationRoute,
   ContactRoute: ContactRoute,

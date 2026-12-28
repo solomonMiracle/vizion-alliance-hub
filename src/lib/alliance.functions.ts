@@ -12,6 +12,7 @@ import {
   partnershipSchema,
   partnershipInsert,
   articleSchema,
+  affiliatedMemberSchema,
 } from "./validation";
 import { z } from "zod";
 export const getResearch = createServerFn({ method: "GET" }).handler(async () => {
@@ -79,6 +80,18 @@ export const getArticles = createServerFn({ method: "GET" }).handler(async () =>
   if (error) throw new Error("News could not be loaded.");
   return data;
 });
+export const getAffiliatedMembers = createServerFn({ method: "GET" }).handler(async () => {
+  const { publicClient } = await import("./cloud.server");
+  const { data, error } = await publicClient()
+    .from("affiliated_members")
+    .select("*")
+    .eq("published", true)
+    .order("section")
+    .order("sort_order")
+    .limit(200);
+  if (error) throw new Error("Affiliated member information could not be loaded.");
+  return data;
+});
 export const getArticle = createServerFn({ method: "GET" })
   .inputValidator(z.object({ slug: z.string().min(1).max(120) }))
   .handler(async ({ data }) => {
@@ -101,24 +114,33 @@ export const getAdminData = createServerFn({ method: "GET" })
     });
     if (error || !admin) throw new Error("Access denied. Administrator authorisation is required.");
     const db = context.supabase;
-    const [applications, enquiries, research, leadership, settings, partnerships, articles] =
-      await Promise.all([
-        db
-          .from("membership_applications")
-          .select("*")
-          .order("created_at", { ascending: false })
-          .limit(100),
-        db.from("enquiries").select("*").order("created_at", { ascending: false }).limit(100),
-        db.from("research_content").select("*").order("sort_order"),
-        db.from("leadership_entries").select("*").limit(100),
-        db.from("public_settings").select("*").single(),
-        db
-          .from("partnership_enquiries")
-          .select("*")
-          .order("created_at", { ascending: false })
-          .limit(100),
-        db.from("articles").select("*").order("published_at", { ascending: false }).limit(100),
-      ]);
+    const [
+      applications,
+      enquiries,
+      research,
+      leadership,
+      settings,
+      partnerships,
+      articles,
+      affiliations,
+    ] = await Promise.all([
+      db
+        .from("membership_applications")
+        .select("*")
+        .order("created_at", { ascending: false })
+        .limit(100),
+      db.from("enquiries").select("*").order("created_at", { ascending: false }).limit(100),
+      db.from("research_content").select("*").order("sort_order"),
+      db.from("leadership_entries").select("*").limit(100),
+      db.from("public_settings").select("*").single(),
+      db
+        .from("partnership_enquiries")
+        .select("*")
+        .order("created_at", { ascending: false })
+        .limit(100),
+      db.from("articles").select("*").order("published_at", { ascending: false }).limit(100),
+      db.from("affiliated_members").select("*").order("sort_order").limit(200),
+    ]);
     if (
       applications.error ||
       enquiries.error ||
@@ -126,7 +148,8 @@ export const getAdminData = createServerFn({ method: "GET" })
       leadership.error ||
       settings.error ||
       partnerships.error ||
-      articles.error
+      articles.error ||
+      affiliations.error
     )
       throw new Error("Administration information could not be loaded.");
     return {
@@ -137,6 +160,7 @@ export const getAdminData = createServerFn({ method: "GET" })
       settings: settings.data,
       partnerships: partnerships.data,
       articles: articles.data,
+      affiliations: affiliations.data,
     };
   });
 export const reviewApplication = createServerFn({ method: "POST" })
@@ -255,5 +279,23 @@ export const saveArticle = createServerFn({ method: "POST" })
           ? "Another article already uses this link name."
           : "The article could not be saved.",
       );
+    return { saved: true };
+  });
+
+export const saveAffiliatedMember = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(affiliatedMemberSchema)
+  .handler(async ({ data, context }) => {
+    const { data: admin } = await context.supabase.rpc("has_role", {
+      _user_id: context.userId,
+      _role: "admin",
+    });
+    if (!admin) throw new Error("Access denied.");
+    const { id, ...values } = data;
+    const record = { ...values, updated_at: new Date().toISOString() };
+    const { error } = id
+      ? await context.supabase.from("affiliated_members").update(record).eq("id", id)
+      : await context.supabase.from("affiliated_members").insert(record);
+    if (error) throw new Error("The affiliated member could not be saved.");
     return { saved: true };
   });

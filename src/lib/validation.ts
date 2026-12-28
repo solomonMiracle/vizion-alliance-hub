@@ -112,6 +112,25 @@ export const leadershipSchema = z.object({
   appointment_status: z.enum(["confirmed", "proposed", "vacant"]),
   published: z.boolean(),
 });
+const uploadedAssetUrl = z
+  .string()
+  .trim()
+  .regex(/^\/__l5e\/assets-v1\//, "Use an uploaded site asset.");
+export const affiliatedMemberSchema = z.object({
+  id: z.string().uuid().optional(),
+  full_name: name,
+  role_title: z.string().trim().min(1, "Please enter the role.").max(200),
+  organisation: z.string().trim().max(300),
+  country: z.string().trim().max(100),
+  affiliation: z.string().trim().min(1, "Please enter the affiliation.").max(300),
+  section: z.enum(["asset_conference", "alliance"]),
+  biography: z.string().trim().max(5000),
+  photo_url: z.union([z.literal(""), httpUrl, uploadedAssetUrl]),
+  profile_url: z.union([z.literal(""), httpUrl]),
+  source_url: z.union([z.literal(""), httpUrl]),
+  published: z.boolean(),
+  sort_order: z.number().int().min(1).max(1000),
+});
 export const settingsSchema = z.object({
   email: z.union([z.literal(""), email]),
   telephone: z.string().max(100),

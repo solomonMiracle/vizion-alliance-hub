@@ -15,6 +15,13 @@
       "when": 1797104283716,
       "tag": "0001_institutional_vision_update",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798418488283,
+      "tag": "0002_add_affiliated_members",
+      "breakpoints": true
     }
   ]
 }

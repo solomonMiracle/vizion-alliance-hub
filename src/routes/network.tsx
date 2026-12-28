@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
 import { PageIntro, Eyebrow } from "@/components/site";
 import { PartnershipForm } from "@/components/forms";
 import { collaborationAreas, pageHead } from "@/lib/content";
@@ -76,6 +77,17 @@ function NetworkPage() {
               <p>{text}</p>
             </div>
           ))}
+        </div>
+        <div className="info-card" style={{ marginTop: 30 }}>
+          <Eyebrow>Published affiliations</Eyebrow>
+          <h2>ASSET International Conference</h2>
+          <p>
+            View the conference roles published in ASSET's official 2026 programme. Conference
+            affiliations are listed separately from Alliance membership.
+          </p>
+          <Link to="/affiliated-members" className="button light">
+            View affiliated members <ArrowUpRight size={17} />
+          </Link>
         </div>
       </section>
       <section className="mission-section">

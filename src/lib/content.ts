@@ -5,6 +5,7 @@ export type Application = Tables["membership_applications"]["Row"];
 export type Enquiry = Tables["enquiries"]["Row"];
 export type Partnership = Tables["partnership_enquiries"]["Row"];
 export type Article = Tables["articles"]["Row"];
+export type AffiliatedMember = Tables["affiliated_members"]["Row"];
 export type ArticleSummary = Pick<
   Article,
   "slug" | "title" | "category" | "author_name" | "author_role" | "summary" | "published_at"

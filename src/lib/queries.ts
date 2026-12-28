@@ -5,6 +5,7 @@ import {
   getAdminData,
   getArticles,
   getArticle,
+  getAffiliatedMembers,
 } from "./alliance.functions";
 export const researchQuery = () =>
   queryOptions({ queryKey: ["research"], queryFn: () => getResearch(), staleTime: 30000 });
@@ -23,6 +24,12 @@ export const adminQuery = () =>
   });
 export const articlesQuery = () =>
   queryOptions({ queryKey: ["articles"], queryFn: () => getArticles(), staleTime: 30000 });
+export const affiliatedMembersQuery = () =>
+  queryOptions({
+    queryKey: ["affiliated-members"],
+    queryFn: () => getAffiliatedMembers(),
+    staleTime: 30000,
+  });
 export const articleQuery = (slug: string) =>
   queryOptions({
     queryKey: ["articles", slug],
