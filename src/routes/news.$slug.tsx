@@ -5,7 +5,7 @@ import { ArrowLeft, Linkedin, Mail, Link2, Twitter } from "lucide-react";
 import { Eyebrow, LoadError, MissingPage, formatDate } from "@/components/site";
 import { articleQuery } from "@/lib/queries";
 import { publicationSource } from "@/lib/publications";
-import { pageHead, siteUrl } from "@/lib/content";
+import { jsonLdScript, organisationSchemaId, pageHead, siteUrl } from "@/lib/content";
 export const Route = createFileRoute("/news/$slug")({
   loader: async ({ context, params }) => {
     const article = await context.queryClient.ensureQueryData(articleQuery(params.slug));
@@ -19,11 +19,48 @@ export const Route = createFileRoute("/news/$slug")({
       !loaderData,
       `/news/${params.slug}`,
     );
+    const url = `${siteUrl}/news/${params.slug}`;
     return {
       ...head,
       meta: head.meta.map((m) =>
         "property" in m && m.property === "og:type" ? { ...m, content: "article" } : m,
       ),
+      scripts: [
+        ...head.scripts,
+        ...(loaderData
+          ? [
+              jsonLdScript({
+                "@context": "https://schema.org",
+                "@graph": [
+                  {
+                    "@type": "Article",
+                    "@id": `${url}#article`,
+                    headline: loaderData.title,
+                    description: loaderData.summary,
+                    datePublished: loaderData.published_at,
+                    author: { "@type": "Person", name: loaderData.author_name },
+                    publisher: { "@id": organisationSchemaId },
+                    mainEntityOfPage: { "@id": `${url}#webpage` },
+                    inLanguage: "en-GB",
+                  },
+                  {
+                    "@type": "BreadcrumbList",
+                    "@id": `${url}#breadcrumb`,
+                    itemListElement: [
+                      {
+                        "@type": "ListItem",
+                        position: 1,
+                        name: "News, Insights and Publications",
+                        item: `${siteUrl}/news`,
+                      },
+                      { "@type": "ListItem", position: 2, name: loaderData.title, item: url },
+                    ],
+                  },
+                ],
+              }),
+            ]
+          : []),
+      ],
     };
   },
   component: ArticlePage,

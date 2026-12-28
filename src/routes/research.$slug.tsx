@@ -3,7 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowUpRight } from "lucide-react";
 import { PageIntro, LoadError, MissingPage } from "@/components/site";
 import { researchQuery } from "@/lib/queries";
-import { pageHead } from "@/lib/content";
+import { jsonLdScript, pageHead, siteUrl } from "@/lib/content";
 // Earlier research addresses forward to the thematic area that now covers them.
 const movedSlugs: Record<string, string> = {
   "trustworthy-ai": "artificial-intelligence",
@@ -23,13 +23,36 @@ export const Route = createFileRoute("/research/$slug")({
     if (!item) throw notFound();
     return item;
   },
-  head: ({ loaderData, params }) =>
-    pageHead(
+  head: ({ loaderData, params }) => {
+    const head = pageHead(
       loaderData?.title ?? "Research and Innovation",
       loaderData?.summary ?? "Explore the ASSET VIZION ALLIANCE thematic areas.",
       !loaderData,
       `/research/${params.slug}`,
-    ),
+    );
+    if (!loaderData) return head;
+    const url = `${siteUrl}/research/${params.slug}`;
+    return {
+      ...head,
+      scripts: [
+        ...head.scripts,
+        jsonLdScript({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "@id": `${url}#breadcrumb`,
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Research and Innovation",
+              item: `${siteUrl}/research`,
+            },
+            { "@type": "ListItem", position: 2, name: loaderData.title, item: url },
+          ],
+        }),
+      ],
+    };
+  },
   component: ResearchDetail,
   errorComponent: LoadError,
   notFoundComponent: MissingPage,

@@ -39,8 +39,8 @@ import engineeringImage from "@/assets/vizion-engineering.webp.asset.json";
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
-      "Connecting Global Minds to Advance Research and Innovation",
-      "ASSET VIZION ALLIANCE is an international research, innovation and collaboration network connecting researchers, innovators, entrepreneurs, companies and institutions.",
+      "Research Collaboration Network",
+      "Explore ASSET VIZION ALLIANCE, an international research collaboration network connecting researchers, universities, companies and innovators.",
       false,
       "/",
     ),

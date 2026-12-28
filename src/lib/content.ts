@@ -252,6 +252,56 @@ export const governanceBodies: readonly {
 ];
 export const chairName = (chair: string) => chair || "To be announced";
 
+export const organisationSchemaId = `${siteUrl}/#organisation`;
+const websiteSchemaId = `${siteUrl}/#website`;
+
+export function jsonLdScript(value: unknown) {
+  return {
+    type: "application/ld+json",
+    // Prevent stored titles or summaries from closing the script element.
+    children: JSON.stringify(value).replace(/</g, "\u003c"),
+  };
+}
+
+function pageStructuredData(title: string, description: string, path: string) {
+  const url = `${siteUrl}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": organisationSchemaId,
+        name: allianceName,
+        url: siteUrl,
+        description: "International research, innovation and collaboration network.",
+        email: organisation.email,
+        founder: [
+          { "@type": "Person", name: founder.name },
+          ...publishedCoFounders.map((person) => ({ "@type": "Person", name: person.name })),
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": websiteSchemaId,
+        name: allianceName,
+        url: siteUrl,
+        publisher: { "@id": organisationSchemaId },
+        inLanguage: "en-GB",
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        name: title,
+        description,
+        url,
+        isPartOf: { "@id": websiteSchemaId },
+        about: { "@id": organisationSchemaId },
+        inLanguage: "en-GB",
+      },
+    ],
+  };
+}
+
 export function pageHead(title: string, description: string, privatePage = false, path?: string) {
   const fullTitle = `${title} | ${allianceName}`;
   return {
@@ -266,6 +316,10 @@ export function pageHead(title: string, description: string, privatePage = false
       ...(privatePage ? [{ name: "robots", content: "noindex, nofollow" }] : []),
     ],
     links: path === undefined ? [] : [{ rel: "canonical", href: `${siteUrl}${path}` }],
+    scripts:
+      privatePage || path === undefined
+        ? []
+        : [jsonLdScript(pageStructuredData(fullTitle, description, path))],
   };
 }
 // Owner-verified organisation details. linkedInUrl and charterUrl stay empty until supplied;

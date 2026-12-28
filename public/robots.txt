@@ -5,4 +5,4 @@ Disallow: /auth
 Disallow: /reset-password
 Disallow: /privacy
 Disallow: /terms
-Sitemap: /sitemap.xml
+Sitemap: https://vizionalliance.org/sitemap.xml
