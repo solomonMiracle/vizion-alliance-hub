@@ -1,5 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { SiteSearch } from "./site-search";
+import { editorialImages, researchArtwork } from "./visual-language";
 import {
   ArrowRight,
   Menu,
@@ -14,13 +16,11 @@ import {
   HeartPulse,
   Rocket,
   Cog,
+  ChevronDown,
 } from "lucide-react";
 import { organisation, tagline, type Research, type ArticleSummary } from "@/lib/content";
 import assetLogo from "@/assets/asset-council-logo.png.asset.json";
 import emblem from "@/assets/asset-vizion-emblem.webp.asset.json";
-import campusImage from "@/assets/vizion-campus.webp.asset.json";
-import engineeringImage from "@/assets/vizion-engineering.webp.asset.json";
-import labImage from "@/assets/vizion-lab.webp.asset.json";
 export const researchIcons = [BrainCircuit, Bot, Cog, Cpu, RadioTower, Blocks, HeartPulse, Rocket];
 // Shown with ASSET's permission (owner confirmed 12 December 2026); it states no ownership or funding.
 export function AssetLogo() {
@@ -47,110 +47,154 @@ export function Wordmark() {
   );
 }
 const nav = [
-  { to: "/about", label: "About" },
-  { to: "/research", label: "Research" },
-  { to: "/governance", label: "Governance" },
+  { to: "/about", label: "About the Alliance" },
+  { to: "/governance", label: "Governance and leadership" },
+  { to: "/affiliated-members", label: "People and affiliations" },
+  { to: "/research", label: "Research and innovation" },
   { to: "/programmes", label: "Programmes" },
   { to: "/network", label: "Partnerships" },
-  { to: "/affiliated-members", label: "People" },
   { to: "/news", label: "Insights" },
   { to: "/contact", label: "Contact" },
 ] as const;
+
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [disclosure, setDisclosure] = useState<"alliance" | "research" | "network" | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const allianceButton = useRef<HTMLButtonElement>(null);
+  const researchButton = useRef<HTMLButtonElement>(null);
+  const networkButton = useRef<HTMLButtonElement>(null);
+  const mobileButton = useRef<HTMLButtonElement>(null);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  useEffect(() => setOpen(false), [pathname]);
+  const closeMenu = () => { setOpen(false); setDisclosure(null); };
+  useEffect(() => { setOpen(false); setDisclosure(null); }, [pathname]);
+  useEffect(() => {
+    const sync = () => setScrolled(window.scrollY > 24);
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    return () => window.removeEventListener("scroll", sync);
+  }, []);
+  useEffect(() => {
+    if (!disclosure && !open) return;
+    const outside = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) {
+        setDisclosure(null); setOpen(false);
+      }
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (disclosure === "alliance") allianceButton.current?.focus();
+      if (disclosure === "research") researchButton.current?.focus();
+      if (disclosure === "network") networkButton.current?.focus();
+      if (open) mobileButton.current?.focus();
+      setDisclosure(null); setOpen(false);
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [disclosure, open]);
+  const isAlliancePage = ["/about", "/governance", "/affiliated-members"].includes(pathname);
+  const isResearchPage = pathname.startsWith("/research");
+  const isNetworkPage = ["/network", "/contact"].includes(pathname);
   return (
-    <>
-      {pathname !== "/" && (
-        <div className="topline">
-          <div className="container">
-            <span>{tagline}</span>
-            <span>International Research, Innovation and Collaboration Network</span>
+    <header ref={headerRef} className={`site-header editorial-header institute-header${pathname === "/" ? " home-header" : ""}${scrolled ? " is-scrolled" : ""}`}>
+      <div className="container header-inner">
+        <Link to="/" aria-label="ASSET VIZION ALLIANCE home" className="institute-brand" onClick={closeMenu}>
+          <Wordmark />
+        </Link>
+        <nav aria-label="Main navigation" className="desktop-nav">
+          <div className="institute-nav-group">
+            <button ref={allianceButton} type="button" className={`institute-nav-trigger${isAlliancePage ? " active" : ""}`}
+              aria-expanded={disclosure === "alliance"} aria-controls="alliance-nav-panel"
+              onClick={() => setDisclosure(disclosure === "alliance" ? null : "alliance")}>
+              The Alliance <ChevronDown size={15} aria-hidden="true"/>
+            </button>
+            {disclosure === "alliance" && <div className="institute-dropdown" id="alliance-nav-panel">
+              <Link to="/about" activeProps={{className:"active"}} onClick={closeMenu}>About the Alliance</Link>
+              <Link to="/governance" activeProps={{className:"active"}} onClick={closeMenu}>Governance and leadership</Link>
+              <Link to="/affiliated-members" activeProps={{className:"active"}} onClick={closeMenu}>People and affiliations</Link>
+            </div>}
           </div>
+          <div className="institute-nav-group">
+            <button ref={researchButton} type="button" className={`institute-nav-trigger${isResearchPage ? " active" : ""}`}
+              aria-expanded={disclosure === "research"} aria-controls="research-nav-panel"
+              onClick={() => setDisclosure(disclosure === "research" ? null : "research")}>
+              Research <ChevronDown size={15} aria-hidden="true"/>
+            </button>
+            {disclosure === "research" && <div className="institute-dropdown" id="research-nav-panel">
+              <Link to="/research" onClick={closeMenu}>Research and innovation</Link>
+              <Link to="/research/publications" onClick={closeMenu}>Research publications</Link>
+            </div>}
+          </div>
+          <Link to="/programmes" activeProps={{className:"active"}} onClick={closeMenu}>Programmes</Link>
+          <div className="institute-nav-group">
+            <button ref={networkButton} type="button" className={`institute-nav-trigger${isNetworkPage ? " active" : ""}`}
+              aria-expanded={disclosure === "network"} aria-controls="network-nav-panel"
+              onClick={()=>setDisclosure(disclosure === "network" ? null : "network")}>
+              Network <ChevronDown size={15} aria-hidden="true"/>
+            </button>
+            {disclosure === "network" && <div className="institute-dropdown" id="network-nav-panel">
+              <Link to="/network" activeProps={{className:"active"}} onClick={closeMenu}>Global partnerships</Link>
+              <Link to="/contact" activeProps={{className:"active"}} onClick={closeMenu}>Contact and collaboration</Link>
+            </div>}
+          </div>
+          <Link to="/news" activeProps={{className:"active"}} activeOptions={{exact:false}} onClick={closeMenu}>Insights</Link>
+        </nav>
+        <div className="institute-header-actions">
+        <SiteSearch onOpen={closeMenu}/>
+        <Link to="/membership" className="button institute-join header-join" onClick={closeMenu}>Join the Alliance</Link>
+        <button ref={mobileButton} className="menu-button" type="button"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open} aria-controls="institute-mobile-menu"
+          onClick={() => {setOpen(!open);setDisclosure(null);}}>
+          {open ? <X/> : <Menu/>}
+        </button>
         </div>
-      )}
-      <header className={`site-header${pathname === "/" ? " home-header" : ""}`}>
-        <div className="container header-inner">
-          <Link to="/" aria-label="ASSET VIZION ALLIANCE home">
-            <Wordmark />
-          </Link>
-          <nav aria-label="Main navigation" className="desktop-nav">
-            {nav.map((n) => (
-              <Link
-                key={n.to}
-                to={n.to}
-                activeProps={{ className: "active" }}
-                activeOptions={{ exact: false }}
-              >
-                {n.label}
-              </Link>
-            ))}
-          </nav>
-          <Link to="/membership" className="button orange header-join">
-            Join the Alliance <ArrowUpRight size={15} />
-          </Link>
-          <button
-            className="menu-button"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            onClick={() => setOpen(!open)}
-          >
-            {open ? <X /> : <Menu />}
-          </button>
-        </div>
-        {open && (
-          <nav className="mobile-nav" aria-label="Mobile navigation">
-            <Link to="/">Home</Link>
-            {nav.map((n) => (
-              <Link key={n.to} to={n.to}>
-                {n.label}
-              </Link>
-            ))}
-            <Link to="/membership" className="button orange">
-              Join the Alliance <ArrowUpRight size={16} />
-            </Link>
-          </nav>
-        )}
-      </header>
-    </>
+      </div>
+      {open && <nav id="institute-mobile-menu" className="mobile-nav" aria-label="Mobile navigation">
+        <Link to="/" onClick={closeMenu}>Home</Link>
+        {nav.map(n => <Link key={n.to} to={n.to} onClick={closeMenu}>{n.label}</Link>)}
+        <Link to="/research/publications" onClick={closeMenu}>Research publications</Link>
+        <Link to="/membership" className="button institute-join" onClick={closeMenu}>Join the Alliance</Link>
+      </nav>}
+    </header>
   );
 }
 export function SiteFooter({ signedIn = false }: { signedIn?: boolean }) {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer quiet-footer">
       <div className="container footer-grid">
         <div>
           <Link to="/" aria-label="ASSET VIZION ALLIANCE home">
             <Wordmark />
           </Link>
-          <p>
-            An international research, innovation and collaboration network connecting people and
-            institutions across disciplines, industries and borders.
-          </p>
+          <p>An international research and innovation network.</p>
           <span className="coordinator">
             ASSET VIZION ALLIANCE is not a separately incorporated organisation. During its founding
             phase it is hosted by {organisation.company}, registered in England and Wales, Company
             No. {organisation.companyNumber}, which provides administrative and operational support.
           </span>
-          <AssetLogo />
         </div>
         <div>
           <h3>The Alliance</h3>
           <Link to="/about">About Us</Link>
           <Link to="/governance">Governance and Leadership</Link>
           <Link to="/affiliated-members">Affiliated Members</Link>
-          <Link to="/research">Research and Innovation</Link>
-          <Link to="/research" hash="publications">
+          <Link to="/research">Research</Link>
+          <Link to="/research/publications">
             Research Publications
           </Link>
-          <Link to="/programmes">Programmes and Initiatives</Link>
-          <Link to="/news">News, Insights and Publications</Link>
+          <Link to="/programmes">Programmes</Link>
+          <Link to="/news">Insights</Link>
         </div>
         <div>
           <h3>Take part</h3>
           <Link to="/membership">Membership</Link>
-          <Link to="/network">Global Network and Partnerships</Link>
+          <Link to="/network">Global partnerships</Link>
           <Link to="/contact">Contact</Link>
           {signedIn ? (
             <Link to="/admin">Administration</Link>
@@ -207,39 +251,32 @@ export function PageIntro({
   description: string;
 }) {
   const artwork: Record<string, string> = {
-    "About Us": campusImage.url,
-    "Research and Innovation": "/visuals/alliance-lab.webp",
-    "Planned focus area": labImage.url,
-    "Governance and Leadership": "/visuals/alliance-network.webp",
-    "Global Network and Partnerships": "/visuals/alliance-network.webp",
-    "Programmes and Initiatives": engineeringImage.url,
-    "Affiliated Members": campusImage.url,
-    Membership: campusImage.url,
-    "News, Insights and Publications": engineeringImage.url,
-    "Contact and Collaboration": campusImage.url,
+    "About Us": editorialImages.community,
+    "Research and Innovation": editorialImages.hero,
+    "Research publications": editorialImages.research,
+    "Planned focus area": editorialImages.research,
+    "Governance and Leadership": editorialImages.campus,
+    "Global Network and Partnerships": editorialImages.evening,
+    "Programmes and Initiatives": editorialImages.research,
+    "Affiliated Members": editorialImages.community,
+    Membership: editorialImages.exchange,
+    "News, Insights and Publications": researchArtwork["artificial-intelligence"] ?? editorialImages.hero,
+    "Contact and Collaboration": editorialImages.evening,
+    "Privacy and cookies": editorialImages.campus,
+    "Terms of use": editorialImages.campus,
   };
-  const image = artwork[label];
+  const pathname = useRouterState({select: s => s.location.pathname});
+  const image = researchArtwork[pathname.split("/").pop() ?? ""] ?? artwork[label] ?? (pathname.startsWith("/news/") ? editorialImages.research : editorialImages.campus);
+  const compact = label === "Privacy and cookies" || label === "Terms of use";
   return (
-    <section className={`page-intro${image ? " page-intro-cinematic" : ""}`}>
-      {image && (
-        <img
-          className="page-intro-art"
-          src={image}
-          alt=""
-          width={1672}
-          height={941}
-          decoding="async"
-        />
-      )}
+    <section className={`page-intro page-intro-cinematic editorial-intro${compact ? " editorial-intro-compact" : ""}`}>
+      <img className="page-intro-art" src={image} alt="" width={1672} height={941} fetchPriority="high" decoding="async"/>
       <div className="container">
-        <div className="breadcrumb">
-          <Link to="/">Home</Link>
-          <span>/</span>
-          <span>{label}</span>
+        <div className="breadcrumb"><Link to="/">Home</Link><span>/</span><span>{label}</span></div>
+        <div className="inner-hero-copy">
+          <h1>{title}</h1><p>{description}</p>
         </div>
-        <Eyebrow>{label}</Eyebrow>
-        <h1>{title}</h1>
-        <p>{description}</p>
+        <div className="inner-hero-bottom"><button type="button" className="scroll-discover" onClick={(event) => { const hero = event.currentTarget.closest("section"); const next = hero?.nextElementSibling; next?.scrollIntoView({block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"}); }}>Explore this page <ChevronDown size={18}/></button><span className="art-credit">Illustrative imagery</span></div>
       </div>
     </section>
   );
@@ -273,25 +310,18 @@ export function StatusBadge({ children }: { children: ReactNode }) {
 }
 export function ResearchCards({ items }: { items: Research[] }) {
   return (
-    <div className="research-grid">
-      {items.map((r, i) => {
-        const Icon = researchIcons[i] ?? Network;
+    <div className="research-grid editorial-research-grid">
+      {items.map((r) => {
         return (
-          <Link
-            className="research-card"
-            key={r.slug}
-            to="/research/$slug"
-            params={{ slug: r.slug }}
-          >
-            <div className="card-top">
-              <Icon size={28} strokeWidth={1.4} />
-              <StatusBadge>Planned focus area</StatusBadge>
+          <Link className="research-card editorial-research-card" key={r.slug} to="/research/$slug" params={{slug:r.slug}}>
+            <div className="research-card-image">
+              <img loading="lazy" width={900} height={506} src={researchArtwork[r.slug] ?? editorialImages.research} alt="" />
             </div>
-            <h3>{r.short_title}</h3>
-            <p>{r.summary}</p>
-            <span className="card-more">
-              Explore this area <ArrowUpRight size={17} />
-            </span>
+            <div className="research-card-content">
+              <span className="research-category">Planned focus area</span>
+              <h3>{r.short_title}</h3><p>{r.summary}</p>
+              <span className="card-more">Explore research</span>
+            </div>
           </Link>
         );
       })}

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { PageIntro, Eyebrow, MembershipCallout } from "@/components/site";
 import { objectives, organisation, pageHead } from "@/lib/content";
+import { conferencePhotos } from "@/components/visual-language";
 export const Route = createFileRoute("/about")({
   head: () =>
     pageHead(
@@ -31,11 +32,11 @@ function About() {
     <>
       <PageIntro
         label="About Us"
-        title="Bridging knowledge, technology and practical implementation."
+        title="Connecting knowledge. Creating possibility."
         description="ASSET VIZION ALLIANCE is a founding-stage international research and innovation network. This page sets out who we are and what we intend to achieve."
       />
       <section className="container section prose">
-        <div className="content-grid">
+        <div className="content-grid about-editorial-content">
           <div>
             <Eyebrow>Who we are</Eyebrow>
             <h2>An international research, innovation and collaboration network</h2>
@@ -75,6 +76,7 @@ function About() {
             </div>
           </div>
         </div>
+        <figure className="about-wide-figure documentary-figure"><div className="documentary-photo-frame"><img src={conferencePhotos.auditorium.src} alt={conferencePhotos.auditorium.alt} width={conferencePhotos.auditorium.width} height={conferencePhotos.auditorium.height} loading="lazy" decoding="async"/></div><figcaption>{conferencePhotos.auditorium.caption}</figcaption></figure>
         <div style={{ marginTop: 55 }}>
           <Eyebrow>Our objectives</Eyebrow>
           <h2>What the Alliance sets out to do</h2>

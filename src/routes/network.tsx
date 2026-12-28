@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { PageIntro, Eyebrow } from "@/components/site";
 import { PartnershipForm } from "@/components/forms";
 import { collaborationAreas, pageHead } from "@/lib/content";
-import campusImage from "@/assets/vizion-campus.webp.asset.json";
+import { conferencePhotos } from "@/components/visual-language";
 export const Route = createFileRoute("/network")({
   head: () =>
     pageHead(
@@ -44,7 +44,7 @@ function NetworkPage() {
     <>
       <PageIntro
         label="Global Network and Partnerships"
-        title="Relationships across institutions, industries and borders."
+        title="Connecting the world of research."
         description="ASSET VIZION ALLIANCE seeks to connect organisations worldwide. The organisation types below are those we hope to work with; they are not a list of existing partners."
       />
       <section className="container section">
@@ -62,13 +62,10 @@ function NetworkPage() {
               agreed and both sides have approved publication.
             </p>
           </div>
-          <img
-            className="feature-image"
-            src={campusImage.url}
-            alt="Illustrative university and innovation campus at dusk"
-            width={1200}
-            height={800}
-          />
+          <figure className="documentary-figure network-documentary">
+            <div className="documentary-photo-frame"><img src={conferencePhotos.discussion.src} alt={conferencePhotos.discussion.alt} width={conferencePhotos.discussion.width} height={conferencePhotos.discussion.height} loading="lazy" decoding="async"/></div>
+            <figcaption>{conferencePhotos.discussion.caption}</figcaption>
+          </figure>
         </div>
         <div className="value-grid four" style={{ marginTop: 45 }}>
           {groups.map(([title, text]) => (

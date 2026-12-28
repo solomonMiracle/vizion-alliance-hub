@@ -59,7 +59,7 @@ function Governance() {
     <>
       <PageIntro
         label="Governance and Leadership"
-        title="Three principal leadership bodies, equal in standing."
+        title="Expertise. Integrity. Shared direction."
         description="The governance structure consists of three principal leadership bodies, supported by a Global Steering Committee and a Global Executive Secretariat. Appointments are in progress."
       />
       <section className="container section">

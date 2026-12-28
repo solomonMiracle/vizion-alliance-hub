@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { PageIntro, StatusBadge, MembershipCallout } from "@/components/site";
 import { pageHead, programmes } from "@/lib/content";
+import { editorialImages } from "@/components/visual-language";
 export const Route = createFileRoute("/programmes")({
   head: () =>
     pageHead(
@@ -17,13 +18,16 @@ function Programmes() {
     <>
       <PageIntro
         label="Programmes and Initiatives"
-        title="Programmes planned for the Alliance's founding phase."
+        title="Turning shared knowledge into action."
         description="Every programme is labelled Proposed, In Development, Active or Completed according to its actual status. All six are currently proposals."
       />
       <section className="container section">
-        <div className="programme-grid">
-          {programmes.map((p) => (
-            <article className="programme-card" key={p.name}>
+        <div className="section-heading"><div><div className="eyebrow"><span/>Founding-stage programmes</div><h2>Six pathways to collaboration</h2><p>Explore the objectives, intended participants and collaboration opportunities of each proposed initiative.</p></div></div>
+        <div className="programme-grid editorial-programme-grid">
+          {programmes.map((p, i) => (
+            <article className="programme-card editorial-programme-card" key={p.name}>
+              <img className="programme-photo" src={[editorialImages.community,editorialImages.research,editorialImages.hero,editorialImages.campus,editorialImages.community,editorialImages.research][i%6]} alt="" loading="lazy" width={1672} height={941}/>
+              <div className="programme-content">
               <StatusBadge>{p.status}</StatusBadge>
               <h2>{p.name}</h2>
               <p>{p.description}</p>
@@ -42,6 +46,7 @@ function Programmes() {
               >
                 Express interest <ArrowUpRight size={17} />
               </Link>
+              </div>
             </article>
           ))}
         </div>

@@ -76,7 +76,7 @@ function AffiliatedMembersPage() {
     <>
       <PageIntro
         label="Affiliated Members"
-        title="ASSET International Conference affiliated members."
+        title="Meet the ASSET conference community."
         description="Explore the conference roles published in ASSET's official 2026 programme. These affiliations are separate from membership of ASSET VIZION ALLIANCE."
       />
       <section className="container section">

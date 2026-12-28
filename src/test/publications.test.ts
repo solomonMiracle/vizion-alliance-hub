@@ -1,21 +1,34 @@
 import { describe, expect, it } from "vitest";
 import {
   doiUrl,
+  publicationKey,
+  publicationUrl,
   matchesPublication,
   publicationReferences,
   publicationSource,
   additionalPublications,
 } from "@/lib/publications";
 describe("Publication catalogue", () => {
-  it("has unique DOI references and secure publisher links", () => {
-    expect(new Set(publicationReferences.map((p) => p.doi)).size).toBe(
+  it("has unique reference keys and secure publisher links", () => {
+    expect(publicationReferences).toHaveLength(28);
+    expect(new Set(publicationReferences.map(publicationKey)).size).toBe(
       publicationReferences.length,
     );
     for (const p of publicationReferences) {
-      expect(p.doi).toMatch(/^10\.\d+\//);
-      expect(new URL(doiUrl(p.doi)).hostname).toBe("doi.org");
+      if (p.doi) {
+        expect(p.doi).toMatch(/^10\.\d+\//);
+        expect(new URL(doiUrl(p.doi)).hostname).toBe("doi.org");
+      }
+      expect(new URL(publicationUrl(p)).protocol).toBe("https:");
       expect(new URL(p.source).protocol).toBe("https:");
     }
+  });
+  it("distinguishes preprints, author-listed books and conference programmes", () => {
+    for (const status of ["Preprint", "Author-listed", "Programme listing"]) {
+      expect(publicationReferences.some((p) => p.status === status)).toBe(true);
+    }
+    expect(publicationReferences.some((p) => p.isbn && p.type === "Book")).toBe(true);
+    expect(publicationReferences.some((p) => p.authors.includes("Chidiogo Maduka"))).toBe(true);
   });
   it("matches author and topic without case sensitivity", () => {
     expect(

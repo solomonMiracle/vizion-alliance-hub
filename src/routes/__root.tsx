@@ -14,6 +14,8 @@ import { SiteHeader, SiteFooter } from "../components/site";
 import { PageMotion } from "../components/page-motion";
 import { supabase } from "../integrations/supabase/client";
 import appCss from "../styles.css?url";
+import editorialCss from "../editorial.css?url";
+import galleryCss from "../gallery.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -106,13 +108,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "stylesheet", href: editorialCss },
+      { rel: "stylesheet", href: galleryCss },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;650;700;800&family=Playfair+Display:wght@400;500;600&display=swap",
-      },
     ],
   }),
   shellComponent: RootShell,

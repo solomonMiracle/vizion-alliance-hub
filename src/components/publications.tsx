@@ -7,46 +7,53 @@ import {
   publicationReferences,
   additionalPublications,
   matchesPublication,
-  doiUrl,
+  publicationKey,
+  publicationUrl,
   type PublicationReference,
 } from "@/lib/publications";
+import { researchProfiles } from "@/lib/publication-records";
 
 function ReferenceCard({ item }: { item: PublicationReference }) {
   return (
     <article className="publication-card">
       <div className="publication-meta">
         <BookOpen size={19} strokeWidth={1.5} /> {item.type} · {item.year}
+        {item.status && item.status !== "Published" && <span className="publication-status">{item.status}</span>}
       </div>
       <h3>
-        <a href={doiUrl(item.doi)} target="_blank" rel="noopener noreferrer">
+        <a href={publicationUrl(item)} target="_blank" rel="noopener noreferrer">
           {item.title}
         </a>
       </h3>
       <p className="publication-authors">{item.authors}</p>
       <p className="publication-venue">{item.venue}</p>
+      {item.note && <p className="publication-note">{item.note}</p>}
       <div className="publication-card-footer">
         <span>{item.theme}</span>
-        <a href={doiUrl(item.doi)} target="_blank" rel="noopener noreferrer" className="text-link">
-          Read paper <ArrowUpRight size={15} />
+        <a href={publicationUrl(item)} target="_blank" rel="noopener noreferrer" className="text-link">
+          {item.type === "Book" || item.type === "Edited book" ? "Book details" : "View research record"} <ArrowUpRight size={15} />
         </a>
-        <a
+        {item.doi && <a
           href={item.source}
           target="_blank"
           rel="noopener noreferrer"
           className="publication-source"
         >
           Source record
-        </a>
+        </a>}
       </div>
-      <p className="publication-doi">DOI: {item.doi}</p>
+      {(item.doi || item.isbn) && <p className="publication-doi">{item.doi && `DOI: ${item.doi}`}{item.doi && item.isbn && " · "}{item.isbn && `ISBN: ${item.isbn}`}</p>}
     </article>
   );
 }
 
-export function PublicationCatalogue({ preview = false }: { preview?: boolean }) {
-  const [search, setSearch] = useState("");
+export function PublicationCatalogue({ preview = false, archive = false, initialSearch = "" }: { preview?: boolean; archive?: boolean; initialSearch?: string }) {
+  const [search, setSearch] = useState(initialSearch);
   const [year, setYear] = useState("");
   const [format, setFormat] = useState("");
+  const [status, setStatus] = useState("");
+  const [page, setPage] = useState(1);
+  const pageSize = archive ? Number.MAX_SAFE_INTEGER : 12;
   const published = useQuery({ ...publicationsQuery(), enabled: !preview });
   const extra = additionalPublications(published.data ?? []);
   const years = [
@@ -57,19 +64,27 @@ export function PublicationCatalogue({ preview = false }: { preview?: boolean })
   ]
     .sort()
     .reverse();
+  const exactMatch = publicationReferences.find(p => [p.doi,p.isbn].some(id=>id && id.toLowerCase()===search.trim().toLowerCase()));
   const refs = publicationReferences.filter(
     (p) =>
       (!year || String(p.year) === year) &&
       (!format || p.type === format) &&
-      matchesPublication(search, [p.title, p.authors, p.venue, p.doi, p.theme]),
-  );
-  const articles = extra.filter(
+      (!status || (p.status ?? "Published") === status) &&
+      (exactMatch ? publicationKey(p) === publicationKey(exactMatch) : matchesPublication(search, [p.title, p.authors, p.venue, p.doi ?? "", p.isbn ?? "", p.theme, p.type, p.status ?? "Published"])),
+  ).sort((a, b) => b.year - a.year);
+  const articles = (exactMatch ? [] : extra).filter(
     (p) =>
       (!year || p.published_at.startsWith(year)) &&
-      (!format || format === "Publication") &&
+      (!format || format === "Publication") && !status &&
       matchesPublication(search, [p.title, p.author_name, p.author_role, p.summary]),
   );
-  const displayed = preview ? refs.slice(0, 3) : refs;
+  const total = refs.length + articles.length;
+  const pageCount = Math.max(1, Math.ceil(total / pageSize));
+  const currentPage = Math.min(page, pageCount);
+  const start = (currentPage - 1) * pageSize;
+  const displayed = preview ? refs.slice(0, 3) : refs.slice(start, start + pageSize);
+  const shownArticles = preview ? [] : articles.slice(Math.max(0, start - refs.length), Math.max(0, start + pageSize - refs.length));
+  const types = [...new Set([...publicationReferences.map((p) => p.type), "Publication"])];
   return (
     <section className="publications-section" id={preview ? undefined : "publications"}>
       <div className="container section">
@@ -80,13 +95,12 @@ export function PublicationCatalogue({ preview = false }: { preview?: boolean })
             </div>
             <h2>Scholarship from our research community.</h2>
             <p>
-              Discover selected peer-reviewed work by founders, members and research collaborators.
-              External papers retain their original authors and institutional affiliations; listing
-              does not imply Alliance funding or endorsement.
+              Explore journal articles, conference papers, books and proceedings from the research community.
+              Original authors and affiliations are retained. Preprints, programme entries and author-listed books are identified separately; listing does not imply Alliance funding or endorsement.
             </p>
           </div>
           {preview ? (
-            <Link to="/research" hash="publications" className="text-link">
+            <Link to="/research/publications" className="text-link">
               View all publications <ArrowUpRight size={17} />
             </Link>
           ) : (
@@ -101,22 +115,27 @@ export function PublicationCatalogue({ preview = false }: { preview?: boolean })
         </div>
         {!preview && (
           <>
+            {!archive && <p className="org-caption"><Link to="/research/publications" className="text-link">Browse the complete research publication archive</Link></p>}
+            <div className="research-index-links">
+              <h3>Explore full publication histories</h3>
+              <div className="research-profile-grid">{researchProfiles.map((p) => <a key={p.href} href={p.href} target="_blank" rel="noopener noreferrer"><strong>{p.name}</strong><span>{p.label}</span><ArrowUpRight size={17} /></a>)}</div>
+            </div>
             <div className="publication-filters">
               <label className="publication-search">
-                Search papers, authors or DOI
+                Search titles, authors, DOI or ISBN
                 <div>
                   <Search size={18} />
                   <input
                     type="search"
                     value={search}
-                    onChange={(e) => setSearch(e.target.value)}
+                    onChange={(e) => { setSearch(e.target.value); setPage(1); }}
                     placeholder="e.g. Shaheen Khatoon, 6G, blockchain"
                   />
                 </div>
               </label>
               <label>
                 Year
-                <select value={year} onChange={(e) => setYear(e.target.value)}>
+                <select value={year} onChange={(e) => { setYear(e.target.value); setPage(1); }}>
                   <option value="">All years</option>
                   {years.map((y) => (
                     <option key={y}>{y}</option>
@@ -125,11 +144,16 @@ export function PublicationCatalogue({ preview = false }: { preview?: boolean })
               </label>
               <label>
                 Type
-                <select value={format} onChange={(e) => setFormat(e.target.value)}>
+                <select value={format} onChange={(e) => { setFormat(e.target.value); setPage(1); }}>
                   <option value="">All types</option>
-                  <option>Journal article</option>
-                  <option>Conference paper</option>
-                  <option>Publication</option>
+                  {types.map((t) => <option key={t}>{t}</option>)}
+                </select>
+              </label>
+              <label>
+                Status
+                <select value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }}>
+                  <option value="">All statuses</option>
+                  {["Published", "Preprint", "Programme listing", "Author-listed"].map((s) => <option key={s}>{s}</option>)}
                 </select>
               </label>
               <button
@@ -139,24 +163,29 @@ export function PublicationCatalogue({ preview = false }: { preview?: boolean })
                   setSearch("");
                   setYear("");
                   setFormat("");
+                  setStatus("");
+                  setPage(1);
                 }}
               >
                 Clear filters
               </button>
             </div>
+            <div className="research-author-shortcuts" aria-label="Find publications by researcher">
+              <span>Find a researcher:</span>
+              {["Miracle Agholor", "Sunday Ekpo", "Shaheen Khatoon", "Stanislus Tochukwu Ukwuani", "Chidiogo Maduka", "Michael Ejim", "Mfonobong Uko", "Fanuel Elias", "Stephen Alabi"].map((name) => <button type="button" key={name} aria-pressed={search === name} onClick={() => { setSearch(name); setPage(1); setFormat(""); setYear(""); setStatus(""); }}>{name}</button>)}
+            </div>
             <p className="publication-results" role="status">
-              {refs.length + articles.length}{" "}
-              {refs.length + articles.length === 1 ? "publication" : "publications"}
+              {total} {total === 1 ? "record" : "records"}{total > pageSize ? ` · Showing ${start + 1}–${Math.min(start + pageSize, total)}` : ""}
               {published.isFetching ? " · Checking for new records…" : ""}
             </p>
           </>
         )}
         <div className="publication-grid">
           {displayed.map((p) => (
-            <ReferenceCard key={p.doi} item={p} />
+            <ReferenceCard key={publicationKey(p)} item={p} />
           ))}
           {!preview &&
-            articles.map((p) => (
+            shownArticles.map((p) => (
               <article className="publication-card" key={p.slug}>
                 <div className="publication-meta">
                   <BookOpen size={19} strokeWidth={1.5} /> Publication ·{" "}
@@ -178,7 +207,12 @@ export function PublicationCatalogue({ preview = false }: { preview?: boolean })
               </article>
             ))}
         </div>
-        {!preview && refs.length + articles.length === 0 && (
+        {!preview && pageCount > 1 && <nav aria-label="Publication pages" className="publication-pagination">
+          <button type="button" className="button light" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>Previous</button>
+          <span aria-live="polite">Page {currentPage} of {pageCount}</span>
+          <button type="button" className="button light" disabled={currentPage === pageCount} onClick={() => setPage(currentPage + 1)}>Next</button>
+        </nav>}
+        {!preview && total === 0 && (
           <div className="empty-note">
             No publications match these filters. Try a different author, topic or year.
           </div>

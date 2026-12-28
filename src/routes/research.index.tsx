@@ -6,6 +6,7 @@ import { researchQuery } from "@/lib/queries";
 import { PublicationCatalogue } from "@/components/publications";
 import { pageHead } from "@/lib/content";
 export const Route = createFileRoute("/research/")({
+  loader: ({ context }) => context.queryClient.prefetchQuery(researchQuery()),
   head: () =>
     pageHead(
       "Research and Innovation",
@@ -24,10 +25,11 @@ function ResearchPage() {
     <>
       <PageIntro
         label="Research and Innovation"
-        title="Thematic areas for research, technical development and practical application."
+        title="Research for a changing world."
         description="The Alliance organises its activities into the thematic areas below. Each describes research opportunities, potential technical applications and collaboration possibilities."
       />
       <section className="container section">
+        <div className="section-heading"><div><Eyebrow>Research priorities</Eyebrow><h2>Eight thematic areas</h2><p>Explore the disciplines and collaboration opportunities that form the Alliance’s planned research agenda.</p></div><Link to="/research/publications" className="button light">Research publications</Link></div>
         <div className="legal-notice">
           <strong>Status of these areas.</strong> The Alliance is in its founding phase. Every area
           below is a planned focus area in which collaboration is being developed; none is yet an

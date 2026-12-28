@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Download } from "lucide-react";
+import { Download, User, Microscope, Wrench, GraduationCap, Building2, Handshake, Award } from "lucide-react";
 import { PageIntro, Eyebrow } from "@/components/site";
 import { MembershipForm } from "@/components/forms";
 import { membershipCategories, organisation, pageHead } from "@/lib/content";
@@ -18,16 +18,16 @@ function Membership() {
     <>
       <PageIntro
         label="Membership"
-        title="Join an international network of researchers and innovators."
+        title="Find your place in the Alliance."
         description="Membership is intended for people and organisations who advance research, technology and innovation, in academia, industry or independent practice."
       />
       <section className="container section">
         <Eyebrow>Proposed membership categories</Eyebrow>
         <h2>Seven ways to belong</h2>
         <div className="category-grid">
-          {membershipCategories.map((c, i) => (
+          {membershipCategories.map((c, i) => { const Icon = [User,Microscope,Wrench,GraduationCap,Building2,Handshake,Award][i] ?? User; return (
             <div className="category-card" key={c.name}>
-              <span>0{i + 1}</span>
+              <span className="category-icon"><Icon size={28} strokeWidth={1.5}/></span>
               <h3>{c.name}</h3>
               <p>
                 <strong>Intended participants:</strong> {c.audience}
@@ -36,7 +36,7 @@ function Membership() {
                 <strong>Purpose:</strong> {c.purpose}
               </p>
             </div>
-          ))}
+          );})}
         </div>
       </section>
       <section className="mission-section">

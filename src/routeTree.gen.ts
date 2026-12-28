@@ -31,6 +31,7 @@ import { Route as NewsIndexRouteImport } from './routes/news.index'
 import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 import { Route as ResearchIndexRouteImport } from './routes/research.index'
 import { Route as ResearchSlugRouteImport } from './routes/research.$slug'
+import { Route as ResearchPublicationsRouteImport } from './routes/research.publications'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -141,6 +142,11 @@ const ResearchSlugRoute = ResearchSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ResearchRoute,
 } as any)
+const ResearchPublicationsRoute = ResearchPublicationsRouteImport.update({
+  id: '/publications',
+  path: '/publications',
+  getParentRoute: () => ResearchRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -162,6 +168,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRoute
   '/news/$slug': typeof NewsSlugRoute
   '/research/$slug': typeof ResearchSlugRoute
+  '/research/publications': typeof ResearchPublicationsRoute
   '/news/': typeof NewsIndexRoute
   '/research/': typeof ResearchIndexRoute
 }
@@ -183,6 +190,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminRoute
   '/news/$slug': typeof NewsSlugRoute
   '/research/$slug': typeof ResearchSlugRoute
+  '/research/publications': typeof ResearchPublicationsRoute
   '/news': typeof NewsIndexRoute
   '/research': typeof ResearchIndexRoute
 }
@@ -208,6 +216,7 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/news/$slug': typeof NewsSlugRoute
   '/research/$slug': typeof ResearchSlugRoute
+  '/research/publications': typeof ResearchPublicationsRoute
   '/news/': typeof NewsIndexRoute
   '/research/': typeof ResearchIndexRoute
 }
@@ -233,6 +242,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/news/$slug'
     | '/research/$slug'
+    | '/research/publications'
     | '/news/'
     | '/research/'
   fileRoutesByTo: FileRoutesByTo
@@ -254,6 +264,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/news/$slug'
     | '/research/$slug'
+    | '/research/publications'
     | '/news'
     | '/research'
   id:
@@ -278,6 +289,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/news/$slug'
     | '/research/$slug'
+    | '/research/publications'
     | '/news/'
     | '/research/'
   fileRoutesById: FileRoutesById
@@ -458,6 +470,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResearchSlugRouteImport
       parentRoute: typeof ResearchRoute
     }
+    '/research/publications': {
+      id: '/research/publications'
+      path: '/publications'
+      fullPath: '/research/publications'
+      preLoaderRoute: typeof ResearchPublicationsRouteImport
+      parentRoute: typeof ResearchRoute
+    }
   }
 }
 
@@ -486,11 +505,13 @@ const NewsRouteWithChildren = NewsRoute._addFileChildren(NewsRouteChildren)
 
 interface ResearchRouteChildren {
   ResearchSlugRoute: typeof ResearchSlugRoute
+  ResearchPublicationsRoute: typeof ResearchPublicationsRoute
   ResearchIndexRoute: typeof ResearchIndexRoute
 }
 
 const ResearchRouteChildren: ResearchRouteChildren = {
   ResearchSlugRoute: ResearchSlugRoute,
+  ResearchPublicationsRoute: ResearchPublicationsRoute,
   ResearchIndexRoute: ResearchIndexRoute,
 }
 

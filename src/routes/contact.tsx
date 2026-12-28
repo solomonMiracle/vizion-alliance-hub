@@ -35,7 +35,7 @@ function Contact() {
     <>
       <PageIntro
         label="Contact and Collaboration"
-        title="Choose the right route for your enquiry."
+        title="Start a conversation."
         description="Select the enquiry route that fits, and your message will reach the Alliance's private inbox for that subject."
       />
       <section className="container section form-layout">

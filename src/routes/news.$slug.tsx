@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { ArrowLeft, Linkedin, Mail, Link2, Twitter } from "lucide-react";
-import { Eyebrow, LoadError, MissingPage, formatDate } from "@/components/site";
+import { PageIntro, Eyebrow, LoadError, MissingPage, formatDate } from "@/components/site";
 import { articleQuery } from "@/lib/queries";
 import { publicationSource } from "@/lib/publications";
 import { jsonLdScript, organisationSchemaId, pageHead, siteUrl } from "@/lib/content";
@@ -77,14 +77,13 @@ function ArticlePage() {
   const u = encodeURIComponent(url);
   const t = encodeURIComponent(a.title);
   return (
+    <>
+    <PageIntro label={a.category} title={a.title} description={a.summary}/>
     <article className="container section article">
       <Link to="/news" className="text-link">
         <ArrowLeft size={16} /> All news, insights and publications
       </Link>
       <header>
-        <Eyebrow>{a.category}</Eyebrow>
-        <h1>{a.title}</h1>
-        <p className="article-summary">{a.summary}</p>
         <p className="article-byline">
           By <strong>{a.author_name}</strong>
           {a.author_role ? `, ${a.author_role}` : ""} ·{" "}
@@ -135,5 +134,6 @@ function ArticlePage() {
         </button>
       </footer>
     </article>
+    </>
   );
 }

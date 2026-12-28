@@ -1,13 +1,17 @@
 import type { ArticleSummary } from "./content";
+import { expandedReferences } from "./publication-records";
 
 export type PublicationReference = {
   title: string;
   authors: string;
   venue: string;
   year: number;
-  type: "Journal article" | "Conference paper" | "Publication";
+  type: "Journal article" | "Conference paper" | "Book" | "Edited book" | "Book chapter" | "Preprint" | "Conference programme" | "Publication";
   theme: string;
-  doi: string;
+  doi?: string;
+  isbn?: string;
+  status?: "Published" | "Preprint" | "Programme listing" | "Author-listed";
+  note?: string;
   source: string;
 };
 
@@ -15,13 +19,13 @@ export type PublicationReference = {
 // repositories. These are external works, not claims of Alliance-funded research.
 // Additional editable records are managed in the existing Publication category.
 const telecomAuthors =
-  "Miracle Agholor, Sunday Cookey Ekpo, Stanislus Tochukwu Ukwuani, Leandra De Almeida, Zacheous Aasa, Fanuel Elias, Chinonyerem Oreoluwa Nwankwo, Iresh Ubesiri Narayana, Michael Ejim, Stephen Alabi";
+  "Miracle Agholor, Sunday Cookey Ekpo, Stanislus Tochukwu Ukwuani, Leandra De Almeida, Zacheous Aasa, Fanuel Elias, Chinonyerem Oreoluwa Nwankwo, Iresh Ubesiri Narayana, Michael Ejim, Mehmood Ul Haq, Ekemini Ituen, Stephen Alabi";
 
 export const publicationReferences: readonly PublicationReference[] = [
   {
     title:
       "AI-Enabled Wake Scheduling for Low-Power IoT Devices: Simulated Benchmarks for Event-Driven NB-IoT Traffic and Beam-Sweep Paging",
-    authors: telecomAuthors,
+    authors: telecomAuthors.replace("Mehmood Ul Haq", "Muhammad Mehmood Ul Haq"),
     venue: "Telecom, 7(6), 157",
     year: 2026,
     type: "Journal article",
@@ -74,7 +78,16 @@ export const publicationReferences: readonly PublicationReference[] = [
     doi: "10.1109/3ict64318.2024.10824646",
     source: "https://uel-repository.worktribe.com/output/440358",
   },
+  ...expandedReferences,
 ];
+
+export function publicationKey(p: PublicationReference) {
+  return p.doi ?? p.isbn ?? normalisePublicationTitle(p.title);
+}
+
+export function publicationUrl(p: PublicationReference) {
+  return p.doi ? doiUrl(p.doi) : p.source;
+}
 
 export function doiUrl(doi: string) {
   return `https://doi.org/${doi}`;

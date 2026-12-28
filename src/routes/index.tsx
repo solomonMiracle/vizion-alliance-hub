@@ -1,364 +1,149 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  GraduationCap,
-  Building2,
-  Lightbulb,
-  Microscope,
-  Users,
-  Landmark,
-  Wrench,
-  Globe2,
-} from "lucide-react";
-import {
-  Eyebrow,
-  ResearchCards,
-  MembershipCallout,
-  ArticleList,
-  StatusBadge,
-  LoadError,
-  MissingPage,
-} from "@/components/site";
-import { researchQuery, articlesQuery } from "@/lib/queries";
-import {
-  pageHead,
-  programmes,
-  governanceBodies,
-  categories,
-  founder,
-  objectives,
-  chairName,
-} from "@/lib/content";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { LoadError, MissingPage, AssetLogo } from "@/components/site";
+import { articlesQuery, researchQuery } from "@/lib/queries";
+import { pageHead } from "@/lib/content";
 import { ImmersiveHero } from "@/components/immersive-hero";
-import { PublicationCatalogue } from "@/components/publications";
-import labImage from "@/assets/vizion-lab.webp.asset.json";
-import campusImage from "@/assets/vizion-campus.webp.asset.json";
-import engineeringImage from "@/assets/vizion-engineering.webp.asset.json";
+import { publicationReferences, publicationUrl, publicationKey } from "@/lib/publications";
+import { editorialImages, conferencePhotos } from "@/components/visual-language";
+
 export const Route = createFileRoute("/")({
-  head: () =>
-    pageHead(
-      "Research Collaboration Network",
-      "Explore ASSET VIZION ALLIANCE, an international research collaboration network connecting researchers, universities, companies and innovators.",
-      false,
-      "/",
-    ),
-  component: Home,
-  errorComponent: LoadError,
-  notFoundComponent: MissingPage,
+  loader: async ({context}) => { await context.queryClient.prefetchQuery(researchQuery()); },
+  head: () => pageHead("International Research & Innovation Alliance",
+    "An international research, innovation and collaboration network connecting researchers, innovators, entrepreneurs, companies and institutions.", false, "/"),
+  component: Home, errorComponent: LoadError, notFoundComponent: MissingPage,
 });
-const networkTypes = [
-  [GraduationCap, "Universities and higher education"],
-  [Microscope, "Research institutes and laboratories"],
-  [Building2, "Technology companies"],
-  [Wrench, "Engineering organisations"],
-  [Lightbulb, "Startups and innovation businesses"],
-  [Users, "Independent researchers"],
-  [Landmark, "Professional organisations"],
-  [Globe2, "International development organisations"],
-] as const;
+
+const selectedPublications = [...publicationReferences.filter(p=>["10.3390/telecom7060157","10.3390/jimaging12020068","10.1007/978-3-031-89537-1_11"].includes(p.doi??""))];
+const verifiedCount = publicationReferences.filter(p => (p.status ?? "Published") === "Published").length;
+function compactAuthors(authors:string) {
+  const list=authors.split(",").map(name=>name.trim());
+  return list.length > 3 ? list[0]+" et al." : authors;
+}
+
 function Home() {
-  const research = useQuery({ ...researchQuery(), retry: false });
-  const news = useQuery({ ...articlesQuery(), retry: false });
-  const data = research.data ?? [];
-  const articles = news.data ?? [];
-  return (
-    <>
-      <ImmersiveHero />
+  const researchResult = useQuery({...researchQuery(), retry:false});
+  const research = researchResult.data ?? [];
+  const news = useQuery({...articlesQuery(), retry: false});
+  const latest = news.data?.find(n=>n.category !== "Publication");
+  return <>
+    <ImmersiveHero />
+    <section className="benchmark-intro container" id="discover" aria-labelledby="benchmark-intro-title">
+      <div>
+        <span className="quiet-label">ASSET VIZION ALLIANCE</span>
+        <h2 id="benchmark-intro-title">Science advances when ideas connect.</h2>
+      </div>
+      <div>
+        <p>We are an international research and innovation network connecting researchers, engineers, innovators and institutions across disciplines and borders. Our collaboration with ASSET brings interdisciplinary science and engineering into a wider community for research, knowledge exchange and innovation.</p>
+        <Link className="text-link" to="/about">Discover our purpose <ArrowRight size={17}/></Link>
+      </div>
+      <div className="benchmark-pathways">
+        <Link to="/research"><strong>{research.length ? research.length + " research areas" : "Research areas"}</strong><span>Explore our planned research priorities</span><ArrowRight aria-hidden="true" size={21}/></Link>
+        <Link to="/research/publications"><strong>{publicationReferences.length} scholarly records</strong><span>{verifiedCount} verified published works in the catalogue</span><ArrowRight aria-hidden="true" size={21}/></Link>
+        <Link to="/affiliated-members"><strong>People &amp; affiliations</strong><span>Discover the research community</span><ArrowRight aria-hidden="true" size={21}/></Link>
+      </div>
+    </section>
 
-      <section className="container section split" id="discover">
-        <div>
-          <Eyebrow>Introducing ASSET VIZION ALLIANCE</Eyebrow>
-          <h2>A network for everyone who advances knowledge and technology.</h2>
-          <p>
-            ASSET VIZION ALLIANCE brings together academics, researchers, scientists, engineers,
-            technology professionals, innovators, entrepreneurs, businesses, universities and
-            research institutions to facilitate international collaboration and advance research and
-            innovation.
-          </p>
-          <p>
-            Innovation is not limited to academic institutions. We value academic knowledge,
-            technical expertise, entrepreneurial achievement, professional experience and practical
-            innovation equally.
-          </p>
-          <Link to="/about" className="text-link">
-            About the Alliance <ArrowUpRight size={17} />
-          </Link>
+    <section className="benchmark-research" aria-labelledby="benchmark-research-title">
+      <div className="container">
+        <div className="benchmark-section-heading">
+          <div><span className="quiet-label">Research and innovation</span><h2 id="benchmark-research-title">From discovery to impact.</h2></div>
+          <Link to="/research" className="text-link">All research priorities <ArrowRight size={17}/></Link>
         </div>
-        <img
-          className="feature-image"
-          src={labImage.url}
-          alt="Illustrative research laboratory with a robotic arm and instruments"
-          width={1200}
-          height={800}
-          loading="lazy"
-        />
-      </section>
-
-      <section className="mission-section">
-        <div className="container section">
-          <Eyebrow>Vision, mission and objectives</Eyebrow>
-          <div className="statement-grid">
-            <div className="statement">
-              <h2>Our vision</h2>
-              <p>
-                To build a globally connected ecosystem in which knowledge, research, technology and
-                innovation are brought together to create meaningful solutions and advance human
-                progress.
-              </p>
-            </div>
-            <div className="statement">
-              <h2>Our mission</h2>
-              <p>
-                To connect people and institutions across disciplines and geographical boundaries,
-                facilitate collaborative research and technological development, support innovation
-                and entrepreneurship, and promote the translation of knowledge into practical
-                outcomes.
-              </p>
-            </div>
-          </div>
-          <h2 className="objectives-heading">Our objectives</h2>
-          <ol className="objective-list">
-            {objectives.map((o, i) => (
-              <li key={o}>
-                <span>{String(i + 1).padStart(2, "0")}</span>
-                {o}
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="container section">
-        <div className="section-heading">
-          <div>
-            <Eyebrow>Our research and innovation priorities</Eyebrow>
-            <h2>Eight thematic areas, from intelligent systems to commercialisation.</h2>
-            <p>
-              These are the areas in which the Alliance plans to develop collaboration. They are not
-              claims of completed work.
-            </p>
-          </div>
-          <Link to="/research" className="text-link">
-            Research and Innovation <ArrowUpRight size={17} />
-          </Link>
-        </div>
-        {research.isPending ? (
-          <p role="status">Loading research areas…</p>
-        ) : research.isError ? (
-          <p role="status">
-            Research areas could not be refreshed.{" "}
-            <button className="text-link" onClick={() => void research.refetch()}>
-              Try again
-            </button>
-          </p>
-        ) : data.length ? (
-          <ResearchCards items={data} />
-        ) : (
-          <p>Research areas will appear as they are published.</p>
-        )}
-      </section>
-
-      <PublicationCatalogue preview />
-
-      <section className="collaboration-spotlight">
-        <div className="container section">
-          <div className="section-heading">
-            <div>
-              <Eyebrow>Shared purpose</Eyebrow>
-              <h2>Working together across research and innovation.</h2>
-            </div>
-            <Link to="/network" className="text-link">
-              Global collaboration <ArrowUpRight size={17} />
-            </Link>
-          </div>
-          <div className="collaboration-spotlight-grid">
-            <article>
-              <span className="article-meta">Scientific and engineering organisation</span>
-              <h3>ASSET</h3>
-              <p>
-                Adaptive and Sustainable Science, Engineering and Technology brings together
-                scientific and engineering communities. The Alliance draws on the connection to
-                ASSET to foster interdisciplinary dialogue and knowledge exchange.
-              </p>
-              <Link to="/affiliated-members" className="text-link">
-                Conference affiliations <ArrowUpRight size={16} />
-              </Link>
-              <a
-                href="https://assetgrp.org/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link"
-              >
-                Visit ASSET <ArrowUpRight size={16} />
-              </a>
-            </article>
-            <article>
-              <span className="article-meta">Independent conference platform</span>
-              <h3>VX International Tech Conference &amp; Business Summit</h3>
-              <p>
-                The Alliance launched at the VX International Tech Conference in Manchester in
-                December 2026. VX retains its independent identity and provides an opportunity for
-                researchers, entrepreneurs and industry to exchange ideas.
-              </p>
-              <Link to="/programmes" className="text-link">
-                Knowledge exchange <ArrowUpRight size={16} />
-              </Link>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section className="mission-section">
-        <div className="container section">
-          <div className="section-heading">
-            <div>
-              <Eyebrow>Governance and leadership</Eyebrow>
-              <h2>Three principal leadership bodies, one shared direction.</h2>
-              <p>
-                The proposed founding governance model gives academic, technical and international
-                leadership equal standing, coordinated by {founder.name}, {founder.role}.
-              </p>
-            </div>
-            <Link to="/governance" className="text-link">
-              Governance and Leadership <ArrowUpRight size={17} />
-            </Link>
-          </div>
-          <div className="body-grid">
-            {governanceBodies.map((b) => (
-              <div className="body-card" key={b.name}>
-                <h3>{b.name}</h3>
-                <p>{b.purpose}</p>
-                <span className="pending">Chair: {chairName(b.chair)}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="container section split">
-        <div>
-          <Eyebrow>Global network and partnerships</Eyebrow>
-          <h2>Building relationships across sectors and continents.</h2>
-          <p>
-            We seek to build relationships with organisations of every kind that advance research
-            and innovation, across Europe, the UK, the Americas, Africa, Asia and beyond, including
-            communities that are underrepresented in international research.
-          </p>
-          <div className="collaborator-list">
-            {networkTypes.map(([Icon, label]) => (
-              <div key={label}>
-                <Icon size={20} strokeWidth={1.5} />
-                {label}
-              </div>
-            ))}
-          </div>
-          <Link to="/network" className="text-link" style={{ marginTop: 28 }}>
-            Global Network and Partnerships <ArrowUpRight size={17} />
-          </Link>
-        </div>
-        <img
-          className="feature-image"
-          src={campusImage.url}
-          alt="Illustrative university and innovation campus at dusk"
-          width={1200}
-          height={800}
-          loading="lazy"
-        />
-      </section>
-
-      <section className="mission-section">
-        <div className="container section">
-          <div className="section-heading">
-            <div>
-              <Eyebrow>Membership opportunities</Eyebrow>
-              <h2>A place for individuals, institutions and industry.</h2>
-              <p>
-                Seven membership categories are proposed. Every application is reviewed; submitting
-                one does not confer membership.
-              </p>
-            </div>
-            <Link to="/membership" className="text-link">
-              Membership <ArrowUpRight size={17} />
-            </Link>
-          </div>
-          <div className="chip-grid">
-            {categories.map((c, i) => (
-              <div key={c}>
-                <span>0{i + 1}</span>
-                {c}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="container section split reverse">
-        <img
-          className="feature-image"
-          src={engineeringImage.url}
-          alt="Illustrative engineering workbench with an electronics prototype"
-          width={1200}
-          height={800}
-          loading="lazy"
-        />
-        <div>
-          <Eyebrow>Programmes and initiatives</Eyebrow>
-          <h2>Programmes planned for the founding phase.</h2>
-          <p>
-            Each programme is shown with its actual status. All six are currently proposals and are
-            open to expressions of interest.
-          </p>
-          <ul className="programme-list">
-            {programmes.map((p) => (
-              <li key={p.name}>
-                <span>{p.name}</span>
-                <StatusBadge>{p.status}</StatusBadge>
-              </li>
-            ))}
+        <div className="benchmark-research-grid">
+          <figure className="quiet-photo motion-surface">
+            <div className="quiet-photo-frame"><img src={editorialImages.hero} alt="Illustrative contemporary robotics and engineering laboratory" width={1672} height={941} loading="lazy" decoding="async"/></div>
+            <figcaption>Illustrative research imagery</figcaption>
+          </figure>
+          <ul className="benchmark-topics">
+            {!research.length && <li><Link to="/research"><span>Explore research priorities</span><ArrowUpRight size={18} aria-hidden="true"/></Link></li>}
+            {research.map(r=><li key={r.slug}><Link to="/research/$slug" params={{slug:r.slug}}><span>{r.title}</span><ArrowUpRight size={18} aria-hidden="true"/></Link></li>)}
           </ul>
-          <Link to="/programmes" className="text-link">
-            Programmes and Initiatives <ArrowUpRight size={17} />
-          </Link>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section className="mission-section">
-        <div className="container section">
-          <div className="section-heading">
-            <div>
-              <Eyebrow>News, insights and publications</Eyebrow>
-              <h2>From the Alliance.</h2>
-            </div>
-            <Link to="/news" className="text-link">
-              News, Insights and Publications <ArrowUpRight size={17} />
-            </Link>
-          </div>
-          {news.isPending ? (
-            <p role="status">Loading updates…</p>
-          ) : news.isError ? (
-            <p role="status">
-              News could not be refreshed.{" "}
-              <button className="text-link" onClick={() => void news.refetch()}>
-                Try again
-              </button>
-            </p>
-          ) : articles.length ? (
-            <ArticleList items={articles.slice(0, 3)} />
-          ) : (
-            <div className="empty-note">
-              <strong>Announcement</strong>
-              <p>
-                The Alliance launched at the VX International Tech Conference, Manchester, December
-                2026.
-              </p>
-              <p>Articles, insights and publications will appear here as they are published.</p>
-            </div>
-          )}
+    <section className="quiet-publications benchmark-publications">
+      <div className="container quiet-publications-inner">
+        <div className="quiet-publications-heading">
+          <span className="quiet-label">Research publications</span>
+          <h2>Knowledge worth sharing.</h2>
+          <p>Explore published research by our community and collaborators, from intelligent networks and medical AI to applied computer vision. All records retain their authors, original sources and publication status.</p>
+          <Link to="/research/publications" className="button primary">Browse publications <ArrowRight size={17}/></Link>
         </div>
-      </section>
-      <MembershipCallout />
-    </>
-  );
+        <div className="quiet-papers">
+          {selectedPublications.map(p=><article key={publicationKey(p)} className="quiet-paper">
+            <span>{p.type} · {p.year} · {p.theme}</span>
+            <h3><a href={publicationUrl(p)} target="_blank" rel="noopener noreferrer">{p.title} <ArrowUpRight size={16} aria-hidden="true"/></a></h3>
+            <p>{compactAuthors(p.authors)} · {p.venue}</p>
+          </article>)}
+        </div>
+      </div>
+    </section>
+
+    <section className="documentary-collaboration" aria-labelledby="benchmark-network-title">
+      <div className="container documentary-collaboration-inner">
+        <figure className="documentary-figure motion-surface">
+          <div className="documentary-photo-frame"><img src={conferencePhotos.group.src} width={conferencePhotos.group.width} height={conferencePhotos.group.height} alt={conferencePhotos.group.alt} loading="lazy" decoding="async"/></div>
+          <figcaption>{conferencePhotos.group.caption}</figcaption>
+        </figure>
+        <div className="documentary-collaboration-copy">
+          <h2 id="benchmark-network-title">A world of expertise.<br/>A shared purpose.</h2>
+          <p>Our global community brings together research, engineering and innovation expertise. Discover the people, affiliations and opportunities for cross-disciplinary exchange.</p>
+          <Link to="/affiliated-members" className="button gallery-button-white">Meet our community</Link>
+        </div>
+      </div>
+    </section>
+
+    <section className="benchmark-connection container" aria-labelledby="benchmark-connection-title">
+      <div className="benchmark-section-heading">
+        <div><span className="quiet-label">Knowledge exchange</span><h2 id="benchmark-connection-title">Connected by collaboration.</h2></div>
+        <Link to="/programmes" className="text-link">Explore programmes <ArrowRight size={17}/></Link>
+      </div>
+      <div className="benchmark-connection-grid">
+        <div className="quiet-partner">
+          <div className="quiet-partner-mark"><AssetLogo/></div>
+          <h3>ASSET</h3>
+          <p>Adaptive and Sustainable Science, Engineering and Technology supports interdisciplinary dialogue and knowledge exchange through its relationship with the Alliance.</p>
+          <a className="text-link" href="https://assetgrp.org/" target="_blank" rel="noopener noreferrer">Visit ASSET <ArrowUpRight size={16}/></a>
+        </div>
+        <div className="quiet-partner">
+          <div className="quiet-vx-mark" aria-hidden="true"><span>VX</span></div>
+          <h3>VX International Tech Conference &amp; Business Summit</h3>
+          <p>The Alliance launched at VX in Manchester in December 2026. VX is an independent conference platform connecting research, enterprise and industry.</p>
+          <Link to="/programmes" className="text-link">Explore knowledge exchange <ArrowRight size={16}/></Link>
+        </div>
+      </div>
+    </section>
+
+    <section className="benchmark-insights" aria-labelledby="benchmark-insights-title">
+      <div className="container">
+        <div className="benchmark-section-heading">
+          <div><span className="quiet-label">Insights and events</span><h2 id="benchmark-insights-title">Research in conversation.</h2></div>
+          <Link to="/news" className="text-link">News and updates <ArrowRight size={17}/></Link>
+        </div>
+        <div className="benchmark-insights-grid">
+          <figure className="documentary-figure motion-surface">
+            <div className="documentary-photo-frame"><img src={conferencePhotos.discussion.src} width={conferencePhotos.discussion.width} height={conferencePhotos.discussion.height} alt={conferencePhotos.discussion.alt} loading="lazy" decoding="async"/></div>
+            <figcaption>{conferencePhotos.discussion.caption}</figcaption>
+          </figure>
+          <div className="benchmark-story">
+            {latest ? <><span className="quiet-label">{latest.category}</span><h3><Link to="/news/$slug" params={{slug:latest.slug}}>{latest.title}</Link></h3><p>{latest.summary}</p><Link to="/news/$slug" params={{slug:latest.slug}} className="text-link">Read the story <ArrowRight size={17}/></Link></> : <><span className="quiet-label">December 2026 · Manchester</span><h3>The launch of the Alliance.</h3><p>ASSET VIZION ALLIANCE launched at VX International Tech Conference &amp; Business Summit, bringing a new focus to international research and innovation collaboration.</p><Link to="/news" className="text-link">Explore announcements <ArrowRight size={17}/></Link></>}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section className="quiet-closing benchmark-closing" aria-labelledby="benchmark-join-title">
+      <div className="container">
+        <h2 id="benchmark-join-title">Help shape what comes next.</h2>
+        <div className="benchmark-audiences">
+          <Link to="/membership"><strong>Researchers &amp; innovators</strong><span>Explore membership</span><ArrowRight size={20}/></Link>
+          <Link to="/contact" search={{enquiry:"Institutional Partnerships"}}><strong>Universities &amp; institutions</strong><span>Discuss a partnership</span><ArrowRight size={20}/></Link>
+          <Link to="/contact" search={{enquiry:"Technical and Innovation Collaboration"}}><strong>Industry &amp; enterprise</strong><span>Explore technical collaboration</span><ArrowRight size={20}/></Link>
+        </div>
+      </div>
+    </section>
+  </>;
 }
