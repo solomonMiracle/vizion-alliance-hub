@@ -1,5 +1,7 @@
 # ASSET VIZION ALLIANCE rebrand (12 December 2026)
 
+- [x] SEO: sitemap uses the public domain, absolute crawler sitemap address, structured organisation/page/article details and focused homepage metadata
+- [ ] SEO live verification and Google indexing: waits for publication and a verified Search Console property
 - [x] New structure: About, Research (eight areas), Governance, Programmes, Partnerships, Membership (seven categories), News, Contact (six routes)
 - [x] Partnership enquiry form and inbox; news and publications editor in administration
 - [x] Governance diagram with chairs shown as "Appointment pending"

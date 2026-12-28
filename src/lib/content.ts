@@ -259,7 +259,7 @@ export function jsonLdScript(value: unknown) {
   return {
     type: "application/ld+json",
     // Prevent stored titles or summaries from closing the script element.
-    children: JSON.stringify(value).replace(/</g, "\u003c"),
+    children: JSON.stringify(value).replace(/</g, "\\u003c"),
   };
 }
 
